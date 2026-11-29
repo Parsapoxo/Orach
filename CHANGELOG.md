@@ -2,6 +2,11 @@
 
 Versioning: Semantic Versioning (MAJOR.MINOR.PATCH). Early versions (2.x) used a simpler scheme (+0.1 small / round up for big).
 
+## 7.0.1
+- DC logo on the Home tile: the logo is bigger (68px desktop / 56px phone) and `logos/dc.svg` now has a white disc behind it, so the "DC" letters are filled white instead of showing the dark background through the cut-outs.
+- Comments: new spoiler tags. Wrap text in `||like this||` (or select text and press the new "🙈 Spoiler" button under the comment box); it shows as a hidden bar on the title page and is revealed by clicking it. No database change (the markup is stored inside the comment text).
+- Security fix found while adding spoilers: comment text is now HTML-escaped before it is shown, and when it is put back into the edit box. Before, a comment containing HTML would have been rendered as HTML.
+- Removed the whole download feature: the "Download" block on title pages, the "Manage downloads (admin)" menu item and page, the GitHub-API code behind them (`GH_*` constants, `data/downloads.json` loading/saving) and their CSS. The site no longer reads or writes anything on GitHub.
 ## 7.0.0
 - Official release of the "cinema ledger" redesign (merged from the `redesign` branch into `main`). The previous design (6.1.3, iOS "Liquid Glass" theme) is preserved on the `old-design` branch.
 - Summary of what changed since 6.1.3 (details in the 7.0.0-beta.1 – beta.19 entries below): fixed left sidebar on desktop and solid bottom tab bar on phones; search pill at the top right; Home with three universe tiles (Marvel, DC, Star Wars) with logos, background image and rated-progress bars; numbered poster cards with a ★ site-average chip and All / Movies / Series / Unrated chips; DCAMU merged into DC as a tab; redesigned title page, Rankings (Orach Top 50 only, Grid / Wide / Table views), Profile, Sign in / Register, admin pages, dialogs and toasts; per-season posters for The Defenders Saga; Supabase Auth with hashed passwords; the whole old glass theme and old navigation code removed.
