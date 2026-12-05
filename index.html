@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<!-- Orach — v7.1.0 -->
+<!-- Orach — v7.2.0 -->
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="app-version" content="7.1.0" />
+<meta name="app-version" content="7.2.0" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Orach</title>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -588,6 +588,138 @@ html.wn-lock{overflow:hidden}
 @media (prefers-reduced-motion:reduce){
   .wn,.wn-backdrop,.wn-panel,.wn-chev,.wn-rpanel,.wn-rinner{transition:none!important}
 }
+
+/* ===== ORACH 7.2 — Discover ===== */
+#page-discover{overflow:clip}
+.dv-head{margin-bottom:.4rem}
+.dv-presets{display:flex;gap:8px;flex-wrap:wrap;margin:1.1rem 0 1.5rem;min-height:38px}
+.dv-preset{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:99px;border:1px solid var(--border);background:var(--surface);color:var(--text2);font-size:13px;font-weight:500;transition:color .15s,border-color .15s,background .15s}
+.dv-preset:hover{color:var(--text);border-color:var(--text3)}
+.dv-preset[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);background:rgba(242,184,75,.08)}
+.dv-preset span{font:500 11px 'DM Mono',monospace;color:var(--text3)}
+.dv-layout{display:grid;grid-template-columns:288px minmax(0,1fr);gap:2rem;align-items:start}
+.dv-panel{position:sticky;top:20px;max-height:calc(100vh - 40px);overflow-y:auto;background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:0 20px}
+.dv-ph{display:flex;align-items:center;justify-content:space-between;padding:16px 0 8px;position:sticky;top:0;background:var(--surface);z-index:4}
+.dv-ph h3{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:26px;letter-spacing:.06em}
+.dv-ph-r{display:flex;align-items:center;gap:10px}
+.dv-link{background:none;border:none;color:var(--accent);font-size:13px;font-weight:600;padding:4px 2px}
+.dv-link:hover{text-decoration:underline}
+.dv-link[hidden]{display:none}
+.dv-x{display:none;width:34px;height:34px;border-radius:50%;background:var(--surface2);color:var(--text2);align-items:center;justify-content:center}
+.dv-x svg{width:12px;height:12px}
+.dv-sec{padding:16px 0 18px;border-top:1px solid var(--border)}
+.dv-sec[hidden]{display:none}
+.dv-lab{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--text3)}
+.dv-val{font:500 12px 'DM Mono',monospace;letter-spacing:0;text-transform:none;color:var(--text)}
+.dv-chipgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.dv-chip{display:flex;align-items:center;gap:8px;padding:9px 12px;border-radius:12px;border:1px solid var(--border);background:none;color:var(--text2);font-size:13px;font-weight:500;text-align:left;transition:color .15s,border-color .15s,background .15s}
+.dv-chip span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dv-chip b{font:500 11px 'DM Mono',monospace;color:var(--text3)}
+.dv-chip:hover{color:var(--text);border-color:var(--text3)}
+.dv-chip[aria-pressed="true"]{border-color:var(--accent);color:var(--text);background:rgba(242,184,75,.08)}
+.dv-chip.zero{opacity:.45}
+.dv-dot{display:inline-block;width:8px;height:8px;border-radius:50%;flex:none}
+.dv-few{width:100%;margin-top:16px}
+.dv-seg{display:flex;padding:3px;border-radius:99px;background:var(--bg);border:1px solid var(--border)}
+.dv-seg button{flex:1;padding:7px 6px;border-radius:99px;background:none;color:var(--text2);font-size:13px;font-weight:500;transition:background .15s,color .15s}
+.dv-seg button[aria-pressed="true"]{background:var(--surface2);color:var(--text)}
+.dv-range{position:relative;height:22px}
+.dv-rtrack{position:absolute;left:0;right:0;top:9px;height:4px;border-radius:2px;background:var(--border2)}
+.dv-rfill{position:absolute;top:0;bottom:0;background:var(--accent);border-radius:2px}
+.dv-range input{position:absolute;left:0;top:0;width:100%;height:22px;margin:0;background:none;-webkit-appearance:none;appearance:none;pointer-events:none}
+.dv-range input::-webkit-slider-runnable-track{background:transparent;height:22px}
+.dv-range input::-moz-range-track{background:transparent;height:22px}
+.dv-range input::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;pointer-events:auto;width:18px;height:18px;margin-top:2px;border-radius:50%;background:var(--text);border:3px solid var(--surface);box-shadow:0 0 0 1px var(--border2);cursor:grab}
+.dv-range input::-moz-range-thumb{pointer-events:auto;width:12px;height:12px;border-radius:50%;background:var(--text);border:3px solid var(--surface);box-shadow:0 0 0 1px var(--border2);cursor:grab}
+.dv-range input:focus-visible{outline:none}
+.dv-range input:focus-visible::-webkit-slider-thumb{outline:2px solid var(--accent);outline-offset:2px}
+.dv-range input:focus-visible::-moz-range-thumb{outline:2px solid var(--accent);outline-offset:2px}
+.dv-foot{display:none}
+.dv-toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.dv-search{flex:1 1 240px;min-width:0;display:flex;align-items:center;gap:8px;height:42px;padding:0 6px 0 14px;border-radius:99px;border:1px solid var(--border);background:var(--surface);color:var(--text3);transition:border-color .2s}
+.dv-search:focus-within{border-color:var(--accent)}
+.dv-search svg{width:16px;height:16px;flex:none}
+.dv-search form{flex:1;min-width:0;margin:0;display:flex}
+.dv-search input{flex:1;min-width:0;background:none;border:none;color:var(--text);font-size:14px;outline:none;box-shadow:none;-webkit-appearance:none;appearance:none}
+.dv-qclear{width:30px;height:30px;border-radius:50%;background:none;color:var(--text3);display:none;align-items:center;justify-content:center}
+.dv-qclear.on{display:flex}
+.dv-qclear:hover{color:var(--text)}
+.dv-qclear svg{width:11px;height:11px}
+.dv-sort{height:42px;padding:0 38px 0 16px;border-radius:99px;border:1px solid var(--border);background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none' stroke='%239090a8' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 4.5l3 3 3-3'/%3E%3C/svg%3E") no-repeat right 14px center;color:var(--text);font-size:13px;font-weight:500;-webkit-appearance:none;appearance:none;cursor:pointer}
+.dv-sort:focus{border-color:var(--accent);outline:none}
+.dv-fbtn{display:none;align-items:center;gap:8px;height:42px;padding:0 16px;border-radius:99px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:13px;font-weight:600}
+.dv-fbtn svg{width:15px;height:15px}
+.dv-fbtn span{min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--accent);color:#0a0a0f;font-size:11px;line-height:18px;text-align:center}
+.dv-fbtn span[hidden]{display:none}
+.dv-note{margin:12px 0 0;font-size:12px;color:var(--text3)}
+.dv-note[hidden]{display:none}
+.dv-active{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
+.dv-active:empty{display:none}
+.dv-achip{display:inline-flex;align-items:center;gap:8px;padding:6px 10px 6px 14px;border-radius:99px;border:1px solid var(--border2);background:var(--surface);color:var(--text);font-size:12.5px;font-weight:500}
+.dv-achip svg{width:9px;height:9px;color:var(--text3)}
+.dv-achip:hover{border-color:var(--accent)}
+.dv-achip:hover svg{color:var(--accent)}
+.dv-rowhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 0 16px}
+.dv-count{font-size:14px;color:var(--text2)}
+.dv-count b{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:30px;letter-spacing:.04em;color:var(--text);margin-right:4px}
+.dv-count span{color:var(--text3)}
+.dv-acts{display:flex;gap:8px}
+.dv-act{padding:7px 14px;border-radius:99px;border:1px solid var(--border);background:none;color:var(--text2);font-size:13px;font-weight:500;transition:color .15s,border-color .15s}
+.dv-act:hover:not(:disabled){color:var(--text);border-color:var(--text3)}
+.dv-act:disabled{opacity:.4;cursor:default}
+.dv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:1.5rem 1.1rem;counter-reset:none}
+.dv-grid[hidden]{display:none}
+.dv-grid .poster-card{flex:none;animation:none;counter-increment:none}
+.dv-grid .poster-card.dv-in{animation:gridIn .35s ease backwards}
+.dv-grid .poster-card-img::after{display:none}
+.dv-grid .poster-card:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:12px}
+.dv-meta{margin-top:3px;font-size:12px;color:var(--text3);display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dv-meta b{font-weight:500;color:var(--text2)}
+.dv-seen{position:absolute;top:10px;right:10px;z-index:2;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#0a0a0f;display:flex;align-items:center;justify-content:center}
+.dv-seen svg{width:11px;height:11px}
+.dv-skel{display:block}
+.dv-skel i{display:block;aspect-ratio:2/3;border-radius:16px;background:var(--surface);animation:dvPulse 1.3s ease-in-out infinite}
+.dv-skel b{display:block;height:12px;width:70%;margin-top:12px;border-radius:6px;background:var(--surface)}
+@keyframes dvPulse{50%{opacity:.55}}
+.dv-more{display:flex;justify-content:center;margin-top:2rem}
+.dv-more:empty{display:none}
+.dv-morebtn{display:inline-flex;align-items:center;gap:12px;padding:12px 24px;border-radius:99px;border:1px solid var(--border2);background:var(--surface);color:var(--text);font-size:14px;font-weight:600}
+.dv-morebtn:hover{border-color:var(--accent)}
+.dv-morebtn span{font:500 11px 'DM Mono',monospace;color:var(--text3)}
+.dv-empty{padding:3rem 1rem}
+.dv-et{font-size:20px;color:var(--text);margin-bottom:6px}
+.dv-sugg{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:1rem 0 1.25rem}
+.dv-backdrop{display:none}
+@media (max-width:1100px){
+  .dv-layout{grid-template-columns:minmax(0,1fr)}
+  .dv-fbtn{display:inline-flex}
+  .dv-x{display:flex}
+  .dv-backdrop{display:block;position:fixed;inset:0;z-index:220;background:rgba(0,0,0,.6);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+  .dv-backdrop.open{opacity:1;visibility:visible}
+  .dv-panel{position:fixed;z-index:230;top:auto;bottom:0;left:228px;right:0;max-width:640px;margin:0 auto;max-height:88vh;max-height:88dvh;border-radius:24px 24px 0 0;border-bottom:none;transform:translateY(100%);visibility:hidden;transition:transform .3s cubic-bezier(.2,.8,.2,1),visibility .3s;padding-bottom:0}
+  .dv-panel.open{transform:none;visibility:visible}
+  .dv-foot{display:block;position:sticky;bottom:0;background:var(--surface);padding:12px 0 calc(14px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--border);z-index:4}
+  .dv-foot .btn-submit{width:100%}
+  .dv-foot .btn-submit:disabled{opacity:.5}
+  body.dv-sheet-open{overflow:hidden}
+  body.dv-sheet-open #page-discover .catalog-wrap{z-index:240}   /* lift the sheet above the sidebar / tab bar */
+}
+@media (max-width:680px){
+  .dv-panel{left:0}
+  .dv-search{flex:1 1 100%;order:-1}
+  .dv-fbtn{flex:none}
+  .dv-sort{flex:1;min-width:0}
+  .dv-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem .9rem}
+  .dv-act{padding:7px 12px}
+  .dv-presets{flex-wrap:nowrap;overflow-x:auto;margin-right:-1.1rem;padding-right:1.1rem;scrollbar-width:none}
+  .dv-presets::-webkit-scrollbar{display:none}
+  .dv-preset{flex:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .dv-panel,.dv-backdrop{transition:none!important}
+  .dv-skel i{animation:none}
+  .dv-grid .poster-card.dv-in{animation:none}
+}
 </style>
 </head>
 <body>
@@ -609,6 +741,7 @@ html.wn-lock{overflow:hidden}
     <button class="nav-item" data-page="marvel" style="--dot:#e23b3b" onclick="showPage('marvel')">Marvel</button>
     <button class="nav-item" data-page="dc" style="--dot:#5b7cfa" onclick="showPage('dc')">DC</button>
     <button class="nav-item" data-page="starwars" style="--dot:#e8c468" onclick="showPage('starwars')">Star Wars</button>
+    <button class="nav-item" data-page="discover" onclick="showPage('discover')">Discover</button>
     <button class="nav-item" data-page="rankings" onclick="showPage('rankings')">Rankings</button>
   </div>
   <div class="nav-links">
@@ -628,10 +761,11 @@ html.wn-lock{overflow:hidden}
   <button class="mtab" data-page="marvel" onclick="showPage('marvel')">Marvel</button>
   <button class="mtab" data-page="dc" onclick="showPage('dc')">DC</button>
   <button class="mtab" data-page="starwars" onclick="showPage('starwars')">Star Wars</button>
+  <button class="mtab" data-page="discover" onclick="showPage('discover')">Discover</button>
   <button class="mtab" data-page="rankings" onclick="showPage('rankings')">Rankings</button>
 </div>
 <div class="toast" id="toast"></div>
-<div class="version-badge">v7.1.0</div>
+<div class="version-badge">v7.2.0</div>
 
 <!-- WHAT'S NEW (drawer on desktop, bottom sheet on phones) -->
 <div class="wn" id="wn" aria-hidden="true">
@@ -647,6 +781,40 @@ html.wn-lock{overflow:hidden}
       </button>
     </div>
     <div class="wn-body" id="wnBody"></div>
+  </div>
+</div>
+
+<!-- DISCOVER -->
+<div class="page" id="page-discover">
+  <div class="page-glow glow-gold"></div>
+  <div class="catalog-wrap">
+    <div class="dv-head">
+      <h2 class="hero-title hero-gold">DISCOVER</h2>
+      <p id="dvSub" style="color:var(--text2);font-size:14px">Combine filters to find your next watch.</p>
+    </div>
+    <div class="dv-presets" id="dvPresets" role="group" aria-label="Quick picks"></div>
+    <div class="dv-layout">
+      <aside class="dv-panel" id="dvPanel" aria-label="Filters"></aside>
+      <div class="dv-backdrop" id="dvBackdrop"></div>
+      <section class="dv-main">
+        <div class="dv-toolbar">
+          <div class="dv-search">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg>
+            <form role="search" autocomplete="off" onsubmit="return false"><input id="dvQ" type="text" inputmode="search" enterkeyhint="search" name="orach-discover-filter" placeholder="Search title, director or phase" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Search within results" data-lpignore="true" data-1p-ignore="true"></form>
+            <button type="button" class="dv-qclear" id="dvQClear" aria-label="Clear search"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12"/></svg></button>
+          </div>
+          <button type="button" class="dv-fbtn" id="dvFiltersBtn" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 4h12M4.5 8h7M7 12h2"/></svg>Filters<span id="dvFilterN" hidden></span></button>
+          <select class="dv-sort" id="dvSort" aria-label="Sort by"></select>
+        </div>
+        <p class="dv-note" id="dvNote" hidden>Friends’ ratings could not be loaded, so rating filters from Orach are hidden for now.</p>
+        <div class="dv-active" id="dvActive"></div>
+        <div class="dv-rowhead">
+          <div class="dv-count" id="dvCount" role="status" aria-live="polite"></div>
+          <div class="dv-acts"><button type="button" class="dv-act" id="dvRandom">🎲 Surprise me</button><button type="button" class="dv-act" id="dvShare">Copy link</button></div>
+        </div>
+        <div id="dvResults"></div>
+      </section>
+    </div>
   </div>
 </div>
 
@@ -1192,6 +1360,7 @@ function showPage(name,push,restoreScroll){
   if(name==='dc'){updateDcTabs();renderFranchise(dcGenre(),'dc');}
   if(name==='starwars'){renderFranchise('Star Wars','starwars');}
   if(name==='rankings'){renderRankings();}
+  if(name==='discover'){renderDiscover();}
   if(name==='profile'){renderProfile();}
   if(name==='admin'){renderAdmin();}
   updateFranchiseTabs(name);
@@ -1201,7 +1370,7 @@ function showPage(name,push,restoreScroll){
   } else {
     window.scrollTo(0,0);
   }
-  if(push)history.pushState({page:name},'','#'+name);
+  if(push)history.pushState({page:name},'','#'+name+(name==='discover'?dvQuery():''));
 }
 function goHome(){showPage('home');}
 
@@ -1914,7 +2083,7 @@ function restoreFromLocation(){
       return true;
     }
   }
-  const hash=location.hash.replace('#','');
+  const hash=location.hash.replace('#','').split('?')[0];
   if(!hash)return false;
   if(hash.startsWith('detail-')){
     const id=parseInt(hash.slice(7),10);
@@ -1941,6 +2110,407 @@ async function init(){
   }
 }
 
+// ── DISCOVER ──────────────────────────────────────────────────────────────
+// Client-side discovery over the catalog that is already on the page (no extra API calls for filtering).
+// Only metadata that really exists is offered: universe, type, year, IMDb score (MOVIES), friends' ratings (Supabase).
+// Posters are loaded lazily for the cards on screen only (OMDb, same caches as the rest of the site).
+const DV_PAGE=24;
+const DV_UNIS=[['Marvel','Marvel','marvel'],['DC','DCU','dc'],['DCAMU','DCAMU','dcamu'],['Star Wars','Star Wars','starwars']];
+const DV_SORTS={imdb:'IMDb rating',friends:'Friends’ rating',popular:'Most rated on Orach',new:'Newest first',old:'Oldest first',az:'A – Z',order:'Watch order'};
+const DV_NEEDS_FR=['friends','popular'];
+const DV={items:null,byId:new Map(),b:null,built:false,ratingsTried:false,loading:false,hasFr:false,stats:new Map(),inited:false,nodes:new Map(),lastTotal:0,opener:null};
+let dv=dvDefault();
+function dvDefault(){return {u:[],t:'all',y:null,r:null,fr:0,few:false,me:'any',q:'',o:'imdb',shown:DV_PAGE};}
+
+function dvData(){
+  if(DV.items)return;
+  const groups=new Map();
+  MOVIES.forEach(m=>{
+    if(m.hidden&&!m.detailId&&!MOVIES.some(x=>x.detailId===m.id))return;      // hidden and not a season parent: not a title
+    if(m.comingSoon)return;                                                   // cannot be opened or rated yet
+    const key=m.detailId||m.id;
+    if(!groups.has(key))groups.set(key,[]);
+    groups.get(key).push(m);
+  });
+  const items=[];
+  groups.forEach((list,key)=>{
+    const rep=MOVIES.find(x=>x.id===key)||list[0];                             // seasons share one title page: use its parent
+    if(rep.comingSoon)return;
+    items.push({id:key,rep,title:rep.title,year:rep.year,type:rep.type==='series'?'series':'movie',universe:rep.genre,
+      imdb:typeof rep.imdb==='number'?rep.imdb:null,director:rep.director||'',phase:rep.phase||'',emoji:rep.emoji||'🎬',
+      order:Math.min(...list.map(x=>x.order||9999)),
+      hay:[rep.title,rep.director||'',rep.phase||'',rep.genre,rep.year,rep.type==='series'?'series':'movie'].join(' ').toLowerCase()});
+  });
+  DV.items=items;items.forEach(it=>DV.byId.set(it.id,it));
+  const years=items.map(i=>i.year).filter(Boolean),im=items.map(i=>i.imdb).filter(v=>v!==null);
+  DV.b={y:[Math.min(...years),Math.max(...years)],r:[Math.floor(Math.min(...im)*10)/10,Math.ceil(Math.max(...im)*10)/10]};
+  dv.y=dv.y||DV.b.y.slice();dv.r=dv.r||DV.b.r.slice();
+}
+function dvStatsBuild(){
+  const m=new Map();
+  Object.values(allRatingsCache).forEach(r=>{const o=m.get(r.seriesId)||{sum:0,n:0};o.sum+=r.score;o.n++;m.set(r.seriesId,o);});
+  m.forEach(o=>{o.avg=Math.round(o.sum/o.n*10)/10;});
+  DV.stats=m;DV.hasFr=m.size>0;
+}
+const dvAvg=it=>{const s=DV.stats.get(it.id);return s?s.avg:null;};
+const dvCnt=it=>{const s=DV.stats.get(it.id);return s?s.n:0;};
+const dvYActive=()=>dv.y[0]>DV.b.y[0]||dv.y[1]<DV.b.y[1];
+const dvRActive=()=>dv.r[0]>DV.b.r[0]+1e-6||dv.r[1]<DV.b.r[1]-1e-6;
+
+// ── URL <-> state (shareable links, e.g. #discover?u=marvel&t=series&r=7.5-8.7)
+function dvEncode(st){
+  const p=[];
+  if(st.u.length)p.push('u='+DV_UNIS.filter(x=>st.u.includes(x[0])).map(x=>x[2]).join(','));
+  if(st.t!=='all')p.push('t='+st.t);
+  if(st.y&&(st.y[0]>DV.b.y[0]||st.y[1]<DV.b.y[1]))p.push('y='+st.y[0]+'-'+st.y[1]);
+  if(st.r&&(st.r[0]>DV.b.r[0]+1e-6||st.r[1]<DV.b.r[1]-1e-6))p.push('r='+st.r[0].toFixed(1)+'-'+st.r[1].toFixed(1));
+  if(st.fr>0)p.push('fr='+st.fr);
+  if(st.few)p.push('few=1');
+  if(st.me!=='any')p.push('me='+st.me);
+  if(st.q)p.push('q='+encodeURIComponent(st.q));
+  if(st.o!=='imdb')p.push('o='+st.o);
+  return p.length?'?'+p.join('&'):'';
+}
+function dvQuery(){dvData();return dvEncode(dv);}
+function dvParse(qs){
+  dvData();
+  const st=dvDefault();st.y=DV.b.y.slice();st.r=DV.b.r.slice();
+  if(!qs)return st;
+  let p;try{p=new URLSearchParams(qs);}catch(e){return st;}
+  const u=(p.get('u')||'').split(',');st.u=DV_UNIS.filter(x=>u.includes(x[2])).map(x=>x[0]);
+  if(p.get('t')==='movie'||p.get('t')==='series')st.t=p.get('t');
+  const rng=(v,lo,hi,dec)=>{const m=/^(-?[\d.]+)-(-?[\d.]+)$/.exec(v||'');if(!m)return null;let a=parseFloat(m[1]),b=parseFloat(m[2]);if(isNaN(a)||isNaN(b))return null;
+    a=Math.min(hi,Math.max(lo,a));b=Math.min(hi,Math.max(lo,b));if(a>b)[a,b]=[b,a];return dec?[Math.round(a*10)/10,Math.round(b*10)/10]:[Math.round(a),Math.round(b)];};
+  const y=rng(p.get('y'),DV.b.y[0],DV.b.y[1],false);if(y)st.y=y;
+  const r=rng(p.get('r'),DV.b.r[0],DV.b.r[1],true);if(r)st.r=r;
+  const fr=parseFloat(p.get('fr'));if(!isNaN(fr))st.fr=Math.min(10,Math.max(0,Math.round(fr*2)/2));
+  st.few=p.get('few')==='1';
+  if(p.get('me')==='unrated'||p.get('me')==='rated')st.me=p.get('me');
+  st.q=(p.get('q')||'').slice(0,80);
+  if(DV_SORTS[p.get('o')])st.o=p.get('o');
+  return st;
+}
+function dvSyncUrl(){
+  if(state.currentPage!=='discover')return;
+  const h='#discover'+dvQuery();
+  if(location.hash!==h)history.replaceState({page:'discover'},'',h);
+}
+
+// ── filtering
+function dvFilter(skip){
+  const toks=dv.q.toLowerCase().split(/\s+/).filter(Boolean);
+  return DV.items.filter(it=>{
+    if(skip!=='u'&&dv.u.length&&!dv.u.includes(it.universe))return false;
+    if(skip!=='t'&&dv.t!=='all'&&it.type!==dv.t)return false;
+    if(skip!=='y'&&dvYActive()&&(it.year<dv.y[0]||it.year>dv.y[1]))return false;
+    if(skip!=='r'&&dvRActive()&&(it.imdb===null||it.imdb<dv.r[0]-1e-6||it.imdb>dv.r[1]+1e-6))return false;
+    if(skip!=='fr'&&dv.fr>0){const a=dvAvg(it);if(a===null||a<dv.fr)return false;}
+    if(skip!=='few'&&dv.few&&dvCnt(it)>1)return false;
+    if(skip!=='me'&&state.currentUser&&dv.me!=='any'){const mine=!!getMyRating(it.id);if(dv.me==='unrated'&&mine)return false;if(dv.me==='rated'&&!mine)return false;}
+    if(skip!=='q'&&toks.length&&!toks.every(t=>it.hay.includes(t)))return false;
+    return true;
+  });
+}
+function dvSort(list){
+  const byT=(a,b)=>a.title.localeCompare(b.title);
+  const im=(a,b)=>(b.imdb||0)-(a.imdb||0);
+  const cmp={
+    imdb:(a,b)=>im(a,b)||b.year-a.year||byT(a,b),
+    friends:(a,b)=>{const x=dvAvg(a),y=dvAvg(b);if(x===null&&y===null)return im(a,b)||byT(a,b);if(x===null)return 1;if(y===null)return -1;return y-x||dvCnt(b)-dvCnt(a)||byT(a,b);},
+    popular:(a,b)=>dvCnt(b)-dvCnt(a)||im(a,b)||byT(a,b),
+    new:(a,b)=>b.year-a.year||im(a,b)||byT(a,b),
+    old:(a,b)=>a.year-b.year||im(a,b)||byT(a,b),
+    az:byT,
+    order:(a,b)=>DV_UNIS.findIndex(x=>x[0]===a.universe)-DV_UNIS.findIndex(x=>x[0]===b.universe)||a.order-b.order
+  }[dv.o]||byT;
+  return list.slice().sort(cmp);
+}
+
+// ── active filter chips
+function dvChips(){
+  const c=[];
+  dv.u.forEach(k=>{const x=DV_UNIS.find(u=>u[0]===k);c.push({key:'u',label:x[1],rm:()=>{dv.u=dv.u.filter(v=>v!==k);}});});
+  if(dv.t!=='all')c.push({key:'t',label:dv.t==='movie'?'Movies':'Series',rm:()=>{dv.t='all';}});
+  if(dvYActive()){const a=dv.y[0],b=dv.y[1];c.push({key:'y',label:a===b?String(a):(a<=DV.b.y[0]?'Until '+b:b>=DV.b.y[1]?'From '+a:a+'–'+b),rm:()=>{dv.y=DV.b.y.slice();}});}
+  if(dvRActive()){const a=dv.r[0],b=dv.r[1],lo=a>DV.b.r[0]+1e-6,hi=b<DV.b.r[1]-1e-6;c.push({key:'r',label:'IMDb '+(lo&&hi?a.toFixed(1)+'–'+b.toFixed(1):lo?a.toFixed(1)+'+':'up to '+b.toFixed(1)),rm:()=>{dv.r=DV.b.r.slice();}});}
+  if(dv.fr>0)c.push({key:'fr',label:'Friends ★ '+dv.fr+'+',rm:()=>{dv.fr=0;}});
+  if(dv.few)c.push({key:'few',label:'Overlooked',rm:()=>{dv.few=false;}});
+  if(state.currentUser&&dv.me!=='any')c.push({key:'me',label:dv.me==='unrated'?'Not rated by me':'Rated by me',rm:()=>{dv.me='any';}});
+  if(dv.q)c.push({key:'q',label:'“'+dv.q+'”',rm:()=>{dv.q='';const i=document.getElementById('dvQ');if(i)i.value='';}});
+  return c;
+}
+
+// ── presets (each one just sets the same controls the panel shows)
+function dvPresets(){
+  const now=new Date().getFullYear();
+  const all=[
+    {id:'top',label:'Highly rated',set:{r:[8,DV.b.r[1]],o:'imdb'}},
+    {id:'new',label:'Recently released',set:{y:[Math.max(DV.b.y[0],now-2),Math.max(DV.b.y[1],now)],o:'new'}},
+    {id:'gems',label:'Hidden gems',set:{r:[7.5,DV.b.r[1]],few:true,o:'imdb'},needsFr:true},
+    {id:'fav',label:'Friends’ favorites',set:{fr:7,o:'friends'},needsFr:true},
+    {id:'todo',label:'Not rated by me',set:{me:'unrated',o:'imdb'},needsUser:true}
+  ];
+  return all.filter(p=>(!p.needsFr||DV.hasFr)&&(!p.needsUser||state.currentUser));
+}
+function dvPresetState(p){const st=dvDefault();st.y=DV.b.y.slice();st.r=DV.b.r.slice();return Object.assign(st,p.set);}
+function dvApplyPreset(id){
+  const p=dvPresets().find(x=>x.id===id);if(!p)return;
+  const active=dvEncode(dvPresetState(p))===dvEncode(dv);
+  const q=document.getElementById('dvQ');
+  dv=active?Object.assign(dvDefault(),{y:DV.b.y.slice(),r:DV.b.r.slice()}):dvPresetState(p);
+  if(q)q.value=dv.q;
+  dv.shown=DV_PAGE;dvUpdate();
+}
+
+// ── build the static page parts once
+function dvRange(key,lab,min,max,step,single){
+  return `<div class="dv-sec" data-sec="${key}"><div class="dv-lab"><span>${lab}</span><span class="dv-val" id="dvVal-${key}"></span></div>
+    <div class="dv-range" data-k="${key}" data-single="${single?1:0}"><div class="dv-rtrack"><i class="dv-rfill"></i></div>
+    <input type="range" class="lo" aria-label="${single?lab:lab+' minimum'}" min="${min}" max="${max}" step="${step}" value="${min}">
+    ${single?'':`<input type="range" class="hi" aria-label="${lab} maximum" min="${min}" max="${max}" step="${step}" value="${max}">`}</div></div>`;
+}
+function dvBuild(){
+  if(DV.built)return;DV.built=true;dvData();
+  document.getElementById('dvPanel').innerHTML=`
+    <div class="dv-ph"><h3>Filters</h3><div class="dv-ph-r"><button type="button" class="dv-link" id="dvReset">Reset</button><button type="button" class="dv-x" id="dvClose" aria-label="Close filters"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12"/></svg></button></div></div>
+    <div class="dv-sec" data-sec="u"><div class="dv-lab"><span>Universe</span></div><div class="dv-chipgrid" id="dvU">${DV_UNIS.map(x=>`<button type="button" class="dv-chip" data-v="${x[0]}" aria-pressed="false"><i class="dv-dot" style="background:${RK_DOT[x[0]]}"></i><span>${x[1]}</span><b></b></button>`).join('')}</div></div>
+    <div class="dv-sec" data-sec="t"><div class="dv-lab"><span>Type</span></div><div class="dv-seg" id="dvT" role="group" aria-label="Type">${[['all','All'],['movie','Movies'],['series','Series']].map(x=>`<button type="button" data-v="${x[0]}" aria-pressed="false">${x[1]}</button>`).join('')}</div></div>
+    ${dvRange('y','Release year',DV.b.y[0],DV.b.y[1],1,false)}
+    ${dvRange('r','IMDb score',DV.b.r[0],DV.b.r[1],0.1,false)}
+    <div class="dv-sec" data-sec="fr" id="dvSecFr"><div class="dv-lab"><span>Friends’ rating</span><span class="dv-val" id="dvVal-fr"></span></div>
+      <div class="dv-range" data-k="fr" data-single="1"><div class="dv-rtrack"><i class="dv-rfill"></i></div><input type="range" class="lo" aria-label="Friends’ rating minimum" min="0" max="10" step="0.5" value="0"></div>
+      <button type="button" class="dv-chip dv-few" id="dvFew" aria-pressed="false" title="Titles that none or only one friend has rated so far"><span>Overlooked</span><b>0–1 ratings</b></button></div>
+    <div class="dv-sec" data-sec="me" id="dvSecMe"><div class="dv-lab"><span>My ratings</span></div><div class="dv-seg" id="dvMe" role="group" aria-label="My ratings">${[['any','Any'],['unrated','Not rated'],['rated','Rated']].map(x=>`<button type="button" data-v="${x[0]}" aria-pressed="false">${x[1]}</button>`).join('')}</div></div>
+    <div class="dv-foot"><button type="button" class="btn-submit" id="dvApply">Show titles</button></div>`;
+  document.getElementById('dvResults').innerHTML=`<div class="dv-grid" id="dvGrid"></div><div class="dv-more" id="dvMore"></div><div id="dvEmpty"></div>`;
+  const P=document.getElementById('dvPanel');
+  P.addEventListener('click',e=>{
+    const b=e.target.closest('button');if(!b)return;
+    if(b.id==='dvReset'){dvClearAll();return;}
+    if(b.id==='dvClose'||b.id==='dvApply'){dvCloseSheet();return;}
+    if(b.id==='dvFew'){dv.few=!dv.few;dvChanged();return;}
+    const g=b.parentElement.id;
+    if(g==='dvU'){const v=b.dataset.v;dv.u=dv.u.includes(v)?dv.u.filter(x=>x!==v):dv.u.concat(v);dvChanged();}
+    else if(g==='dvT'){dv.t=b.dataset.v;dvChanged();}
+    else if(g==='dvMe'){dv.me=b.dataset.v;dvChanged();}
+  });
+  P.querySelectorAll('.dv-range').forEach(rg=>{
+    const k=rg.dataset.k,lo=rg.querySelector('.lo'),hi=rg.querySelector('.hi');
+    const onIn=e=>{
+      let a=parseFloat(lo.value),b=hi?parseFloat(hi.value):null;
+      if(hi){if(e.target===lo&&a>b){a=b;lo.value=a;}if(e.target===hi&&b<a){b=a;hi.value=b;}}
+      if(k==='y')dv.y=[Math.round(a),Math.round(b)];
+      else if(k==='r')dv.r=[Math.round(a*10)/10,Math.round(b*10)/10];
+      else dv.fr=a;
+      dvChanged(true);
+    };
+    lo.addEventListener('input',onIn);if(hi)hi.addEventListener('input',onIn);
+  });
+  document.getElementById('dvSort').innerHTML=Object.keys(DV_SORTS).map(k=>`<option value="${k}">${DV_SORTS[k]}</option>`).join('');
+  document.getElementById('dvSort').addEventListener('change',e=>{dv.o=e.target.value;dvChanged();});
+  const q=document.getElementById('dvQ');let tm=null;
+  q.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(()=>{dv.q=q.value.trim().replace(/\s+/g,' ');dvChanged();},120);});
+  document.getElementById('dvQClear').addEventListener('click',()=>{q.value='';dv.q='';dvChanged();q.focus();});
+  document.getElementById('dvFiltersBtn').addEventListener('click',e=>dvOpenSheet(e.currentTarget));
+  document.getElementById('dvBackdrop').addEventListener('click',dvCloseSheet);
+  document.getElementById('dvRandom').addEventListener('click',dvSurprise);
+  document.getElementById('dvShare').addEventListener('click',dvShare);
+}
+
+// ── sheet (filters on tablet/phone)
+function dvOpenSheet(opener){
+  DV.opener=opener||document.getElementById('dvFiltersBtn');
+  document.getElementById('dvPanel').classList.add('open');
+  document.getElementById('dvBackdrop').classList.add('open');
+  document.body.classList.add('dv-sheet-open');
+  document.getElementById('dvFiltersBtn').setAttribute('aria-expanded','true');
+  setTimeout(()=>{const c=document.getElementById('dvClose');if(c)c.focus();},60);
+}
+function dvCloseSheet(){
+  const P=document.getElementById('dvPanel');if(!P||!P.classList.contains('open'))return;
+  P.classList.remove('open');
+  document.getElementById('dvBackdrop').classList.remove('open');
+  document.body.classList.remove('dv-sheet-open');
+  document.getElementById('dvFiltersBtn').setAttribute('aria-expanded','false');
+  if(DV.opener&&DV.opener.focus)DV.opener.focus();
+}
+document.addEventListener('keydown',e=>{
+  const P=document.getElementById('dvPanel');if(!P||!P.classList.contains('open'))return;
+  if(e.key==='Escape'){e.preventDefault();dvCloseSheet();return;}
+  if(e.key==='Tab'){
+    const f=[...P.querySelectorAll('button:not([hidden]),input')].filter(x=>x.offsetParent!==null);if(!f.length)return;
+    const first=f[0],last=f[f.length-1];
+    if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+    else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+    else if(!P.contains(document.activeElement)){e.preventDefault();first.focus();}
+  }
+});
+
+// ── actions
+function dvClearAll(){
+  dv=Object.assign(dvDefault(),{y:DV.b.y.slice(),r:DV.b.r.slice(),o:dv.o});   // keeps the chosen sort order
+  const q=document.getElementById('dvQ');if(q)q.value='';
+  dvChanged();
+}
+function dvChanged(fromSlider){dv.shown=DV_PAGE;dvUpdate(fromSlider);}
+function dvSurprise(){
+  const list=dvFilter();if(!list.length)return;
+  const pick=list[Math.floor(Math.random()*list.length)];
+  openDetail(pick.id,'discover');
+}
+function dvShare(){
+  const url=location.origin+location.pathname+'#discover'+dvQuery();
+  const done=()=>showToast('Link to this view copied');
+  const fallback=()=>{const t=document.createElement('textarea');t.value=url;t.style.cssText='position:fixed;opacity:0';document.body.appendChild(t);t.select();try{document.execCommand('copy');done();}catch(e){showToast('Could not copy the link');}t.remove();};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(done,fallback);else fallback();
+}
+
+// ── cards (keyed: a card that stays in the results keeps its DOM node, so nothing flashes while you drag a slider)
+function dvCard(it){
+  const el=document.createElement('div');
+  el.className='poster-card dv-in';el.tabIndex=0;el.setAttribute('role','link');
+  const c=posterCache[it.id],ok=c&&c!=='N/A';
+  el.innerHTML=`<div class="poster-card-img" data-dvposter="${it.id}" style="background:${posterBg(it.id)}"><span class="poster-emoji" style="${ok?'display:none':''}">${it.emoji}</span>${ok?`<img src="${c}" alt="" onerror="this.remove()"/>`:''}</div>
+    <div class="poster-card-title">${escapeHtml(it.title)}</div>
+    <div class="dv-meta"><i class="dv-dot" style="background:${RK_DOT[it.universe]||'var(--text3)'}"></i>${it.year} · ${it.type==='series'?'Series':'Movie'}${it.imdb!==null?` · <b>IMDb ${it.imdb.toFixed(1)}</b>`:''}</div>`;
+  el.setAttribute('aria-label',it.title+', '+it.year);
+  const go=()=>openDetail(it.id,'discover');
+  el.addEventListener('click',go);
+  el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}});
+  el.addEventListener('animationend',()=>el.classList.remove('dv-in'),{once:true});
+  return el;
+}
+function dvDecorate(el,it){
+  const img=el.querySelector('.poster-card-img');
+  const avg=dvAvg(it),mine=state.currentUser?getMyRating(it.id):null;
+  const sig=avg+'|'+(mine?1:0);if(el._sig===sig)return;el._sig=sig;
+  img.querySelectorAll('.poster-score,.dv-seen').forEach(n=>n.remove());
+  if(avg!==null){const s=document.createElement('span');s.className='poster-score';s.textContent='★ '+avg;img.appendChild(s);}
+  if(mine){const s=document.createElement('span');s.className='dv-seen';s.title='You rated this';s.innerHTML='<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.4l2.3 2.3 4.7-5"/></svg>';img.appendChild(s);}
+}
+const dvInflight=new Map();let dvPosterRun=0;
+async function dvLoadPosters(){
+  const run=++dvPosterRun;
+  const pending=[];
+  document.querySelectorAll('#dvGrid [data-dvposter]').forEach(el=>{
+    const it=DV.byId.get(+el.dataset.dvposter);if(!it)return;
+    let c=posterCache[it.id];if(c===undefined){c=getCachedPoster(it.id);if(c!==undefined)posterCache[it.id]=c;}
+    if(c!==undefined)injectPoster(el,c,el.querySelector('.poster-emoji'));else pending.push([el,it]);
+  });
+  const get=it=>{                                                            // one request per title, even if renders overlap
+    if(!dvInflight.has(it.id))dvInflight.set(it.id,fetchPoster(it.rep).finally(()=>dvInflight.delete(it.id)));
+    return dvInflight.get(it.id);
+  };
+  for(let i=0;i<pending.length;i+=4){
+    if(run!==dvPosterRun)return;                                             // a newer render re-scans what is still missing
+    const batch=pending.slice(i,i+4).filter(([el])=>el.isConnected);
+    const urls=await Promise.all(batch.map(([,it])=>get(it)));
+    batch.forEach(([el],k)=>{if(el.isConnected)injectPoster(el,urls[k],el.querySelector('.poster-emoji'));});
+    if(i+4<pending.length)await new Promise(r=>setTimeout(r,300));
+  }
+}
+
+// ── paint
+function dvUpdate(fromSlider){
+  if(!DV.built||!DV.items)return;
+  dvStatsBuild();
+  document.querySelectorAll('#dvGrid .dv-skel').forEach(n=>n.remove());
+  document.getElementById('dvQClear').classList.toggle('on',!!dv.q||!!document.getElementById('dvQ').value);
+  // drop controls the data cannot support
+  if(!DV.hasFr){dv.fr=0;dv.few=false;if(DV_NEEDS_FR.includes(dv.o))dv.o='imdb';}
+  if(!state.currentUser)dv.me='any';
+  const P=document.getElementById('dvPanel');
+  P.querySelector('#dvSecFr').hidden=!DV.hasFr;
+  P.querySelector('#dvSecMe').hidden=!state.currentUser;
+  const sort=document.getElementById('dvSort');
+  [...sort.options].forEach(o=>{o.hidden=o.disabled=(DV_NEEDS_FR.includes(o.value)&&!DV.hasFr);});
+  sort.value=dv.o;
+  document.getElementById('dvNote').hidden=ratingsLoaded;
+  // control states + faceted counts (each count ignores its own filter, so you see what a click would give)
+  const cu={},ct={};
+  dvFilter('u').forEach(it=>{cu[it.universe]=(cu[it.universe]||0)+1;});
+  dvFilter('t').forEach(it=>{ct[it.type]=(ct[it.type]||0)+1;});
+  P.querySelectorAll('#dvU .dv-chip').forEach(b=>{const v=b.dataset.v,on=dv.u.includes(v);b.setAttribute('aria-pressed',on);b.classList.toggle('zero',!cu[v]&&!on);b.querySelector('b').textContent=cu[v]||0;});
+  const tAll=(ct.movie||0)+(ct.series||0);
+  P.querySelectorAll('#dvT button').forEach(b=>{b.setAttribute('aria-pressed',dv.t===b.dataset.v);b.dataset.n=b.dataset.v==='all'?tAll:(ct[b.dataset.v]||0);});
+  P.querySelectorAll('#dvMe button').forEach(b=>b.setAttribute('aria-pressed',dv.me===b.dataset.v));
+  P.querySelector('#dvFew').setAttribute('aria-pressed',dv.few);
+  P.querySelectorAll('.dv-range').forEach(rg=>{
+    const k=rg.dataset.k,lo=rg.querySelector('.lo'),hi=rg.querySelector('.hi'),fill=rg.querySelector('.dv-rfill');
+    const [mn,mx]=k==='y'?DV.b.y:k==='r'?DV.b.r:[0,10];
+    const a=k==='y'?dv.y[0]:k==='r'?dv.r[0]:dv.fr,b=k==='y'?dv.y[1]:k==='r'?dv.r[1]:mx;
+    if(!fromSlider){lo.value=a;if(hi)hi.value=b;}
+    fill.style.left=((a-mn)/(mx-mn)*100)+'%';fill.style.right=((mx-b)/(mx-mn)*100)+'%';
+    if(hi)lo.style.zIndex=(a-mn)/(mx-mn)>.5?3:2;
+    const val=document.getElementById('dvVal-'+k);
+    val.textContent=k==='y'?(a===b?String(a):a+' – '+b):k==='r'?a.toFixed(1)+' – '+b.toFixed(1):(a>0?a+'+':'Any');
+  });
+  // results
+  const list=dvSort(dvFilter()),total=list.length,all=DV.items.length;
+  DV.lastTotal=total;
+  const chips=dvChips();
+  document.getElementById('dvActive').innerHTML=chips.length?chips.map((c,i)=>`<button type="button" class="dv-achip" data-i="${i}" aria-label="Remove filter ${escapeHtml(c.label)}">${escapeHtml(c.label)}<svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 2l6 6M8 2L2 8"/></svg></button>`).join('')+`<button type="button" class="dv-link" data-clear="1">Clear all</button>`:'';
+  document.getElementById('dvActive').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.clear){dvClearAll();return;}const c=chips[+b.dataset.i];if(c){c.rm();dvChanged();}};
+  document.getElementById('dvCount').innerHTML=`<b>${total}</b> title${total===1?'':'s'}${total!==all?` <span>of ${all}</span>`:''}`;
+  document.getElementById('dvFilterN').textContent=chips.length?chips.length:'';
+  document.getElementById('dvFilterN').hidden=!chips.length;
+  document.getElementById('dvApply').textContent=total?`Show ${total} title${total===1?'':'s'}`:'No titles match';
+  document.getElementById('dvApply').disabled=!total;
+  document.getElementById('dvRandom').disabled=!total;
+  document.getElementById('dvReset').hidden=!chips.length;
+  document.getElementById('dvSub').textContent=`${all} titles across Marvel, DC and Star Wars. Combine filters to find your next watch.`;
+  // presets
+  const cur=dvEncode(dv);
+  document.getElementById('dvPresets').innerHTML=dvPresets().map(p=>`<button type="button" class="dv-preset" data-id="${p.id}" aria-pressed="${dvEncode(dvPresetState(p))===cur}">${p.label}</button>`).join('');
+  document.getElementById('dvPresets').onclick=e=>{const b=e.target.closest('button');if(b)dvApplyPreset(b.dataset.id);};
+  // grid
+  const grid=document.getElementById('dvGrid'),shown=list.slice(0,dv.shown);
+  const want=new Set(shown.map(i=>i.id));
+  DV.nodes.forEach((el,id)=>{if(!want.has(id)){el.remove();DV.nodes.delete(id);}});
+  shown.forEach((it,i)=>{
+    let el=DV.nodes.get(it.id);
+    if(!el){el=dvCard(it);el.style.animationDelay=Math.min(i,11)*25+'ms';DV.nodes.set(it.id,el);}
+    dvDecorate(el,it);
+    if(grid.children[i]!==el)grid.insertBefore(el,grid.children[i]||null);
+  });
+  grid.hidden=!total;
+  const more=document.getElementById('dvMore');
+  more.innerHTML=total>shown.length?`<button type="button" class="dv-morebtn" id="dvMoreBtn">Show ${Math.min(DV_PAGE,total-shown.length)} more<span>${total-shown.length} left</span></button>`:'';
+  const mb=document.getElementById('dvMoreBtn');if(mb)mb.onclick=()=>{dv.shown+=DV_PAGE;dvUpdate();};
+  // empty state with a way out: which single filter would bring titles back
+  const em=document.getElementById('dvEmpty');
+  if(!total){
+    const keys=[...new Set(chips.map(c=>c.key))];
+    const sugg=keys.map(k=>({k,n:dvFilter(k).length,label:chips.filter(c=>c.key===k).map(c=>c.label).join(' / ')})).filter(s=>s.n>0).sort((a,b)=>b.n-a.n).slice(0,3);
+    em.innerHTML=`<div class="empty-state dv-empty"><div class="big">🔭</div><p class="dv-et">Nothing matches that combination</p>
+      <p>${sugg.length?'Loosen one of these and titles come back:':'Try fewer filters.'}</p>
+      <div class="dv-sugg">${sugg.map(s=>`<button type="button" class="dv-preset" data-k="${s.k}">Drop ${escapeHtml(s.label)}<span>${s.n}</span></button>`).join('')}</div>
+      <button type="button" class="dv-link" data-clear="1">Clear all filters</button></div>`;
+    em.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.clear){dvClearAll();return;}chips.filter(c=>c.key===b.dataset.k).forEach(c=>c.rm());dvChanged();};
+  }else em.innerHTML='';
+  dvSyncUrl();
+  dvLoadPosters();
+}
+
+// ── page entry (called by showPage)
+async function renderDiscover(){
+  dvData();dvBuild();
+  if(!DV.inited){
+    DV.inited=true;
+    const h=location.hash.replace('#','');
+    if(h.startsWith('discover?'))dv=dvParse(h.slice(h.indexOf('?')+1));
+    document.getElementById('dvQ').value=dv.q;
+  }
+  if(!ratingsLoaded&&!DV.ratingsTried){
+    DV.ratingsTried=true;
+    document.getElementById('dvGrid').innerHTML=Array.from({length:12},()=>'<div class="dv-skel"><i></i><b></b></div>').join('');
+    DV.nodes.clear();
+    await loadAllRatings();                                                  // one request, only if nobody loaded them yet
+    if(state.currentPage!=='discover')return;
+  }
+  dvUpdate();
+}
+
 // ── WHAT'S NEW ────────────────────────────────────────────────────────────
 // To announce a release, add ONE object at the TOP of RELEASES (newest first):
 //   v      version, same as the app-version meta tag (the console warns if they differ)
@@ -1950,6 +2520,14 @@ async function init(){
 // Write for visitors, not developers (technical detail lives in CHANGELOG.md).
 // Only list releases that really shipped; patch/beta noise can be skipped.
 const RELEASES=[
+  {v:'7.2.0',date:'2026-12-05',title:'Discover: find something to watch',
+   blurb:'A new page to filter all 131 titles at once instead of scrolling through every universe.',
+   items:[
+     ['new','Discover page: combine universe, movie or series, release year, IMDb score and your friends’ ratings, and see the result count change as you go.'],
+     ['new','Quick picks such as Highly rated, Recently released and Hidden gems, plus Surprise me to open a random title from your current results.'],
+     ['new','Sort by IMDb, friends’ rating, most rated, newest, oldest, A–Z or watch order. Search by title, director or phase.'],
+     ['new','Copy a link to any filtered view to share it with a friend.']
+   ]},
   {v:'7.1.0',date:'2026-12-05',title:'What’s new, in one place',
    blurb:'Every update to Orach now has a home, newest first.',
    items:[
