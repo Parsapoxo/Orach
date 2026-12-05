@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<!-- Orach — v7.0.1 -->
+<!-- Orach — v7.1.0 -->
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="app-version" content="7.0.1" />
+<meta name="app-version" content="7.1.0" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Orach</title>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -516,6 +516,78 @@ body.on-home .home-bg{opacity:1}
   .admin-toolbar{flex-direction:column;align-items:flex-start}
   .admin-wipe-btn{width:100%}
 }
+
+/* ===== ORACH 7.1 — What's New ===== */
+.nav-links{display:flex;flex-direction:column;gap:8px}
+.wn-trigger::before{display:none}
+.wn-trigger svg{width:16px;height:16px;flex:none;color:var(--accent)}
+.wn-trigger[aria-expanded="true"]{background:var(--surface2);color:var(--text)}
+.wn-pip{margin-left:auto;font:600 10px 'DM Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:#0a0a0f;background:var(--accent);padding:3px 8px;border-radius:99px;white-space:nowrap}
+.wn-pip[hidden]{display:none}
+html.wn-lock{overflow:hidden}
+.wn{position:fixed;inset:0;z-index:300;visibility:hidden;pointer-events:none;transition:visibility 0s linear .3s}
+.wn.open{visibility:visible;pointer-events:auto;transition-delay:0s}
+.wn-backdrop{position:absolute;inset:0;background:rgba(5,5,9,.68);opacity:0;transition:opacity .25s ease}
+.wn.open .wn-backdrop{opacity:1}
+.wn-panel{position:absolute;top:0;right:0;bottom:0;width:min(460px,100vw);display:flex;flex-direction:column;background:#0c0c11;border-left:1px solid var(--border);transform:translateX(36px);opacity:0;transition:transform .3s cubic-bezier(.2,.8,.2,1),opacity .22s ease}
+.wn.open .wn-panel{transform:none;opacity:1}
+.wn-head{position:relative;flex:none;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:26px 24px 16px}
+.wn-eyebrow{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--text3)}
+.wn-title{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:52px;line-height:.95;letter-spacing:.02em;color:var(--text);margin-top:4px}
+.wn-close{width:36px;height:36px;flex:none;border-radius:50%;border:1px solid var(--border);background:none;color:var(--text2);display:flex;align-items:center;justify-content:center;transition:color .15s,border-color .15s}
+.wn-close:hover{color:var(--text);border-color:var(--text3)}
+.wn-close svg{width:14px;height:14px}
+.wn-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:4px 24px 28px}
+.wn-hero{border:1px solid rgba(242,184,75,.4);background:linear-gradient(180deg,rgba(242,184,75,.08),rgba(242,184,75,0) 62%),var(--surface);border-radius:20px;padding:20px}
+.wn-hero-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.wn-hero .wn-ver{font-family:'Bebas Neue',sans-serif;font-size:60px;line-height:.9;letter-spacing:.02em;color:var(--accent)}
+.wn-chip{font:600 10px 'DM Mono',monospace;letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;border-radius:99px;border:1px solid rgba(242,184,75,.55);color:var(--accent);white-space:nowrap}
+.wn-chip.solid{background:var(--accent);border-color:var(--accent);color:#0a0a0f}
+.wn-time{margin-left:auto;font:400 12px 'DM Mono',monospace;color:var(--text3);white-space:nowrap}
+.wn-rtitle{margin-top:14px;font-size:17px;font-weight:600;color:var(--text);line-height:1.3}
+.wn-blurb{margin-top:4px;font-size:13.5px;color:var(--text2)}
+.wn-items{list-style:none;margin-top:16px;display:flex;flex-direction:column;gap:11px}
+.wn-item{display:grid;grid-template-columns:66px minmax(0,1fr);gap:10px;align-items:baseline;font-size:13.5px;line-height:1.5;color:var(--text2)}
+.wn-tag{font:600 10px 'DM Mono',monospace;letter-spacing:.06em;text-transform:uppercase}
+.wn-tag.new{color:var(--accent)}.wn-tag.improved{color:var(--blue)}.wn-tag.fixed{color:var(--green)}.wn-tag.removed{color:var(--text3)}
+.wn-sub{margin:28px 0 12px;font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--text3)}
+.wn-tl{position:relative;list-style:none;padding-left:22px}
+.wn-tl::before{content:"";position:absolute;left:4px;top:22px;bottom:22px;width:1px;background:var(--border)}
+.wn-rel{position:relative;margin-bottom:10px}
+.wn-rel::before{content:"";position:absolute;left:-22px;top:22px;width:9px;height:9px;border-radius:50%;background:#0c0c11;border:2px solid var(--border2)}
+.wn-rel.is-new::before{background:var(--accent);border-color:var(--accent)}
+.wn-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;transition:border-color .2s}
+.wn-rel.open .wn-card,.wn-card:hover{border-color:var(--border2)}
+.wn-rbtn{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 12px;padding:14px 16px;background:none;border:none;border-radius:16px;text-align:left;color:var(--text)}
+.wn-rtop{display:flex;align-items:center;gap:10px}
+.wn-rver{font-family:'Bebas Neue',sans-serif;font-size:28px;line-height:1;letter-spacing:.03em}
+.wn-rtop .wn-time{margin-left:0}
+.wn-rsum{grid-column:1;font-size:13px;color:var(--text2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wn-chev{grid-column:2;grid-row:1 / span 2;width:16px;height:16px;color:var(--text3);transition:transform .25s ease}
+.wn-rel.open .wn-chev{transform:rotate(180deg)}
+.wn-rpanel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .26s ease}
+.wn-rel.open .wn-rpanel{grid-template-rows:1fr}
+.wn-rinner{overflow:hidden;min-height:0;visibility:hidden;transition:visibility .26s}
+.wn-rel.open .wn-rinner{visibility:visible}
+.wn-rin{padding:0 16px 16px}
+.wn-rin .wn-blurb{margin-top:0}
+.wn-rin .wn-items{margin-top:14px}
+@media (max-width:680px){
+  .nav-links{flex-direction:row;align-items:center;gap:4px}
+  .wn-trigger{position:relative;width:36px;height:36px;padding:0;justify-content:center;border-radius:50%}
+  .wn-label{display:none}
+  .wn-pip{position:absolute;top:3px;right:3px;width:11px;height:11px;padding:0;margin:0;font-size:0;border:2px solid #0c0c11}
+  .wn-panel{top:auto;left:0;right:0;width:auto;max-height:88vh;max-height:88dvh;border-left:none;border-top:1px solid var(--border);border-radius:24px 24px 0 0;transform:translateY(100%);opacity:1}
+  .wn-head{padding:26px 20px 12px}
+  .wn-head::before{content:"";position:absolute;top:9px;left:50%;width:40px;height:4px;margin-left:-20px;border-radius:2px;background:var(--border2)}
+  .wn-title{font-size:40px}
+  .wn-body{padding:4px 20px calc(24px + env(safe-area-inset-bottom,0px))}
+  .wn-hero .wn-ver{font-size:52px}
+  .wn-item{grid-template-columns:62px minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){
+  .wn,.wn-backdrop,.wn-panel,.wn-chev,.wn-rpanel,.wn-rinner{transition:none!important}
+}
 </style>
 </head>
 <body>
@@ -540,6 +612,11 @@ body.on-home .home-bg{opacity:1}
     <button class="nav-item" data-page="rankings" onclick="showPage('rankings')">Rankings</button>
   </div>
   <div class="nav-links">
+    <button class="nav-item wn-trigger" id="wnTrigger" type="button" onclick="openWhatsNew(event)" aria-haspopup="dialog" aria-expanded="false" aria-label="What’s new">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.9 5.6a3 3 0 0 0 1.9 1.9L21.4 11.4 15.8 13.3a3 3 0 0 0-1.9 1.9L12 20.8l-1.9-5.6a3 3 0 0 0-1.9-1.9L2.6 11.4l5.6-1.9a3 3 0 0 0 1.9-1.9z"/></svg>
+      <span class="wn-label">What’s new</span>
+      <span class="wn-pip" id="wnPip" hidden>New</span>
+    </button>
     <div class="profile-menu" id="profileMenu">
       <button class="profile-trigger" id="profileTrigger" onclick="toggleProfileMenu(event)"></button>
       <div class="profile-dropdown" id="profileDropdown"></div>
@@ -554,7 +631,24 @@ body.on-home .home-bg{opacity:1}
   <button class="mtab" data-page="rankings" onclick="showPage('rankings')">Rankings</button>
 </div>
 <div class="toast" id="toast"></div>
-<div class="version-badge">v7.0.1</div>
+<div class="version-badge">v7.1.0</div>
+
+<!-- WHAT'S NEW (drawer on desktop, bottom sheet on phones) -->
+<div class="wn" id="wn" aria-hidden="true">
+  <div class="wn-backdrop" onclick="closeWhatsNew()"></div>
+  <div class="wn-panel" id="wnPanel" role="dialog" aria-modal="true" aria-labelledby="wnTitle">
+    <div class="wn-head" id="wnHead">
+      <div>
+        <div class="wn-eyebrow" id="wnEyebrow"></div>
+        <h2 class="wn-title" id="wnTitle">What’s new</h2>
+      </div>
+      <button class="wn-close" id="wnClose" type="button" onclick="closeWhatsNew()" aria-label="Close">
+        <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12"/></svg>
+      </button>
+    </div>
+    <div class="wn-body" id="wnBody"></div>
+  </div>
+</div>
 
 <!-- HOME -->
 <div class="page active" id="page-home">
@@ -1846,6 +1940,177 @@ async function init(){
     history.replaceState({page:'home'},'','#home');
   }
 }
+
+// ── WHAT'S NEW ────────────────────────────────────────────────────────────
+// To announce a release, add ONE object at the TOP of RELEASES (newest first):
+//   v      version, same as the app-version meta tag (the console warns if they differ)
+//   date   'YYYY-MM-DD' the release really went live (shown as "3 days ago", full date on hover)
+//   title  short headline        blurb  one friendly sentence
+//   items  [type, text] pairs; type = 'new' | 'improved' | 'fixed' | 'removed'
+// Write for visitors, not developers (technical detail lives in CHANGELOG.md).
+// Only list releases that really shipped; patch/beta noise can be skipped.
+const RELEASES=[
+  {v:'7.1.0',date:'2026-12-05',title:'What’s new, in one place',
+   blurb:'Every update to Orach now has a home, newest first.',
+   items:[
+     ['new','This panel: open “What’s new” in the sidebar (or the sparkle icon on phones) to see what changed and when.'],
+     ['new','A small gold “New” marker shows up when there’s an update you haven’t opened yet, and goes away once you’ve looked.']
+   ]},
+  {v:'7.0.1',date:'2026-11-29',title:'Spoiler tags and safer comments',
+   blurb:'Talk about the big reveals without ruining them for anyone.',
+   items:[
+     ['new','Spoiler tags in comments: wrap text in ||double bars|| or use the “Spoiler” button under the comment box. Readers click to reveal.'],
+     ['improved','The DC tile on Home has a bigger, cleaner logo.'],
+     ['fixed','Comments are now escaped before they are shown, so text containing code can no longer break the page.'],
+     ['removed','Download links were removed from title pages.']
+   ]},
+  {v:'7.0.0',date:'2026-11-20',title:'The new look',
+   blurb:'Orach was redesigned from the ground up.',
+   items:[
+     ['new','A left sidebar on desktop, a bottom tab bar on phones, and search at the top right.'],
+     ['new','Home shows three universes (Marvel, DC, Star Wars) with your “N of M rated” progress when you’re signed in.'],
+     ['new','Numbered poster cards with the friends’ ★ average, plus All / Movies / Series / Unrated filters.'],
+     ['new','DCAMU now lives inside DC as a tab next to DCU.'],
+     ['new','VisionQuest and Daredevil: Born Again Season 2 are ready to rate.'],
+     ['improved','Rankings: a podium for the top 3, and Grid / Wide / Table views for the rest.'],
+     ['improved','Every season of The Defenders Saga has its own poster.'],
+     ['improved','Accounts use secure sign-in with hashed passwords.'],
+     ['removed','The IMDb Animations Top 50 section.']
+   ]},
+  {v:'6.1.3',date:'2026-10-22',title:'Search fix',
+   blurb:'A small but annoying bug, gone.',
+   items:[
+     ['fixed','A stray “No titles found” box no longer appears when your browser autofills the search field.']
+   ]}
+];
+const WN_TAGS={new:'New',improved:'Improved',fixed:'Fixed',removed:'Removed'};
+const WN_SEEN_KEY='orach_wn_seen';
+let wnSeenMem=null,wnNewIds=new Set(),wnOpener=null;
+function wnGetSeen(){let v=null;try{v=localStorage.getItem(WN_SEEN_KEY);}catch(e){}return v||wnSeenMem;}
+function wnSetSeen(v){wnSeenMem=v;try{localStorage.setItem(WN_SEEN_KEY,v);}catch(e){}}
+// How many releases the visitor has not opened yet (a first-time visitor counts just the latest one).
+function wnNewCount(){
+  const seen=wnGetSeen();
+  if(seen===RELEASES[0].v)return 0;
+  const i=RELEASES.findIndex(r=>r.v===seen);
+  return i>0?i:1;
+}
+function updateWnPip(){
+  const n=wnNewCount(),pip=document.getElementById('wnPip'),btn=document.getElementById('wnTrigger');
+  pip.hidden=n===0;
+  pip.textContent=n>1?n+' new':'New';
+  btn.setAttribute('aria-label',n?`What’s new, ${n} unread update${n>1?'s':''}`:'What’s new');
+}
+function wnParseDate(d){const a=d.split('-').map(Number);return new Date(a[0],a[1]-1,a[2]);}
+function wnAgo(d){
+  const t=new Date(),today=new Date(t.getFullYear(),t.getMonth(),t.getDate());
+  const days=Math.round((today-wnParseDate(d))/86400000);
+  if(days<0)return wnParseDate(d).toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+  const rtf=new Intl.RelativeTimeFormat('en',{numeric:'auto'});
+  if(days<7)return rtf.format(-days,'day');
+  if(days<30)return rtf.format(-Math.floor(days/7),'week');
+  if(days<365)return rtf.format(-Math.floor(days/30),'month');
+  return rtf.format(-Math.floor(days/365),'year');
+}
+function wnTime(r){
+  const full=wnParseDate(r.date).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+  return `<time class="wn-time" datetime="${r.date}" title="${full}">${wnAgo(r.date)}</time>`;
+}
+function wnItems(r){
+  return `<ul class="wn-items">${r.items.map(it=>`<li class="wn-item"><span class="wn-tag ${it[0]}">${WN_TAGS[it[0]]||it[0]}</span><span>${escapeHtml(it[1])}</span></li>`).join('')}</ul>`;
+}
+function renderWhatsNew(){
+  const latest=RELEASES[0],older=RELEASES.slice(1);
+  document.getElementById('wnEyebrow').textContent='Orach v'+latest.v;
+  let h=`<section class="wn-hero" aria-label="Latest release">
+    <div class="wn-hero-top"><span class="wn-ver">${escapeHtml(latest.v)}</span><span class="wn-chip solid">Latest</span>${wnNewIds.has(latest.v)?'<span class="wn-chip">New</span>':''}${wnTime(latest)}</div>
+    <div class="wn-rtitle">${escapeHtml(latest.title)}</div>
+    <p class="wn-blurb">${escapeHtml(latest.blurb)}</p>
+    ${wnItems(latest)}
+  </section>`;
+  if(older.length){
+    h+=`<div class="wn-sub">Earlier</div><ol class="wn-tl">${older.map((r,i)=>`
+      <li class="wn-rel${wnNewIds.has(r.v)?' is-new':''}">
+        <div class="wn-card">
+          <button class="wn-rbtn" type="button" aria-expanded="false" aria-controls="wnr${i}" onclick="wnToggle(this)">
+            <span class="wn-rtop"><span class="wn-rver">${escapeHtml(r.v)}</span>${wnNewIds.has(r.v)?'<span class="wn-chip">New</span>':''}${wnTime(r)}</span>
+            <span class="wn-rsum">${escapeHtml(r.title)}</span>
+            <svg class="wn-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6"/></svg>
+          </button>
+          <div class="wn-rpanel" id="wnr${i}"><div class="wn-rinner"><div class="wn-rin"><p class="wn-blurb">${escapeHtml(r.blurb)}</p>${wnItems(r)}</div></div></div>
+        </div>
+      </li>`).join('')}</ol>`;
+  }
+  document.getElementById('wnBody').innerHTML=h;
+}
+function wnToggle(btn){
+  const rel=btn.closest('.wn-rel'),open=rel.classList.toggle('open');
+  btn.setAttribute('aria-expanded',open?'true':'false');
+}
+function openWhatsNew(e){
+  if(e)e.stopPropagation();
+  closeProfileMenu();
+  const root=document.getElementById('wn');
+  if(root.classList.contains('open'))return;
+  wnNewIds=new Set(RELEASES.slice(0,wnNewCount()).map(r=>r.v));
+  renderWhatsNew();
+  wnOpener=document.activeElement;
+  root.classList.add('open');
+  root.setAttribute('aria-hidden','false');
+  document.getElementById('wnTrigger').setAttribute('aria-expanded','true');
+  document.documentElement.classList.add('wn-lock');
+  document.getElementById('wnBody').scrollTop=0;
+  wnSetSeen(RELEASES[0].v);
+  updateWnPip();
+  requestAnimationFrame(()=>document.getElementById('wnClose').focus({preventScroll:true}));
+}
+function closeWhatsNew(){
+  const root=document.getElementById('wn');
+  if(!root.classList.contains('open'))return;
+  root.classList.remove('open');
+  root.setAttribute('aria-hidden','true');
+  document.getElementById('wnTrigger').setAttribute('aria-expanded','false');
+  document.documentElement.classList.remove('wn-lock');
+  const panel=document.getElementById('wnPanel');
+  panel.style.transform='';panel.style.transition='';
+  if(wnOpener&&wnOpener.focus)wnOpener.focus({preventScroll:true});
+  wnOpener=null;
+}
+document.addEventListener('keydown',(e)=>{
+  const root=document.getElementById('wn');
+  if(!root||!root.classList.contains('open'))return;
+  if(e.key==='Escape'){e.preventDefault();closeWhatsNew();return;}
+  if(e.key==='Tab'){
+    const f=[...root.querySelectorAll('button')];
+    if(!f.length)return;
+    const first=f[0],last=f[f.length-1];
+    if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+    else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+    else if(!root.contains(document.activeElement)){e.preventDefault();first.focus();}
+  }
+});
+// Phones: drag the sheet's header down to close it.
+(function(){
+  const head=document.getElementById('wnHead'),panel=document.getElementById('wnPanel');
+  let y0=null,dy=0;
+  head.addEventListener('touchstart',(e)=>{
+    if(!window.matchMedia('(max-width:680px)').matches)return;
+    y0=e.touches[0].clientY;dy=0;panel.style.transition='none';
+  },{passive:true});
+  head.addEventListener('touchmove',(e)=>{
+    if(y0===null)return;
+    dy=Math.max(0,e.touches[0].clientY-y0);
+    panel.style.transform='translateY('+dy+'px)';
+  },{passive:true});
+  head.addEventListener('touchend',()=>{
+    if(y0===null)return;
+    const d=dy;y0=null;panel.style.transition='';
+    if(d>90)closeWhatsNew();else panel.style.transform='';
+  });
+})();
+updateWnPip();
+(function(){const m=document.querySelector('meta[name="app-version"]');if(m&&m.content!==RELEASES[0].v)console.warn('Orach: app-version ('+m.content+') differs from the newest RELEASES entry ('+RELEASES[0].v+')');})();
+
 init();
 </script>
 </body>

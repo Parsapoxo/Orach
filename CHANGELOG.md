@@ -2,6 +2,11 @@
 
 Versioning: Semantic Versioning (MAJOR.MINOR.PATCH). Early versions (2.x) used a simpler scheme (+0.1 small / round up for big).
 
+## 7.1.0
+- New "What's new" panel: a "What's new" item above the account card in the sidebar (a sparkle icon in the top bar on phones) opens a drawer on desktop and a bottom sheet on phones (close with the X, a click outside, Esc, or by dragging the sheet down). The latest release is shown as a highlighted card; earlier releases sit on a timeline as collapsed cards (version, relative date such as "6 days ago" with the full date on hover, headline) that expand to show the changes, each tagged New / Improved / Fixed / Removed.
+- A gold "New" marker appears next to the trigger when there is a release the visitor has not opened yet ("2 new" if several); it disappears after opening the panel. The last seen version is kept in `localStorage` (`orach_wn_seen`), so nothing is stored on the server.
+- Release data lives in one `RELEASES` array at the end of the script (newest first, instructions in the comment above it); a console warning appears if its newest version differs from the `app-version` meta tag. It lists only real releases with their git dates (7.1.0, 7.0.1, 7.0.0, 6.1.3); older versions have no verifiable dates and are left out.
+- Accessible: dialog role, focus moves into the panel and returns to the trigger on close, Tab is kept inside, reduced-motion respected. No new dependencies, no backdrop blur.
 ## 7.0.1
 - DC logo on the Home tile: the logo is bigger (68px desktop / 56px phone) and `logos/dc.svg` now has a white disc behind it, so the "DC" letters are filled white instead of showing the dark background through the cut-outs.
 - Comments: new spoiler tags. Wrap text in `||like this||` (or select text and press the new "🙈 Spoiler" button under the comment box); it shows as a hidden bar on the title page and is revealed by clicking it. No database change (the markup is stored inside the comment text).
