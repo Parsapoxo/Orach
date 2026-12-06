@@ -2,6 +2,12 @@
 
 Versioning: Semantic Versioning (MAJOR.MINOR.PATCH). Early versions (2.x) used a simpler scheme (+0.1 small / round up for big).
 
+## 7.3.0
+- **Personal Stats redesign.** The old "My profile" page (a plain list of rated titles) is now **My Stats** (menu item "My stats"), a dashboard computed only from the catalog (`MOVIES`) and the `ratings` table. Nothing is estimated: Orach has no "watched" data, so there is no watch time, and genre / cast / runtime are not in the catalog, so no favourite genre or actor.
+- Overview: progress ring (rated / catalog, seasons that share a title page count once, coming-soon titles excluded), average and median score, your average gap versus everyone else's average on the same titles (needs titles others rated; the verdict sentence appears from 3 shared titles) and versus IMDb (only titles with an IMDb score).
+- Sections: score histogram (click a bar to filter the list), progress and averages per universe plus phase chips (✓ when a phase is complete), highlights (favourite, lowest, biggest positive / negative gap versus others), directors you rate highest (>= 2 rated titles), average by release decade (>= 2 decades), activity by month, milestones with progress. Sections without enough data show a short hint instead of empty charts.
+- Dates are when a rating was last saved (editing a rating moves it); the page says so. The list of all ratings keeps its old behaviour and gains universe chips and sorting (recent, highest, lowest, biggest gap, A–Z).
+- Empty state (no ratings) points to Discover. No new dependencies, no database change; code reuses `dvData()` for the de-duplicated title list. `RELEASES` has a new entry.
 ## 7.2.0
 - New **Discover** page (sidebar item between Star Wars and Rankings; fifth tab on phones). It filters the whole catalog (131 unique titles; seasons that share a title page count once, coming-soon titles are left out) in the browser, so changing a filter makes no network request.
 - Filters (all combine): universe (multi-select, with live counts), movie/series, release year range, IMDb score range, friends' average rating (min), "Overlooked" (0–1 friend ratings), and for signed-in users "Not rated / Rated by me". Text search covers title, director, phase and year. Only metadata that exists in the catalog is offered: genre, country, language and runtime are not in the data (OMDb would need one request per title, against a shared daily quota), so those filters were deliberately left out.

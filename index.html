@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<!-- Orach — v7.2.0 -->
+<!-- Orach — v7.3.0 -->
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="app-version" content="7.2.0" />
+<meta name="app-version" content="7.3.0" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Orach</title>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -720,6 +720,82 @@ html.wn-lock{overflow:hidden}
   .dv-skel i{animation:none}
   .dv-grid .poster-card.dv-in{animation:none}
 }
+/* MY STATS (7.3) */
+#page-profile #profileList{max-width:1100px}
+.ps-sec{margin-top:2.4rem}
+.ps-h{display:flex;align-items:baseline;gap:12px;margin-bottom:.9rem;flex-wrap:wrap}
+.ps-h h3{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:30px;letter-spacing:.02em}
+.ps-h span{font-size:13px;color:var(--text3)}
+.ps-card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:1.2rem 1.3rem}
+.ps-hint{font-size:13px;color:var(--text3);padding:.9rem 1.1rem;border:1px dashed var(--border2);border-radius:14px;margin-top:.7rem}
+.ps-hnote{font-size:12px;color:var(--text3);margin-top:.9rem}
+.ps-hero{display:grid;grid-template-columns:auto 1fr;gap:2.4rem;align-items:center;margin-top:1.6rem;padding:1.6rem 2rem;background:var(--surface);border:1px solid var(--border);border-radius:22px}
+.ps-ring{position:relative;width:170px;height:170px}
+.ps-ring svg{transform:rotate(-90deg);display:block}
+.ps-ring circle{fill:none;stroke-width:11}
+.ps-ring .bg{stroke:var(--bg3)}
+.ps-ring .fg{stroke:var(--accent);stroke-linecap:round;stroke-dashoffset:100;transition:stroke-dashoffset 1.2s cubic-bezier(.2,.7,.2,1)}
+.go .ps-ring .fg{stroke-dashoffset:calc(100 - var(--p))}
+.ps-ring b{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font:400 56px/1 'Bebas Neue',sans-serif}
+.ps-ring small{font:500 11px 'DM Sans',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--text3);margin-top:4px}
+.ps-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem}
+.ps-stat .v{font:400 42px/1 'Bebas Neue',sans-serif}
+.ps-stat .l{font-size:13px;color:var(--text2);margin-top:6px}
+.ps-stat .t{font-size:11px;color:var(--text3);margin-top:2px}
+.ps-verdict{margin-top:1.3rem;padding-top:1.1rem;border-top:1px solid var(--border);font-size:15px;color:var(--accent)}
+.ps-hist{position:relative;display:grid;grid-template-columns:repeat(10,1fr);gap:8px;height:190px}
+.ps-hb{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;height:100%;background:none;border:none;color:var(--text2);padding:0;cursor:pointer}
+.ps-hb i{display:block;width:100%;height:0;min-height:3px;border-radius:9px 9px 3px 3px;background:var(--border2);transition:height .8s cubic-bezier(.2,.7,.2,1),background .2s}
+.go .ps-hb i{height:var(--h)}
+.ps-hb:hover i,.ps-hb.on i{background:var(--accent)}
+.ps-hb em{font:500 11px 'DM Mono',monospace;font-style:normal;min-height:14px}
+.ps-hb span{font:500 12px 'DM Mono',monospace;color:var(--text3)}
+.ps-mean{position:absolute;top:0;bottom:30px;width:0;border-left:1px dashed var(--accent);pointer-events:none;opacity:.8}
+.ps-mean span{position:absolute;top:-2px;left:6px;font:500 11px 'DM Mono',monospace;color:var(--accent);background:var(--surface);padding:0 4px;white-space:nowrap}
+.ps-urow+.ps-urow{margin-top:1.3rem;padding-top:1.3rem;border-top:1px solid var(--border)}
+.ps-row{display:grid;grid-template-columns:150px 1fr auto;gap:14px;align-items:center;padding:7px 0}
+.ps-lb{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:500;min-width:0}
+.ps-lb i{width:9px;height:9px;border-radius:50%;flex:none}
+.ps-track{height:9px;background:var(--bg3);border-radius:9px;overflow:hidden}
+.ps-track i{display:block;height:100%;width:0;border-radius:9px;background:var(--accent);transition:width 1s cubic-bezier(.2,.7,.2,1)}
+.go .ps-track i{width:var(--w)}
+.ps-val{font:500 13px 'DM Mono',monospace;color:var(--text2);text-align:right;min-width:64px}
+.ps-val small{color:var(--text3)}
+.ps-sm{font-size:13px;color:var(--text3);margin-top:2px}
+.ps-sm b{color:var(--text)}
+.ps-phs{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.ps-ph{font-size:12px;color:var(--text2);padding:5px 11px;border-radius:99px;border:1px solid var(--border);background:linear-gradient(90deg,rgba(242,184,75,.16) var(--w),transparent var(--w))}
+.ps-ph b{font:500 11px 'DM Mono',monospace;color:var(--text3);margin-left:4px}
+.ps-ph.done{border-color:var(--accent);color:var(--accent)}
+.ps-hl{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.ps-pick{display:flex;gap:14px;align-items:center;cursor:pointer;transition:border-color .2s,transform .2s}
+.ps-pick:hover{border-color:var(--text3);transform:translateY(-2px)}
+.ps-k{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--accent)}
+.ps-pt{font-size:15px;font-weight:600;margin-top:3px}
+.ps-pm{font:500 12px 'DM Mono',monospace;color:var(--text2);margin-top:3px}
+.ps-two{display:grid;grid-template-columns:1fr 1fr;gap:0 1.5rem;align-items:start}
+.ps-two .ps-row{grid-template-columns:110px 1fr auto}
+.ps-months{display:flex;align-items:flex-end;gap:8px;height:150px}
+.ps-mc{flex:1;max-width:64px;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px}
+.ps-mc i{display:block;width:100%;height:0;min-height:3px;border-radius:7px 7px 3px 3px;background:var(--accent);opacity:.85;transition:height .8s cubic-bezier(.2,.7,.2,1)}
+.go .ps-mc i{height:calc(var(--h) * .72)}
+.ps-mc em{font:500 11px 'DM Mono',monospace;font-style:normal;min-height:14px}
+.ps-mc span{font:500 11px 'DM Mono',monospace;color:var(--text3)}
+.ps-badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.ps-badge{display:flex;flex-direction:column;gap:3px;padding:14px;border-radius:16px;border:1px solid var(--border);background:var(--surface);opacity:.5}
+.ps-badge.on{opacity:1;border-color:var(--accent)}
+.ps-badge span{font-size:22px}
+.ps-badge b{font-size:13px;font-weight:600}
+.ps-badge small{font:500 11px 'DM Mono',monospace;color:var(--text3)}
+.ps-badge.on small{color:var(--accent)}
+.ps-ctl{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:1rem}
+.ps-ctl .cat-chips{margin:0}
+.ps-sel{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:99px;padding:8px 14px;font-size:13px}
+.ps-d{font:500 12px 'DM Mono',monospace;color:var(--text3)}
+.ps-d.up{color:#6fd39a}.ps-d.dn{color:#f07a7a}
+@media(max-width:900px){.ps-two{grid-template-columns:1fr}.ps-stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:680px){.ps-hero{grid-template-columns:1fr;justify-items:center;padding:1.3rem;gap:1.4rem}.ps-hero>div:last-child{width:100%}.ps-row,.ps-two .ps-row{grid-template-columns:96px 1fr auto}.ps-hist{gap:4px}.ps-months{gap:4px}.ps-ctl{flex-direction:column;align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){.ps-ring .fg,.ps-hb i,.ps-track i,.ps-mc i{transition:none}}
 </style>
 </head>
 <body>
@@ -765,7 +841,7 @@ html.wn-lock{overflow:hidden}
   <button class="mtab" data-page="rankings" onclick="showPage('rankings')">Rankings</button>
 </div>
 <div class="toast" id="toast"></div>
-<div class="version-badge">v7.2.0</div>
+<div class="version-badge">v7.3.0</div>
 
 <!-- WHAT'S NEW (drawer on desktop, bottom sheet on phones) -->
 <div class="wn" id="wn" aria-hidden="true">
@@ -880,13 +956,13 @@ html.wn-lock{overflow:hidden}
   </div>
 </div>
 
-<!-- PROFILE -->
+<!-- PROFILE / MY STATS -->
 <div class="page" id="page-profile">
   <div class="page-glow glow-gold"></div>
   <div class="rankings-wrap">
-    <div style="margin-bottom:1.5rem">
-      <h2 class="hero-title hero-gold">MY PROFILE</h2>
-      <p style="color:var(--text2);font-size:14px" id="profileSub">Titles you've rated</p>
+    <div style="margin-bottom:.5rem">
+      <h2 class="hero-title hero-gold">MY STATS</h2>
+      <p style="color:var(--text2);font-size:14px" id="profileSub">Your taste, measured</p>
     </div>
     <div id="profileList"></div>
   </div>
@@ -1311,7 +1387,7 @@ function updateNav(){
   const adminItem=(u===ADMIN_USERNAME)?`<button class="dropdown-item" onclick="goToAdmin()">Fix ratings (admin)</button>`:'';
   document.getElementById('profileDropdown').innerHTML=u
     ?`<div class="dropdown-user">${u}</div>
-      <button class="dropdown-item" onclick="goToProfile()">View my profile</button>
+      <button class="dropdown-item" onclick="goToProfile()">My stats</button>
       ${adminItem}
       <button class="dropdown-item" onclick="closeProfileMenu();doLogout()">Log out</button>`
     :`<button class="dropdown-item" onclick="closeProfileMenu();showPage('auth')">Sign in</button>`;
@@ -1706,32 +1782,138 @@ function renderRkRest(){
   el.innerHTML=top.slice(3).map(row[rkView]).join('');
 }
 
-// ── PROFILE ───────────────────────────────────────────────────────────────
+// ── MY STATS ──────────────────────────────────────────────────────────────
+// Built only from the catalog (MOVIES) and the ratings table. Orach has no "watched" data, so nothing is
+// estimated: a date is when a rating was last saved, and genre / cast / runtime do not exist in the catalog.
+const PS_UNI=[['Marvel','Marvel','#e23b3b'],['DC','DC (DCU)','#5b7cfa'],['DCAMU','DCAMU','#8aa0ff'],['Star Wars','Star Wars','#e8c468']];
+let psF={u:'all',b:null,o:'recent'},psM=[];
+const ps1=v=>(Math.round(v*10)/10).toFixed(1);
+const psMean=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:null;
+const psSg=v=>(v>0.049?'+':v<-0.049?'−':'±')+ps1(Math.abs(v));
+const psMed=a=>{if(!a.length)return null;const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2;};
+const PS_SORT={recent:(a,b)=>new Date(b.date)-new Date(a.date),high:(a,b)=>b.score-a.score||a.it.title.localeCompare(b.it.title),low:(a,b)=>a.score-b.score||a.it.title.localeCompare(b.it.title),diff:(a,b)=>Math.abs(b.d??-1)-Math.abs(a.d??-1),az:(a,b)=>a.it.title.localeCompare(b.it.title)};
+function psBuild(){
+  dvData();
+  const me=state.currentUser,oth=new Map();
+  Object.values(allRatingsCache).forEach(r=>{if(r.username===me)return;const o=oth.get(r.seriesId)||[0,0];o[0]+=r.score;o[1]++;oth.set(r.seriesId,o);});
+  const rows=[];
+  DV.items.forEach(it=>{
+    const r=allRatingsCache[me+'_'+it.id];if(!r)return;
+    const o=oth.get(it.id),fr=o?o[0]/o[1]:null;
+    rows.push({it,score:r.score,date:r.date,fr,frN:o?o[1]:0,d:fr===null?null:r.score-fr});
+  });
+  return rows;
+}
+function psRow(x,i){
+  const d=x.d===null?'':`<span class="ps-d ${x.d>=.05?'up':x.d<=-.05?'dn':''}" title="Your score minus the average of everyone else">${psSg(x.d)}</span>`;
+  const fr=x.fr===null?'only you so far':`others ★ ${ps1(x.fr)} (${x.frN})`;
+  return `<div class="rank-row" style="animation-delay:${(i%10)*30}ms" onclick="openDetail(${x.it.id},'profile')">${rankPosterHtml(x.it.rep)}<div class="rank-info"><div class="rank-title">${x.it.title}</div><div class="rank-meta">${x.it.universe} · ${x.it.year||'TBA'} · ${fr} · saved ${formatDate(x.date)}</div></div>${d}<span class="rank-score">★ ${ps1(x.score)}</span></div>`;
+}
+function psPick(label,x,val){
+  return `<div class="ps-card ps-pick" onclick="openDetail(${x.it.id},'profile')">${rankPosterHtml(x.it.rep)}<div><div class="ps-k">${label}</div><div class="ps-pt">${x.it.title}</div><div class="ps-pm">${val}</div></div></div>`;
+}
+function psCtlHtml(){
+  const us=PS_UNI.filter(u=>psM.some(x=>x.it.universe===u[0]));
+  const chip=(on,fn,t)=>`<button class="cat-chip${on?' active':''}" onclick="${fn}">${t}</button>`;
+  const opts=[['recent','Recently saved'],['high','Highest'],['low','Lowest'],['diff','Biggest gap vs others'],['az','A–Z']].map(o=>`<option value="${o[0]}"${psF.o===o[0]?' selected':''}>${o[1]}</option>`).join('');
+  return `<div class="cat-chips">${chip(psF.u==='all',"psSet('u','all')",'All')}${us.map(u=>chip(psF.u===u[0],`psSet('u','${u[0]}')`,u[1])).join('')}${psF.b!==null?chip(true,"psSet('b',null)",`Scores ${psF.b}.x ✕`):''}</div><select class="ps-sel" onchange="psSet('o',this.value)" aria-label="Sort">${opts}</select>`;
+}
+function psSet(k,v){
+  psF[k]=v;if(k==='b'&&psF.b===v&&false)psF.b=null;
+  psRefresh();
+}
+function psBar(i){psF.b=psF.b===i?null:i;psRefresh();}
+function psRefresh(){
+  const c=document.getElementById('psCtl');if(!c)return;
+  c.innerHTML=psCtlHtml();
+  document.querySelectorAll('.ps-hb').forEach((b,i)=>b.classList.toggle('on',psF.b===i+1));
+  const r=psM.filter(x=>(psF.u==='all'||x.it.universe===psF.u)&&(psF.b===null||Math.min(10,Math.max(1,Math.floor(x.score)))===psF.b)).sort(PS_SORT[psF.o]);
+  document.getElementById('psList').innerHTML=r.length?r.map(psRow).join(''):'<div class="empty-state" style="padding:2rem"><p>No ratings match these filters.</p></div>';
+  psPosters(r.map(x=>x.it.rep));
+}
+function psPosters(reps){
+  preloadPosters(reps).then(()=>document.querySelectorAll('#profileList [data-poster]').forEach(el=>{
+    const u=posterCache[el.dataset.poster];if(u&&u!=='N/A'&&!el.querySelector('img'))injectPoster(el,u,el.querySelector('.poster-emoji'));
+  }));
+}
 async function renderProfile(){
-  const list=document.getElementById('profileList');
+  const el=document.getElementById('profileList');
   if(!state.currentUser)return;
   await loadAllRatings();
-  const mine=Object.values(allRatingsCache)
-    .filter(r=>r.username===state.currentUser)
-    .map(r=>({...r,series:MOVIES.find(m=>m.id===r.seriesId)}))
-    .filter(r=>r.series)
-    .sort((a,b)=>new Date(b.date)-new Date(a.date));
-  document.getElementById('profileSub').textContent=mine.length
-    ?`${mine.length} title${mine.length!==1?'s':''} you've rated`
-    :"Titles you've rated";
-  if(!mine.length){
-    list.innerHTML='<div class="empty-state"><div class="big">⭐</div><p>You haven\'t rated anything yet. Go rate something!</p></div>';
+  psF={u:'all',b:null,o:'recent'};
+  psM=psBuild();
+  psPaint(el);
+}
+function psPaint(el){
+  const R=psM,n=R.length,total=DV.items.length,sub=document.getElementById('profileSub');
+  if(!n){
+    sub.textContent='Rate a few titles and this page fills up';
+    el.innerHTML='<div class="empty-state"><div class="big">⭐</div><p>You haven\'t rated anything yet.</p><button class="cat-chip active" style="margin-top:1rem" onclick="showPage(\'discover\')">Find something to rate</button></div>';
     return;
   }
-  list.innerHTML=mine.map((r,i)=>{
-    const s=r.series,delay=(i%10)*30;
-    return `<div class="rank-row" style="animation-delay:${delay}ms" onclick="openDetail(${s.id},'profile')">
-      ${rankPosterHtml(s)}
-      <div class="rank-info"><div class="rank-title">${s.title}</div><div class="rank-meta">${s.genre} · ${s.year||'TBA'} · rated ${formatDate(r.date)}</div></div>
-      <span class="rank-score">★ ${r.score}</span>
-    </div>`;
+  sub.textContent=`${n} of ${total} titles rated`;
+  const sc=R.map(x=>x.score),mean=psMean(sc),med=psMed(sc);
+  const fp=R.filter(x=>x.d!==null),fd=fp.length?psMean(fp.map(x=>x.d)):null;
+  const ip=R.filter(x=>x.it.imdb!==null),idl=ip.length?psMean(ip.map(x=>x.score-x.it.imdb)):null;
+  const verdict=fp.length<3?'':fd>=.4?'You rate higher than everyone else on Orach':fd<=-.4?'You are a tougher critic than everyone else on Orach':'You and the rest of Orach are in step';
+  const pct=Math.round(n/total*100);
+  const stat=(v,l,t)=>`<div class="ps-stat"><div class="v">${v}</div><div class="l">${l}</div>${t?`<div class="t">${t}</div>`:''}</div>`;
+  // histogram
+  const hc=Array(10).fill(0);R.forEach(x=>hc[Math.min(10,Math.max(1,Math.floor(x.score)))-1]++);
+  const hmax=Math.max(...hc);
+  const hist=hc.map((c,i)=>`<button class="ps-hb" onclick="psBar(${i+1})" title="${c} title${c!==1?'s':''} between ${i+1}.0 and ${i+1}.9"><em>${c||''}</em><i style="--h:${c/hmax*80}%"></i><span>${i+1}</span></button>`).join('');
+  // universes + phases
+  const uni=PS_UNI.map(u=>{
+    const items=DV.items.filter(i=>i.universe===u[0]);if(!items.length)return '';
+    const mine=R.filter(x=>x.it.universe===u[0]),o=mine.filter(x=>x.fr!==null);
+    const ph=new Map();items.forEach(i=>{const k=i.phase||'Other',p=ph.get(k)||{t:0,r:0,o:9e9};p.t++;p.o=Math.min(p.o,i.order);if(mine.some(x=>x.it.id===i.id))p.r++;ph.set(k,p);});
+    const chips=ph.size<2&&ph.has('Other')?'':[...ph].filter(p=>p[1].r).sort((a,b)=>a[1].o-b[1].o).map(p=>`<span class="ps-ph${p[1].r===p[1].t?' done':''}" style="--w:${p[1].r/p[1].t*100}%">${p[1].r===p[1].t?'✓ ':''}${p[0]} <b>${p[1].r}/${p[1].t}</b></span>`).join('');
+    return `<div class="ps-urow"><div class="ps-row"><span class="ps-lb"><i style="background:${u[2]}"></i>${u[1]}</span><div class="ps-track"><i style="--w:${mine.length/items.length*100}%;background:${u[2]}"></i></div><span class="ps-val">${mine.length}/${items.length}</span></div>${mine.length?`<div class="ps-sm">Your average <b>★ ${ps1(psMean(mine.map(x=>x.score)))}</b>${o.length?` · others on the same titles <b>★ ${ps1(psMean(o.map(x=>x.fr)))}</b>`:''}</div><div class="ps-phs">${chips}</div>`:''}</div>`;
   }).join('');
-  preloadPosters(mine.map(r=>r.series));
+  // highlights
+  const by=[...R].sort(PS_SORT.high),top=by[0],low=by[by.length-1];
+  const up=fp.filter(x=>x.d>=.5).sort((a,b)=>b.d-a.d)[0],dn=fp.filter(x=>x.d<=-.5).sort((a,b)=>a.d-b.d)[0];
+  const lone=R.filter(x=>x.frN===0).length;
+  const hl=[psPick('Your favorite',top,`★ ${ps1(top.score)}`)];
+  if(low&&low.it.id!==top.it.id)hl.push(psPick('Your lowest',low,`★ ${ps1(low.score)}`));
+  const shown=new Set(hl.length?[top.it.id,low.it.id]:[]);
+  if(up&&!shown.has(up.it.id))hl.push(psPick('You love it more than others',up,`★ ${ps1(up.score)} vs ${ps1(up.fr)} (${psSg(up.d)})`));
+  if(dn&&!shown.has(dn.it.id))hl.push(psPick('Others love it more than you',dn,`★ ${ps1(dn.score)} vs ${ps1(dn.fr)} (${psSg(dn.d)})`));
+  // directors
+  const dm=new Map();R.forEach(x=>{if(!x.it.director)return;const a=dm.get(x.it.director)||[];a.push(x.score);dm.set(x.it.director,a);});
+  const dirs=[...dm].filter(d=>d[1].length>=2).map(d=>[d[0],psMean(d[1]),d[1].length]).sort((a,b)=>b[1]-a[1]||b[2]-a[2]).slice(0,6);
+  const bars=(rows)=>rows.map(r=>`<div class="ps-row"><span class="ps-lb">${r[0]}</span><div class="ps-track"><i style="--w:${r[1]*10}%"></i></div><span class="ps-val">★ ${ps1(r[1])} <small>·${r[2]}</small></span></div>`).join('');
+  // decades
+  const dc=new Map();R.forEach(x=>{if(!x.it.year)return;const k=Math.floor(x.it.year/10)*10,a=dc.get(k)||[];a.push(x.score);dc.set(k,a);});
+  const decs=[...dc].sort((a,b)=>a[0]-b[0]).map(d=>[d[0]+'s',psMean(d[1]),d[1].length]);
+  // months (date = last time a rating was saved)
+  const mm=new Map();R.forEach(x=>{const d=new Date(x.date);if(isNaN(d))return;const k=d.getFullYear()*12+d.getMonth();mm.set(k,(mm.get(k)||0)+1);});
+  let months='';
+  if(mm.size){const ks=[...mm.keys()],last=Math.max(...ks),first=Math.max(Math.min(...ks),last-11),mx=Math.max(...[...mm].filter(m=>m[0]>=first).map(m=>m[1]));
+    for(let k=first;k<=last;k++){const c=mm.get(k)||0,d=new Date(Math.floor(k/12),k%12,1);months+=`<div class="ps-mc" title="${c} rating${c!==1?'s':''} saved"><em>${c||''}</em><i style="--h:${c/mx*100}%"></i><span>${d.toLocaleDateString('en-GB',{month:'short'})}</span></div>`;}}
+  // milestones
+  const ms=[['🎬','First rating',n>=1,Math.min(n,1)+'/1']];
+  [10,25,50,100].forEach(t=>ms.push(['⭐',`${t} titles rated`,n>=t,Math.min(n,t)+'/'+t]));
+  PS_UNI.forEach(u=>{const t=DV.items.filter(i=>i.universe===u[0]).length,r=R.filter(x=>x.it.universe===u[0]).length;if(t)ms.push(['🏁',`${u[1]} complete`,r===t,r+'/'+t]);});
+  ms.push(['💯','Gave a perfect 10',R.some(x=>x.score>=10),R.some(x=>x.score>=10)?'1/1':'0/1']);
+  const fr3=['Marvel','Star Wars'].every(g=>R.some(x=>x.it.universe===g))&&R.some(x=>x.it.universe==='DC'||x.it.universe==='DCAMU');
+  ms.push(['🌌','Rated in every franchise',fr3,fr3?'3/3':[R.some(x=>x.it.universe==='Marvel'),R.some(x=>x.it.universe==='DC'||x.it.universe==='DCAMU'),R.some(x=>x.it.universe==='Star Wars')].filter(Boolean).length+'/3']);
+  const sec=(t,s,b,cls)=>`<section class="ps-sec ${cls||''}"><div class="ps-h"><h3>${t}</h3>${s?`<span>${s}</span>`:''}</div>${b}</section>`;
+  const hint=t=>`<div class="ps-hint">${t}</div>`;
+  el.innerHTML=`<div class="ps-hero"><div class="ps-ring" style="--p:${pct}"><svg viewBox="0 0 160 160" width="170" height="170"><circle class="bg" cx="80" cy="80" r="70"/><circle class="fg" cx="80" cy="80" r="70" pathLength="100" stroke-dasharray="100"/></svg><b>${n}<small>of ${total} rated</small></b></div>
+    <div><div class="ps-stats">${stat('★ '+ps1(mean),'Average score')}${stat(ps1(med),'Median score')}${stat(fd===null?'–':psSg(fd),'vs the rest of Orach',fd===null?'Needs titles others rated too':'avg gap on '+fp.length+' shared title'+(fp.length!==1?'s':''))}${stat(idl===null?'–':psSg(idl),'vs IMDb','on '+ip.length+' title'+(ip.length!==1?'s':'')+' with an IMDb score')}</div>
+    ${verdict?`<div class="ps-verdict">${verdict}.</div>`:''}</div></div>
+  ${sec('Your scores','click a bar to filter your list below',`<div class="ps-card"><div class="ps-hist">${hist}<div class="ps-mean" style="left:calc(${(mean-1)/10*100}% )"><span>avg ${ps1(mean)}</span></div></div><div class="ps-hnote">Bars group scores by whole number (7 = 7.0–7.9)</div></div>`)}
+  ${sec('Your universes','titles rated, average score and phases you have touched',`<div class="ps-card">${uni}</div>`)}
+  ${sec('Highlights','',`<div class="ps-hl">${hl.join('')}</div>${lone?`<div class="ps-hint">${lone} of your ratings ${lone!==1?'are':'is'} on a title nobody else has rated yet.</div>`:''}`)}
+  <div class="ps-two">${sec('Directors you rate highest','two or more rated titles',dirs.length?`<div class="ps-card">${bars(dirs)}</div>`:hint('Rate two titles by the same director to see this.'))}
+  ${sec('By decade','average score by release decade',decs.length>=2?`<div class="ps-card">${bars(decs)}</div>`:hint('Rate titles from two different decades to see this.'))}</div>
+  ${sec('Activity','ratings by the month they were last saved',months?`<div class="ps-card"><div class="ps-months">${months}</div><div class="ps-hnote">Orach stores when a rating was saved, not when you watched the title. Editing a rating moves its date.</div></div>`:hint('No dates available.'))}
+  ${sec('Milestones',ms.filter(m=>m[2]).length+' of '+ms.length+' unlocked',`<div class="ps-badges">${ms.map(m=>`<div class="ps-badge${m[2]?' on':''}"><span>${m[0]}</span><b>${m[1]}</b><small>${m[2]?'Unlocked':m[3]}</small></div>`).join('')}</div>`)}
+  ${sec('All your ratings','',`<div class="ps-ctl" id="psCtl"></div><div id="psList"></div>`)}`;
+  psRefresh();
+  requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('go')));
+  el.classList.remove('go');
 }
 
 // ── ADMIN: FIX RATINGS ───────────────────────────────────────────────────
@@ -2520,6 +2702,13 @@ async function renderDiscover(){
 // Write for visitors, not developers (technical detail lives in CHANGELOG.md).
 // Only list releases that really shipped; patch/beta noise can be skipped.
 const RELEASES=[
+  {v:'7.3.0',date:'2026-12-06',title:'My Stats: your taste, measured',
+   blurb:'Your profile page is now a personal dashboard built only from the titles you have rated.',
+   items:[
+     ['new','Overview with how much of the catalog you have rated, your average and median score, and how your scores compare with everyone else on Orach and with IMDb.'],
+     ['new','A score histogram (click a bar to filter your list), progress per universe and phase, your highlights, the directors and decades you rate highest, monthly activity and milestones.'],
+     ['improved','Your ratings list can now be filtered by universe and sorted by score, date or how far you are from other people’s ratings.']
+   ]},
   {v:'7.2.0',date:'2026-12-05',title:'Discover: find something to watch',
    blurb:'A new page to filter all 131 titles at once instead of scrolling through every universe.',
    items:[
