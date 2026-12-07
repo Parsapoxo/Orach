@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<!-- Orach — v7.3.0 -->
+<!-- Orach — v7.4.0 -->
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="app-version" content="7.3.0" />
+<meta name="app-version" content="7.4.0" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Orach</title>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -796,6 +796,199 @@ html.wn-lock{overflow:hidden}
 @media(max-width:900px){.ps-two{grid-template-columns:1fr}.ps-stats{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:680px){.ps-hero{grid-template-columns:1fr;justify-items:center;padding:1.3rem;gap:1.4rem}.ps-hero>div:last-child{width:100%}.ps-row,.ps-two .ps-row{grid-template-columns:96px 1fr auto}.ps-hist{gap:4px}.ps-months{gap:4px}.ps-ctl{flex-direction:column;align-items:flex-start}}
 @media(prefers-reduced-motion:reduce){.ps-ring .fg,.ps-hb i,.ps-track i,.ps-mc i{transition:none}}
+/* COMPARE (7.4) */
+#page-compare{overflow:clip}
+.cmp-pick{position:relative;max-width:640px;margin:1.5rem auto 0;z-index:60}
+.cmp-pick .dv-search{height:52px;padding-left:18px}
+.cmp-pick .dv-search input{font-size:15px}
+.cmp-rep{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px;padding:8px 8px 8px 16px;border-radius:12px;background:rgba(242,184,75,.08);border:1px solid rgba(242,184,75,.35);font-size:13px;color:var(--text2)}
+.cmp-rep[hidden]{display:none}
+.cmp-rep b{color:var(--text);font-weight:600}
+.cmp-rep button{padding:6px 12px;border-radius:99px;background:none;border:1px solid var(--border2);color:var(--text);font-size:12px;font-weight:600}
+.cmp-list{position:absolute;left:0;right:0;top:calc(100% + 8px);background:var(--surface);border:1px solid var(--border2);border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,.6);padding:6px;max-height:min(460px,62vh);overflow-y:auto;z-index:70}
+.cmp-list[hidden]{display:none}
+.cmp-lhead{padding:10px 12px 6px;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--text3)}
+.cmp-lnote{padding:12px;font-size:13px;color:var(--text2)}
+.cmp-opt{display:flex;align-items:center;gap:12px;padding:8px 10px;border-radius:12px;cursor:pointer}
+.cmp-opt.sel,.cmp-opt:hover:not(.off){background:var(--surface2)}
+.cmp-opt.off{cursor:default;opacity:.55}
+.cmp-opt-p{position:relative;flex:none;width:36px;height:54px;border-radius:6px;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:18px}
+.cmp-opt-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.cmp-opt-t b{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cmp-opt-t small{font-size:12px;color:var(--text3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cmp-opt-t small i{font-style:normal;color:var(--accent)}
+.cmp-opt em{flex:none;font-style:normal;font-size:12px;font-weight:600;color:var(--accent)}
+.cmp-opt.off em{color:var(--text3)}
+.cmp-slots{display:flex;justify-content:center;align-items:flex-start;gap:clamp(14px,2vw,30px);margin:2.2rem 0 1.4rem;--pw:200px}
+.cmp-slots.c3{--pw:176px}.cmp-slots.empty{--pw:150px}.cmp-slots.c4{--pw:156px}
+.cmp-slot,.cmp-add-slot{width:var(--pw);flex:none}
+.cmp-slot-poster{position:relative}
+.cmp-sp{position:relative;aspect-ratio:2/3;border-radius:16px;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:44px;border:2px solid var(--c);box-shadow:0 16px 36px rgba(0,0,0,.5)}
+.cmp-slot-poster .cmp-badge{position:absolute;left:10px;top:10px;z-index:3;width:26px;height:26px;font-size:13px;box-shadow:0 2px 8px rgba(0,0,0,.5)}
+.cmp-x{position:absolute;right:8px;top:8px;z-index:3;width:30px;height:30px;border-radius:50%;background:rgba(10,10,15,.78);color:var(--text);display:flex;align-items:center;justify-content:center;transition:background .15s,color .15s}
+.cmp-x svg{width:10px;height:10px}
+.cmp-x:hover{background:var(--red);color:#fff}
+.cmp-slot-title{display:block;width:100%;margin-top:12px;background:none;color:var(--text);font-size:15px;font-weight:600;text-align:left;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cmp-slot-title:hover{color:var(--accent)}
+.cmp-slot-meta{display:flex;align-items:center;gap:7px;margin-top:5px;font-size:12px;color:var(--text3)}
+.cmp-slot-act{margin-top:8px;padding:0;background:none;color:var(--text2);font-size:12px;font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--border2)}
+.cmp-slot-act:hover{color:var(--accent)}
+.cmp-add-slot{aspect-ratio:2/3;border-radius:16px;border:2px dashed var(--border2);background:rgba(255,255,255,.015);color:var(--text2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-size:13px;font-weight:500;text-align:center;padding:0 12px;transition:border-color .2s,color .2s,background .2s}
+.cmp-add-slot:hover{border-color:var(--accent);color:var(--accent);background:rgba(242,184,75,.05)}
+.cmp-plus{width:40px;height:40px;border-radius:50%;border:1.5px solid currentColor;display:flex;align-items:center;justify-content:center;font-size:22px;line-height:1;font-weight:300}
+.cmp-badge{display:inline-flex;align-items:center;justify-content:center;flex:none;width:20px;height:20px;border-radius:50%;background:var(--c);color:#0a0a0f;font:600 11px 'DM Mono',monospace;font-style:normal}
+.cmp-legend{position:sticky;top:calc(var(--topbar) + 10px);height:0;z-index:45;opacity:0;pointer-events:none;transition:opacity .2s}
+.cmp-legend.show{opacity:1}
+.cmp-legend-in{position:absolute;left:50%;top:0;transform:translateX(-50%);display:flex;gap:16px;max-width:calc(100% - 24px);overflow-x:auto;padding:8px 16px;border-radius:99px;background:#101018;border:1px solid var(--border2);box-shadow:0 10px 30px rgba(0,0,0,.5);scrollbar-width:none}
+.cmp-legend-in::-webkit-scrollbar{display:none}
+.cmp-legend-in span{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;white-space:nowrap}
+.cmp-legend.show .cmp-legend-in{pointer-events:auto}
+.cmp-empty{max-width:1000px;margin:1rem auto 0;text-align:center}
+.cmp-lede{max-width:560px;margin:0 auto 2.2rem;font-size:14px;line-height:1.7;color:var(--text2)}
+.cmp-eh{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:26px;letter-spacing:.06em;margin-bottom:1rem;color:var(--text)}
+.cmp-mu{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;text-align:left}
+.cmp-mc{display:flex;flex-direction:column;gap:4px;padding:16px;border-radius:18px;border:1px solid var(--border);background:var(--surface);color:var(--text);text-align:left;transition:border-color .2s,transform .2s}
+.cmp-mc:hover{border-color:var(--accent);transform:translateY(-2px)}
+.cmp-mc-p{display:flex;margin-bottom:10px}
+.cmp-mc-i{position:relative;width:46px;height:69px;border-radius:8px;overflow:hidden;border:2px solid var(--surface);margin-right:-12px;display:flex;align-items:center;justify-content:center;font-size:20px}
+.cmp-mc b{font-size:15px;font-weight:600}
+.cmp-mc small{font-size:12px;color:var(--text3);line-height:1.45}
+.cmp-mc em{margin-top:6px;font-style:normal;font-size:12px;color:var(--text2);line-height:1.4}
+.cmp-body{display:block}
+.cmp-card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:22px 24px;margin-bottom:1.4rem}
+.cmp-card h3{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:28px;letter-spacing:.06em;margin-bottom:4px}
+.cmp-csub{font-size:12.5px;line-height:1.6;color:var(--text3);margin-bottom:10px}
+.cmp-glance ul{list-style:none;display:grid;gap:10px;margin:10px 0 18px}
+.cmp-glance li{position:relative;padding-left:20px;font-size:14.5px;line-height:1.6;color:var(--text2)}
+.cmp-glance li::before{content:'';position:absolute;left:3px;top:.65em;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.cmp-nm{font-weight:600;color:var(--c)}
+.cmp-tally{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:10px;margin:6px 0 12px}
+.cmp-tl-b{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border-radius:14px;border:1px solid var(--border);background:var(--bg3);color:var(--text);text-align:left;min-width:0;transition:border-color .2s,background .2s}
+.cmp-tl-b:not(:disabled):hover{border-color:var(--c)}
+.cmp-tl-b.on{border-color:var(--c);background:rgba(255,255,255,.05)}
+.cmp-tl-b:disabled{opacity:.5;cursor:default}
+.cmp-tl-b b{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:44px;line-height:1;color:var(--c)}
+.cmp-tl-b span{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;min-width:0}
+.cmp-tl-b span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cmp-tl-b small{font-size:11.5px;color:var(--text3)}
+.cmp-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 1.4rem;align-items:start}
+.cmp-row{padding:16px 0;border-top:1px solid var(--border)}
+.cmp-row:first-of-type{border-top:none}
+.cmp-row header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.cmp-row h4{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--text3)}
+.cmp-src{padding:2px 9px;border-radius:99px;font-size:10.5px;font-weight:600;letter-spacing:.04em}
+.cmp-src.ext{border:1px solid var(--border2);color:var(--text3)}
+.cmp-src.orach{background:rgba(242,184,75,.12);color:var(--accent);border:1px solid rgba(242,184,75,.3)}
+.cmp-line{display:grid;grid-template-columns:20px minmax(0,150px) minmax(0,1fr) 78px 82px;gap:10px;align-items:center;padding:6px 0}
+.cmp-ln{font-size:13px;color:var(--text2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cmp-bar{height:8px;border-radius:4px;background:var(--bg3);overflow:hidden}
+.cmp-bar b{display:block;height:100%;border-radius:4px;background:var(--c)}
+.cmp-row.hasl .cmp-line:not(.lead) .cmp-bar b{opacity:.45}
+.cmp-body.anim .cmp-bar b{transform-origin:left;animation:cmpGrow .7s cubic-bezier(.2,.7,.2,1) backwards}
+@keyframes cmpGrow{from{transform:scaleX(0)}}
+.cmp-v{font:600 15px 'DM Mono',monospace;text-align:right;color:var(--text)}
+.cmp-v small{display:block;font:400 10.5px 'DM Sans',sans-serif;color:var(--text3);margin-top:1px}
+.cmp-v.none,.none{color:var(--text3);font-weight:400}
+.cmp-line.lead .cmp-v{color:var(--c)}
+.cmp-lead{font-style:normal;display:flex;align-items:center;gap:5px;font-size:11px;font-weight:600;color:var(--c)}
+.cmp-lead svg{width:11px;height:11px;flex:none}
+.cmp-row.hl{background:linear-gradient(90deg,rgba(242,184,75,.07),transparent);box-shadow:-14px 0 0 rgba(242,184,75,.07);}
+.cmp-body.has-hi .cmp-row[data-win]:not(.hl){opacity:.4}
+.cmp-row{transition:opacity .2s}
+.cmp-hint{margin-top:8px;font-size:12.5px;color:var(--text3)}
+.cmp-hint a{color:var(--accent)}
+.cmp-cells{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:14px}
+.cmp-cell{display:flex;gap:9px;align-items:flex-start;min-width:0;font-size:14px;color:var(--text)}
+.cmp-cell .cmp-badge{margin-top:2px}
+.cmp-cv{min-width:0;flex:1}
+.cmp-chips{display:flex;flex-wrap:wrap;gap:6px}
+.cmp-chip{padding:3px 10px;border-radius:99px;border:1px solid var(--border2);background:var(--bg3);font-size:12.5px;color:var(--text2)}
+.cmp-chip.sh{border-color:var(--accent);background:rgba(242,184,75,.1);color:var(--accent)}
+.cmp-shared{padding:2px 9px;border-radius:99px;font-size:10.5px;font-weight:600;background:rgba(242,184,75,.12);color:var(--accent);border:1px solid rgba(242,184,75,.3)}
+.cmp-shared.neutral{background:none;color:var(--text3);border-color:var(--border2)}
+.cmp-rt b{font:600 15px 'DM Mono',monospace}
+.cmp-rt b small{font:400 11px 'DM Sans',sans-serif;color:var(--text3)}
+.cmp-rt .cmp-bar{margin-top:8px}
+.cmp-tl{position:relative;height:62px;margin:4px 16px 0}
+.cmp-tl::before{content:'';position:absolute;left:-8px;right:-8px;top:19px;height:2px;border-radius:1px;background:var(--border2)}
+.cmp-dot{position:absolute;top:9px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px}
+.cmp-dot .cmp-badge{width:22px;height:22px;font-size:12px;box-shadow:0 0 0 4px var(--surface)}
+.cmp-dot span{font:500 11px 'DM Mono',monospace;color:var(--text2)}
+.cmp-sk{display:inline-block;width:54px;height:12px;border-radius:6px;vertical-align:middle;background:linear-gradient(90deg,var(--bg3) 25%,var(--surface2) 50%,var(--bg3) 75%);background-size:200% 100%;animation:cmpSk 1.2s linear infinite}
+@keyframes cmpSk{to{background-position:-200% 0}}
+.cmp-banner{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:1.1rem;padding:12px 16px;border-radius:14px;border:1px solid rgba(224,85,85,.4);background:rgba(224,85,85,.07);font-size:13px;line-height:1.5;color:var(--text2)}
+.cmp-banner.soft{border-color:var(--border2);background:var(--surface)}
+.cmp-banner button{flex:none;padding:7px 14px;border-radius:99px;background:var(--accent);color:#0a0a0f;font-size:12.5px;font-weight:700}
+.cmp-foot{max-width:760px;margin:.4rem auto 1rem;text-align:center;font-size:12px;line-height:1.7;color:var(--text3)}
+.cmp-acts{display:flex;justify-content:center;gap:8px;margin:0 0 1.4rem}
+.cmp-acts[hidden]{display:none}
+/* quick-add button on poster cards */
+.cmp-add{position:absolute;right:10px;bottom:10px;z-index:3;width:30px;height:30px;border-radius:50%;background:rgba(10,10,15,.78);color:var(--text);border:1px solid rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;opacity:0;transform:scale(.9);transition:opacity .15s,transform .15s,background .15s,color .15s}
+.cmp-add svg{width:13px;height:13px}
+.cmp-add .i-on{display:none}.cmp-add.on .i-on{display:block}.cmp-add.on .i-off{display:none}
+.poster-card:hover .cmp-add,.poster-card:focus-within .cmp-add,.cmp-add:focus-visible,.cmp-add.on{opacity:1;transform:none}
+.cmp-add:hover{background:var(--accent);color:#0a0a0f}
+.cmp-add.on{background:var(--accent);color:#0a0a0f;border-color:transparent}
+.cmp-add:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (hover:none){.cmp-add{opacity:.92;transform:none}}
+/* title page */
+.detail-cmp{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 1.25rem}
+.detail-cmp:empty{display:none}
+.cmp-detail-btn,.cmp-detail-open{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:99px;border:1px solid var(--border2);background:none;color:var(--text);font-size:13px;font-weight:600;transition:border-color .15s,background .15s,color .15s}
+.cmp-detail-btn svg{width:13px;height:13px}
+.cmp-detail-btn:hover,.cmp-detail-open:hover{border-color:var(--accent);color:var(--accent)}
+.cmp-detail-btn.on{background:rgba(242,184,75,.1);border-color:var(--accent);color:var(--accent)}
+.cmp-detail-open{border-color:transparent;color:var(--accent)}
+/* tray */
+.cmp-tray{position:fixed;z-index:90;bottom:20px;left:calc(228px + (100vw - 228px)/2);transform:translateX(-50%);display:flex;align-items:center;gap:16px;padding:10px 12px 10px 14px;border-radius:20px;background:#101018;border:1px solid var(--border2);box-shadow:0 18px 50px rgba(0,0,0,.6);animation:cmpTray .25s ease}
+.cmp-tray[hidden]{display:none}
+@keyframes cmpTray{from{opacity:0;transform:translate(-50%,12px)}}
+.cmp-tray-th{display:flex;gap:8px}
+.cmp-tray-item{position:relative}
+.cmp-tray-p{position:relative;width:38px;height:57px;border-radius:7px;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:18px;border:1px solid rgba(255,255,255,.12)}
+.cmp-tray-item button{position:absolute;right:-6px;top:-6px;width:18px;height:18px;border-radius:50%;background:var(--surface2);border:1px solid var(--border2);color:var(--text);display:flex;align-items:center;justify-content:center}
+.cmp-tray-item button svg{width:7px;height:7px}
+.cmp-tray-item button:hover{background:var(--red);border-color:var(--red)}
+.cmp-tray-txt{display:flex;flex-direction:column;gap:1px;min-width:96px}
+.cmp-tray-txt b{font-size:13px;font-weight:600}
+.cmp-tray-txt span{font-size:11.5px;color:var(--text3)}
+.cmp-tray-clear{background:none;color:var(--text2);font-size:12.5px;font-weight:600;padding:6px 4px}
+.cmp-tray-clear:hover{color:var(--text)}
+.cmp-tray-go{padding:11px 20px;border-radius:14px;background:var(--accent);color:#0a0a0f;font-size:13.5px;font-weight:700}
+.cmp-tray-go:hover{background:var(--accent2)}
+@media (max-width:1100px){.cmp-cols{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:680px){
+  .mtab{font-size:11.5px;letter-spacing:-.01em}
+  .cmp-slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:1.6rem}
+  .cmp-slot,.cmp-add-slot{width:auto}
+  .cmp-slots{gap:10px}
+  .cmp-slots.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .cmp-slots.c4{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+  .cmp-slots.c3 .cmp-x,.cmp-slots.c4 .cmp-x{width:26px;height:26px;right:5px;top:5px}
+  .cmp-slots.c3 .cmp-slot-poster .cmp-badge,.cmp-slots.c4 .cmp-slot-poster .cmp-badge{left:6px;top:6px;width:22px;height:22px;font-size:12px}
+  .cmp-slots.c3 .cmp-slot-title,.cmp-slots.c4 .cmp-slot-title{font-size:12.5px;margin-top:8px}
+  .cmp-slots.c3 .cmp-slot-meta,.cmp-slots.c4 .cmp-slot-meta{font-size:11px;gap:5px}
+  .cmp-slots.c4 .cmp-slot-meta .dv-dot{display:none}
+  .cmp-slots.c4 .cmp-add-slot{font-size:0}.cmp-slots.c4 .cmp-plus{font-size:20px;width:32px;height:32px}
+  .cmp-slots.c3 .cmp-add-slot{font-size:11.5px}
+  .cmp-sp{border-radius:12px}
+  .cmp-card{padding:18px 16px;border-radius:18px}
+  .cmp-line{grid-template-columns:20px minmax(0,1fr) 64px 24px;gap:8px}
+  .cmp-ln{display:none}
+  .cmp-lead span{display:none}
+  .cmp-lead svg{width:14px;height:14px}
+  .cmp-cells{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cmp-tally{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cmp-tl-b b{font-size:36px}
+  .cmp-tray{left:50%;bottom:calc(74px + env(safe-area-inset-bottom,0px));width:calc(100% - 20px);gap:10px;padding:8px 10px}
+  .cmp-tray-txt{min-width:0;flex:1}
+  .cmp-tray-clear{display:none}
+  body.cmp-tray-on .toast{bottom:164px}
+  .cmp-banner{flex-direction:column;align-items:flex-start}
+  .cmp-legend-in{gap:12px}
+  .cmp-add{width:34px;height:34px}
+}
+@media (prefers-reduced-motion:reduce){.cmp-body.anim .cmp-bar b,.cmp-tray,.cmp-sk{animation:none}.cmp-mc,.cmp-row{transition:none}}
 </style>
 </head>
 <body>
@@ -818,6 +1011,7 @@ html.wn-lock{overflow:hidden}
     <button class="nav-item" data-page="dc" style="--dot:#5b7cfa" onclick="showPage('dc')">DC</button>
     <button class="nav-item" data-page="starwars" style="--dot:#e8c468" onclick="showPage('starwars')">Star Wars</button>
     <button class="nav-item" data-page="discover" onclick="showPage('discover')">Discover</button>
+    <button class="nav-item" data-page="compare" onclick="showPage('compare')">Compare</button>
     <button class="nav-item" data-page="rankings" onclick="showPage('rankings')">Rankings</button>
   </div>
   <div class="nav-links">
@@ -838,10 +1032,12 @@ html.wn-lock{overflow:hidden}
   <button class="mtab" data-page="dc" onclick="showPage('dc')">DC</button>
   <button class="mtab" data-page="starwars" onclick="showPage('starwars')">Star Wars</button>
   <button class="mtab" data-page="discover" onclick="showPage('discover')">Discover</button>
+  <button class="mtab" data-page="compare" onclick="showPage('compare')">Compare</button>
   <button class="mtab" data-page="rankings" onclick="showPage('rankings')">Rankings</button>
 </div>
+<div class="cmp-tray" id="cmpTray" hidden role="region" aria-label="Titles selected for comparison"></div>
 <div class="toast" id="toast"></div>
-<div class="version-badge">v7.3.0</div>
+<div class="version-badge">v7.4.0</div>
 
 <!-- WHAT'S NEW (drawer on desktop, bottom sheet on phones) -->
 <div class="wn" id="wn" aria-hidden="true">
@@ -891,6 +1087,30 @@ html.wn-lock{overflow:hidden}
         <div id="dvResults"></div>
       </section>
     </div>
+  </div>
+</div>
+
+<!-- COMPARE -->
+<div class="page" id="page-compare">
+  <div class="page-glow glow-gold"></div>
+  <div class="catalog-wrap">
+    <div class="dv-head">
+      <h2 class="hero-title hero-gold">COMPARE</h2>
+      <p id="cmpSub" style="color:var(--text2);font-size:14px">Put titles side by side, up to four.</p>
+    </div>
+    <div class="cmp-pick" id="cmpPick">
+      <div class="dv-search">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg>
+        <form role="search" autocomplete="off" onsubmit="return false"><input id="cmpQ" type="text" inputmode="search" enterkeyhint="search" name="orach-compare-filter" placeholder="Search a title to compare" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="cmpList" aria-autocomplete="list" aria-label="Search a title to compare" data-lpignore="true" data-1p-ignore data-bwignore data-form-type="other" /></form>
+        <button type="button" class="dv-qclear" id="cmpQClear" aria-label="Clear search"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12"/></svg></button>
+      </div>
+      <div class="cmp-rep" id="cmpRep" hidden></div>
+      <div class="cmp-list" id="cmpList" role="listbox" aria-label="Titles" hidden></div>
+    </div>
+    <div class="cmp-slots c2" id="cmpSlots"></div>
+    <div class="cmp-acts" id="cmpActs" hidden><button type="button" class="dv-act" id="cmpShare" onclick="cmpShare()">Copy link</button><button type="button" class="dv-act" onclick="cmpClear()">Clear all</button></div>
+    <div class="cmp-legend" id="cmpLegend"></div>
+    <div id="cmpBody"></div>
   </div>
 </div>
 
@@ -1430,6 +1650,7 @@ function showPage(name,push,restoreScroll){
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
   document.getElementById('page-'+name).classList.add('active');
   state.currentPage=name;
+  cmpTrayUpdate();
   collapseNavSearch();
   closeProfileMenu();
   if(name==='marvel'){renderFranchise('Marvel','marvel');}
@@ -1437,6 +1658,7 @@ function showPage(name,push,restoreScroll){
   if(name==='starwars'){renderFranchise('Star Wars','starwars');}
   if(name==='rankings'){renderRankings();}
   if(name==='discover'){renderDiscover();}
+  if(name==='compare'){renderCompare();}
   if(name==='profile'){renderProfile();}
   if(name==='admin'){renderAdmin();}
   updateFranchiseTabs(name);
@@ -1446,7 +1668,7 @@ function showPage(name,push,restoreScroll){
   } else {
     window.scrollTo(0,0);
   }
-  if(push)history.pushState({page:name},'','#'+name+(name==='discover'?dvQuery():''));
+  if(push)history.pushState({page:name},'','#'+name+(name==='discover'?dvQuery():'')+(name==='compare'?cmpQuery():''));
 }
 function goHome(){showPage('home');}
 
@@ -1694,7 +1916,7 @@ function renderFranchise(franchise,pageName){
     }
     return `<div class="poster-card" style="animation-delay:${delay}ms" onclick="openDetail(${targetId},'${pageName}')">
       <div class="poster-card-img" data-poster="${s.id}" style="background:${bg}">
-        <span class="poster-emoji" style="${cached&&cached!=='N/A'?'display:none':''}">${s.emoji}</span>${img}${avg!==null?`<span class="poster-score">★ ${avg}</span>`:''}
+        <span class="poster-emoji" style="${cached&&cached!=='N/A'?'display:none':''}">${s.emoji}</span>${img}${avg!==null?`<span class="poster-score">★ ${avg}</span>`:''}${cmpBtnHtml(targetId,s.title)}
       </div>
       <div class="poster-card-title">${s.title}</div>
     </div>`;
@@ -2084,6 +2306,7 @@ function renderDetail(){
           <span class="detail-tag">📅 ${s.year}</span>
           ${s.phase?`<span class="detail-tag">${s.phase} · #${MOVIES.filter(m=>m.genre===s.genre).sort((a,b)=>a.order-b.order).findIndex(m=>m.id===s.id)+1} in order</span>`:`<span class="detail-tag">#${MOVIES.filter(m=>m.genre===s.genre).sort((a,b)=>a.order-b.order).findIndex(m=>m.id===s.id)+1} in ${s.genre} watch order</span>`}
         </div>
+        <div class="detail-cmp" id="detailCmp">${cmpDetailHtml()}</div>
     <div class="scores-row">
       ${s.openingWeekend?`<div class="score-card">
         <div class="score-label">Box Office</div>
@@ -2280,6 +2503,7 @@ async function init(){
   let savedUser = null;
   try{ savedUser = await getSessionUsername(); }catch(e){}
   updateNav();
+  cmpInit();
   toggleAuth('login');
   if(savedUser){
     state.currentUser = savedUser;
@@ -2552,13 +2776,13 @@ function dvCard(it){
   const el=document.createElement('div');
   el.className='poster-card dv-in';el.tabIndex=0;el.setAttribute('role','link');
   const c=posterCache[it.id],ok=c&&c!=='N/A';
-  el.innerHTML=`<div class="poster-card-img" data-dvposter="${it.id}" style="background:${posterBg(it.id)}"><span class="poster-emoji" style="${ok?'display:none':''}">${it.emoji}</span>${ok?`<img src="${c}" alt="" onerror="this.remove()"/>`:''}</div>
+  el.innerHTML=`<div class="poster-card-img" data-dvposter="${it.id}" style="background:${posterBg(it.id)}"><span class="poster-emoji" style="${ok?'display:none':''}">${it.emoji}</span>${ok?`<img src="${c}" alt="" onerror="this.remove()"/>`:''}${cmpBtnHtml(it.id,it.title)}</div>
     <div class="poster-card-title">${escapeHtml(it.title)}</div>
     <div class="dv-meta"><i class="dv-dot" style="background:${RK_DOT[it.universe]||'var(--text3)'}"></i>${it.year} · ${it.type==='series'?'Series':'Movie'}${it.imdb!==null?` · <b>IMDb ${it.imdb.toFixed(1)}</b>`:''}</div>`;
   el.setAttribute('aria-label',it.title+', '+it.year);
   const go=()=>openDetail(it.id,'discover');
   el.addEventListener('click',go);
-  el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}});
+  el.addEventListener('keydown',e=>{if(e.target!==el)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}});
   el.addEventListener('animationend',()=>el.classList.remove('dv-in'),{once:true});
   return el;
 }
@@ -2693,6 +2917,494 @@ async function renderDiscover(){
   dvUpdate();
 }
 
+// ── COMPARE ───────────────────────────────────────────────────────────────
+// Side-by-side comparison of up to four titles. Nothing is estimated; every value comes from one of three places:
+//  · the catalog (MOVIES): year, type, universe, director, IMDb score, box office (Marvel films only)
+//  · the ratings table (Supabase): friends' average and the signed-in user's own rating
+//  · OMDb, ONE request per selected title, cached in localStorage ('cmp_meta_<id>'): runtime, genres, cast, language,
+//    country, age rating, Metascore, Rotten Tomatoes, IMDb votes, awards. Missing values stay blank ("—").
+// The selection lives in CMP.ids, is kept in localStorage ('orach_cmp') and in the link (#compare?t=1,5,12).
+const CMP_MAX=4,CMP_KEY='orach_cmp',CMP_META_V=1,CMP_TTL=30*864e5;
+const CMP_COLORS=['#f2b84b','#5ea2ff','#4fd1a5','#f27aa6'];
+const CMP={ids:[],meta:new Map(),inited:false,wired:false,ratingsTried:false,replace:null,hi:null,animKey:'',sel:-1,res:[],obs:null,pt:0};
+const cmpInflight=new Map();
+const cmpUniLabel=u=>(DV_UNIS.find(x=>x[0]===u)||[u,u])[1];
+const cmpPlural=(n,w)=>n+' '+w+(n===1?'':'s');
+const cmpOk=x=>x!==null&&x!==undefined&&!isNaN(x);
+const cmpByImdb=(a,b)=>(b.imdb||0)-(a.imdb||0)||a.year-b.year;
+function cmpRuntime(m){const h=Math.floor(m/60),r=m%60;return h?(r?h+'h '+r+'m':h+'h'):m+'m';}
+function cmpVotes(n){return n>=1e6?(n/1e6).toFixed(1).replace(/\.0$/,'')+'M':n>=1e3?Math.round(n/1e3)+'K':String(n);}
+function cmpMoney(s){                                                       // "$585.8M" -> number (only used to order values)
+  if(!s)return null;const m=/\$?\s*([\d.,]+)\s*([KMB])?/i.exec(s);if(!m)return null;
+  const n=parseFloat(m[1].replace(/,/g,''));return isNaN(n)?null:n*({K:1e3,M:1e6,B:1e9}[(m[2]||'').toUpperCase()]||1);
+}
+
+// ── selection
+function cmpInit(){
+  if(CMP.inited)return;CMP.inited=true;dvData();
+  let ids=null;
+  const h=location.hash.replace('#','');
+  if(h.startsWith('compare?')){const m=/(?:^|&)t=([\d,]+)/.exec(h.slice(8));if(m)ids=m[1].split(',').map(Number);}   // a shared link wins over the saved selection
+  if(!ids){try{ids=JSON.parse(localStorage.getItem(CMP_KEY)||'null');}catch(e){}}
+  CMP.ids=Array.isArray(ids)?[...new Set(ids)].filter(i=>DV.byId.has(i)).slice(0,CMP_MAX):[];
+  cmpSave();
+}
+function cmpSave(){try{localStorage.setItem(CMP_KEY,JSON.stringify(CMP.ids));}catch(e){}}
+function cmpQuery(){return CMP.ids.length?'?t='+CMP.ids.join(','):'';}
+function cmpSyncUrl(){if(state.currentPage==='compare')history.replaceState(history.state,'','#compare'+cmpQuery());}
+function cmpChanged(){cmpSave();cmpSyncUrl();cmpRefreshUi();}
+function cmpAdd(id){
+  if(!DV.byId.has(id)||CMP.ids.includes(id))return false;
+  if(CMP.ids.length>=CMP_MAX){showToast('You can compare up to '+CMP_MAX+' titles. Remove one first.','error');return false;}
+  CMP.ids.push(id);cmpChanged();return true;
+}
+function cmpRemove(id){const i=CMP.ids.indexOf(id);if(i<0)return;CMP.ids.splice(i,1);CMP.replace=null;cmpChanged();}
+function cmpToggle(id){if(CMP.ids.includes(id)){cmpRemove(id);return false;}return cmpAdd(id);}
+function cmpSet(ids){CMP.ids=[...new Set(ids)].filter(i=>DV.byId.has(i)).slice(0,CMP_MAX);CMP.replace=null;CMP.hi=null;cmpChanged();}
+function cmpClear(){CMP.ids=[];CMP.replace=null;CMP.hi=null;cmpChanged();}
+function cmpReplaceAt(i,id){if(i<0||i>=CMP.ids.length||CMP.ids.includes(id))return false;CMP.ids[i]=id;CMP.replace=null;cmpChanged();return true;}
+function cmpShare(){
+  const url=location.origin+location.pathname+'#compare'+cmpQuery();
+  const done=()=>showToast('Link to this comparison copied');
+  const fallback=()=>{const t=document.createElement('textarea');t.value=url;t.style.cssText='position:fixed;opacity:0';document.body.appendChild(t);t.select();try{document.execCommand('copy');done();}catch(e){showToast('Could not copy the link');}t.remove();};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(done,fallback);else fallback();
+}
+
+// ── quick-add buttons on cards, tray, title page
+const CMP_ICON_ADD='<svg class="i-off" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M7 2.5v9M2.5 7h9"/></svg>';
+const CMP_ICON_ON='<svg class="i-on" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.8 7.4l2.7 2.7 5.7-6"/></svg>';
+function cmpBtnHtml(id,title){
+  dvData();if(!DV.byId.has(id))return '';
+  const on=CMP.ids.includes(id);
+  return `<button type="button" class="cmp-add${on?' on':''}" data-cmp="${id}" aria-pressed="${on}" aria-label="Compare ${escapeHtml(title)}" title="${on?'Remove from comparison':'Add to comparison'}" onclick="cmpCardClick(event,${id})">${CMP_ICON_ADD}${CMP_ICON_ON}</button>`;
+}
+function cmpCardClick(e,id){e.stopPropagation();e.preventDefault();cmpToggle(id);}
+function cmpSyncButtons(){
+  document.querySelectorAll('.cmp-add[data-cmp]').forEach(b=>{
+    const on=CMP.ids.includes(+b.dataset.cmp);
+    b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.title=on?'Remove from comparison':'Add to comparison';
+  });
+}
+function cmpDetailHtml(){
+  dvData();const id=state.detailSeriesId;if(!DV.byId.has(id))return '';
+  const on=CMP.ids.includes(id),n=CMP.ids.length;
+  return `<button type="button" class="cmp-detail-btn${on?' on':''}" aria-pressed="${on}" onclick="cmpToggle(${id})">${on?CMP_ICON_ON.replace('class="i-on"',''):CMP_ICON_ADD.replace('class="i-off"','')}${on?'In comparison':'Compare'}</button>${n>=2?`<button type="button" class="cmp-detail-open" onclick="showPage('compare')">Open comparison (${n}) →</button>`:''}`;
+}
+function cmpDetailUpdate(){const el=document.getElementById('detailCmp');if(el&&state.currentPage==='detail')el.innerHTML=cmpDetailHtml();}
+function cmpTrayUpdate(){
+  if(!CMP.inited)return;
+  const t=document.getElementById('cmpTray'),n=CMP.ids.length;
+  const show=n>0&&state.currentPage!=='compare'&&state.currentPage!=='auth';
+  document.body.classList.toggle('cmp-tray-on',show);
+  t.hidden=!show;if(!show)return;
+  t.innerHTML=`<div class="cmp-tray-th">${CMP.ids.map(id=>{const it=DV.byId.get(id);return `<div class="cmp-tray-item" title="${escapeHtml(it.title)}">${cmpPosterBox(it,'cmp-tray-p')}<button type="button" aria-label="Remove ${escapeHtml(it.title)}" onclick="cmpRemove(${id})"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 2l6 6M8 2L2 8"/></svg></button></div>`;}).join('')}</div>
+    <div class="cmp-tray-txt"><b>${n} selected</b><span>${n<2?'Add one more to compare':'Ready to compare'}</span></div>
+    <button type="button" class="cmp-tray-clear" onclick="cmpClear()">Clear</button>
+    <button type="button" class="cmp-tray-go" onclick="showPage('compare')">${n<2?'Open':'Compare'}</button>`;
+  cmpFillPosters(t,false);
+}
+function cmpRefreshUi(){
+  cmpTrayUpdate();cmpSyncButtons();cmpDetailUpdate();
+  if(state.currentPage==='compare'){if(!CMP.ids.includes(CMP.hi))CMP.hi=null;cmpPaint();}
+}
+
+// ── posters (same caches and the same one-request-per-title rule as the rest of the site)
+function cmpPosterBox(it,cls){
+  const c=posterCache[it.id],ok=c&&c!=='N/A';
+  return `<div class="${cls}" data-cmpposter="${it.id}" style="background:${posterBg(it.id)}"><span class="poster-emoji">${it.emoji}</span>${ok?`<img src="${c}" alt="" onerror="this.remove()"/>`:''}</div>`;
+}
+function cmpPosterGet(it){
+  if(!dvInflight.has(it.id))dvInflight.set(it.id,fetchPoster(it.rep).finally(()=>dvInflight.delete(it.id)));
+  return dvInflight.get(it.id);
+}
+function cmpFillPosters(root,fetchMissing){
+  let budget=6;
+  root.querySelectorAll('[data-cmpposter]').forEach(el=>{
+    const it=DV.byId.get(+el.dataset.cmpposter);if(!it)return;
+    const em=el.querySelector('.poster-emoji');
+    if(el.querySelector('img')){if(em)em.style.display='none';return;}
+    let c=posterCache[it.id];if(c===undefined){c=getCachedPoster(it.id);if(c!==undefined)posterCache[it.id]=c;}
+    if(c!==undefined){injectPoster(el,c,em);return;}
+    if(fetchMissing===false||budget--<=0)return;
+    cmpPosterGet(it).then(u=>{if(el.isConnected)injectPoster(el,u,em);});
+  });
+}
+
+// ── OMDb details (only for titles that are selected)
+function cmpNorm(j){
+  const na=v=>(v===undefined||v===null||v==='N/A'||v==='')?null:v;
+  const list=v=>na(v)?String(v).split(',').map(s=>s.trim()).filter(Boolean):null;
+  const int=v=>{v=na(v);if(v===null)return null;const n=parseInt(String(v).replace(/,/g,''),10);return isNaN(n)?null:n;};
+  const aw=na(j.Awards)||'';
+  const wins=/(\d+)\s+wins?/i.exec(aw),noms=/(\d+)\s+nominations?/i.exec(aw),osc=/won\s+(\d+)\s+oscars?/i.exec(aw);
+  const rt=(Array.isArray(j.Ratings)?j.Ratings:[]).find(r=>r.Source==='Rotten Tomatoes');
+  return {runtime:int(j.Runtime),genres:list(j.Genre),cast:(list(j.Actors)||null),langs:list(j.Language),countries:list(j.Country),rated:na(j.Rated),
+    meta:int(j.Metascore),rt:rt?int(rt.Value):null,votes:int(j.imdbVotes),
+    wins:wins?+wins[1]:null,noms:noms?+noms[1]:null,oscars:osc?+osc[1]:null};
+}
+function cmpStore(id,o){try{localStorage.setItem('cmp_meta_'+id,JSON.stringify(Object.assign({v:CMP_META_V,ts:Date.now()},o)));}catch(e){}}
+function cmpCached(id){
+  try{const o=JSON.parse(localStorage.getItem('cmp_meta_'+id)||'null');
+    if(!o||o.v!==CMP_META_V||Date.now()-o.ts>CMP_TTL)return null;
+    return o.s==='ok'||o.s==='nf'?o:null;}catch(e){return null;}
+}
+async function cmpFetchMeta(it){
+  const rep=it.rep,isS=it.type==='series',title=cleanTitle(rep.posterTitle||rep.title);
+  const tries=isS?[null]:[rep.year,null];                                    // movies: with the year first, then without
+  for(const y of tries){
+    let j;
+    try{
+      const r=await fetch(`https://www.omdbapi.com/?t=${encodeURIComponent(title)}&type=${isS?'series':'movie'}${y?'&y='+y:''}&apikey=${OMDB_KEY}`);
+      j=await r.json();
+    }catch(e){return {s:'err'};}
+    if(j&&j.Response==='True'){
+      const oy=parseInt(j.Year,10);
+      if(!isNaN(oy)&&Math.abs(oy-rep.year)>(isS?3:1))continue;            // another title with the same name: never show its data
+      const d=cmpNorm(j);cmpStore(it.id,{s:'ok',d});return {s:'ok',d};
+    }
+    if(j&&/limit/i.test(j.Error||''))return {s:'limit'};                   // quota reached: do not cache, allow a retry
+  }
+  cmpStore(it.id,{s:'nf'});return {s:'nf'};
+}
+function cmpEnsureMeta(){
+  CMP.ids.forEach(id=>{
+    if(CMP.meta.has(id))return;
+    const c=cmpCached(id);
+    if(c){CMP.meta.set(id,{s:c.s,d:c.d||null});return;}
+    CMP.meta.set(id,{s:'loading'});
+    cmpFetchMeta(DV.byId.get(id)).then(r=>{CMP.meta.set(id,r);if(state.currentPage==='compare'&&CMP.ids.includes(id))cmpPaintBody();});
+  });
+}
+function cmpRetry(){
+  CMP.ids.forEach(id=>{const m=CMP.meta.get(id);if(m&&(m.s==='err'||m.s==='limit'))CMP.meta.delete(id);});
+  cmpEnsureMeta();cmpPaintBody();
+}
+
+// ── picker (search + suggestions)
+const cmpCanPick=it=>!CMP.ids.includes(it.id)&&(CMP.replace!==null||CMP.ids.length<CMP_MAX);
+function cmpSuggest(){
+  const sel=CMP.ids.map(i=>DV.byId.get(i)),out=[],seen=new Set(CMP.ids);
+  const add=(it,why)=>{if(!seen.has(it.id)&&out.length<7){seen.add(it.id);out.push({it,why});}};
+  sel.forEach(s=>{if(s.director)DV.items.filter(i=>i.director===s.director).sort(cmpByImdb).forEach(i=>add(i,'Same director'));});
+  const unis=sel.length?[...new Set(sel.map(s=>s.universe))]:['Marvel','DC','Star Wars'];
+  unis.forEach(u=>DV.items.filter(i=>i.universe===u&&i.imdb!==null).sort(cmpByImdb).slice(0,sel.length?3:2).forEach(i=>add(i,'Top IMDb in '+cmpUniLabel(u))));
+  return out;
+}
+function cmpSearchItems(q){
+  const t=q.trim().toLowerCase(),tok=t.split(/\s+/);
+  const rank=it=>{const ti=it.title.toLowerCase();
+    if(ti===t)return 0;if(ti.startsWith(t))return 1;if(ti.split(/[\s:–-]+/).some(w=>w.startsWith(t)))return 2;
+    if(ti.includes(t))return 3;if(it.hay.includes(t))return 4;if(tok.every(k=>it.hay.includes(k)))return 5;return 9;};
+  return DV.items.map(it=>[rank(it),it]).filter(x=>x[0]<9)
+    .sort((a,b)=>a[0]-b[0]||(b[1].imdb||0)-(a[1].imdb||0)||a[1].title.localeCompare(b[1].title))
+    .slice(0,8).map(x=>({it:x[1],why:''}));
+}
+function cmpOptHtml(r,i){
+  const it=r.it,added=CMP.ids.includes(it.id),can=cmpCanPick(it);
+  const meta=[it.year,it.type==='series'?'Series':'Movie',cmpUniLabel(it.universe)].join(' · ')+(it.imdb!==null?' · IMDb '+it.imdb.toFixed(1):'');
+  const act=added?'Added':CMP.replace!==null?'Replace':'Add';
+  return `<div class="cmp-opt${can?'':' off'}" role="option" id="cmpOpt${i}" data-i="${i}" aria-selected="false" aria-disabled="${!can}" onmousedown="event.preventDefault()" onclick="${can?`cmpPickId(${it.id})`:''}">
+    ${cmpPosterBox(it,'cmp-opt-p')}<span class="cmp-opt-t"><b>${escapeHtml(it.title)}</b><small>${r.why?`<i>${r.why}</i> · `:''}${meta}</small></span><em>${can||added?act:''}</em></div>`;
+}
+function cmpOpenList(){
+  const q=document.getElementById('cmpQ'),list=document.getElementById('cmpList'),text=q.value.trim();
+  document.getElementById('cmpQClear').classList.toggle('on',!!q.value);
+  CMP.res=text?cmpSearchItems(text):cmpSuggest();
+  CMP.sel=CMP.res.findIndex(r=>cmpCanPick(r.it));
+  let h='';
+  if(CMP.replace===null&&CMP.ids.length>=CMP_MAX)h+='<div class="cmp-lnote">You are comparing four titles. Remove or replace one to add another.</div>';
+  if(!text&&CMP.res.length)h+=`<div class="cmp-lhead">${CMP.ids.length?'Suggested':'Where to start'}</div>`;
+  h+=CMP.res.map(cmpOptHtml).join('');
+  if(text&&!CMP.res.length)h+=`<div class="cmp-lnote">No titles match “${escapeHtml(text)}”.</div>`;
+  list.innerHTML=h;list.hidden=false;
+  q.setAttribute('aria-expanded','true');cmpMarkSel();
+  cmpFillPosters(list,false);                                              // cached posters right away…
+  clearTimeout(CMP.pt);if(text)CMP.pt=setTimeout(()=>{if(!list.hidden)cmpFillPosters(list,true);},350);   // …missing ones only for typed results, once typing pauses (suggestions never trigger requests)
+}
+function cmpCloseList(){const l=document.getElementById('cmpList'),q=document.getElementById('cmpQ');if(l)l.hidden=true;if(q){q.setAttribute('aria-expanded','false');q.removeAttribute('aria-activedescendant');}}
+function cmpMarkSel(){
+  const q=document.getElementById('cmpQ');
+  document.querySelectorAll('#cmpList .cmp-opt').forEach(o=>{const on=+o.dataset.i===CMP.sel;o.classList.toggle('sel',on);o.setAttribute('aria-selected',on);if(on){q.setAttribute('aria-activedescendant',o.id);o.scrollIntoView({block:'nearest'});}});
+  if(CMP.sel<0)q.removeAttribute('aria-activedescendant');
+}
+function cmpKey(e){
+  const list=document.getElementById('cmpList'),open=!list.hidden;
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+    e.preventDefault();if(!open){cmpOpenList();return;}
+    const ok=CMP.res.map((r,i)=>cmpCanPick(r.it)?i:-1).filter(i=>i>=0);if(!ok.length)return;
+    let p=ok.indexOf(CMP.sel);p=e.key==='ArrowDown'?(p+1)%ok.length:(p<=0?ok.length-1:p-1);
+    CMP.sel=ok[p];cmpMarkSel();
+  }else if(e.key==='Enter'){
+    e.preventDefault();const r=CMP.res[CMP.sel];if(open&&r)cmpPickId(r.it.id);
+  }else if(e.key==='Escape'){
+    if(open){e.preventDefault();cmpCloseList();}else if(CMP.replace!==null)cmpCancelReplace();
+  }
+}
+function cmpPickId(id){
+  const it=DV.byId.get(id),q=document.getElementById('cmpQ');if(!it)return;
+  if(CMP.replace!==null){
+    const old=DV.byId.get(CMP.ids[CMP.replace]);
+    if(!cmpReplaceAt(CMP.replace,id))return;
+    showToast('Replaced “'+old.title+'” with “'+it.title+'”');
+  }else if(!cmpAdd(id))return;
+  q.value='';document.getElementById('cmpQClear').classList.remove('on');
+  cmpCloseList();                                                          // the list would cover the slots; typing or a click on the field reopens it
+  if(CMP.ids.length>=CMP_MAX||window.matchMedia('(pointer:coarse)').matches)q.blur();
+}
+function cmpFocusSearch(){
+  const q=document.getElementById('cmpQ');
+  document.getElementById('cmpPick').scrollIntoView({block:'center',behavior:window.matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+  q.focus({preventScroll:true});cmpOpenList();
+}
+function cmpStartReplace(i){CMP.replace=i;cmpPaintPick();document.getElementById('cmpQ').value='';cmpFocusSearch();}
+function cmpCancelReplace(){CMP.replace=null;cmpPaintPick();if(!document.getElementById('cmpList').hidden)cmpOpenList();}
+function cmpPaintPick(){
+  const q=document.getElementById('cmpQ'),rep=document.getElementById('cmpRep');
+  const t=CMP.replace!==null?DV.byId.get(CMP.ids[CMP.replace]):null;
+  if(CMP.replace!==null&&!t)CMP.replace=null;
+  q.placeholder=t?'Replace “'+t.title+'” with…':(CMP.ids.length>=CMP_MAX?'Remove or replace a title to add another':'Search a title to compare');
+  rep.hidden=!t;
+  rep.innerHTML=t?`<span>Replacing <b>${escapeHtml(t.title)}</b></span><button type="button" onclick="cmpCancelReplace()">Cancel</button>`:'';
+}
+function cmpWire(){
+  if(CMP.wired)return;CMP.wired=true;
+  const q=document.getElementById('cmpQ');
+  q.addEventListener('input',cmpOpenList);
+  q.addEventListener('focus',()=>{if(document.getElementById('cmpList').hidden)cmpOpenList();});
+  q.addEventListener('click',()=>{if(document.getElementById('cmpList').hidden)cmpOpenList();});
+  q.addEventListener('keydown',cmpKey);
+  document.getElementById('cmpQClear').addEventListener('click',()=>{q.value='';q.focus();cmpOpenList();});
+  document.addEventListener('mousedown',e=>{const p=document.getElementById('cmpPick');if(p&&!p.contains(e.target))cmpCloseList();});
+}
+
+// ── per-title values
+function cmpVals(it){
+  const m=CMP.meta.get(it.id)||{s:'loading'},d=m.s==='ok'?m.d:null;
+  const rs=getAllRatings(it.id),n=rs.length,mine=state.currentUser?getMyRating(it.id):null;
+  return {it,ms:m.s,imdb:it.imdb,n,avg:n?Math.round(rs.reduce((s,x)=>s+x.score,0)/n*10)/10:null,me:mine?mine.score:null,
+    ow:cmpMoney(it.rep.openingWeekend),ww:cmpMoney(it.rep.worldwideGross),owS:it.rep.openingWeekend||null,wwS:it.rep.worldwideGross||null,
+    meta:d?d.meta:null,rt:d?d.rt:null,votes:d?d.votes:null,wins:d?d.wins:null,noms:d?d.noms:null,oscars:d?d.oscars:null,
+    runtime:d?d.runtime:null,genres:d?d.genres:null,cast:d?d.cast:null,langs:d?d.langs:null,countries:d?d.countries:null,rated:d?d.rated:null};
+}
+const CMP_SCORES=[
+  {k:'imdb',lab:'IMDb',src:'ext',max:10,fmt:x=>x.toFixed(1),lead:'Highest'},
+  {k:'meta',lab:'Metascore',src:'ext',max:100,fmt:x=>String(x),lead:'Highest',omdb:1},
+  {k:'rt',lab:'Rotten Tomatoes',src:'ext',max:100,fmt:x=>x+'%',lead:'Highest',omdb:1},
+  {k:'avg',lab:'Orach friends',src:'orach',max:10,fmt:x=>x.toFixed(1),lead:'Highest',sub:v=>v.n?cmpPlural(v.n,'rating'):''},
+  {k:'me',lab:'Your rating',src:'orach',max:10,fmt:x=>String(x),lead:'Highest'}
+];
+const CMP_REACH=[
+  {k:'votes',lab:'IMDb votes',src:'ext',fmt:cmpVotes,lead:'Most votes',omdb:1},
+  {k:'ow',lab:'Opening weekend',src:'ext',fmt:(x,v)=>v.owS,lead:'Highest'},
+  {k:'ww',lab:'Worldwide gross',src:'ext',fmt:(x,v)=>v.wwS,lead:'Highest'},
+  {k:'wins',lab:'Award wins',src:'ext',fmt:x=>String(x),lead:'Most wins',omdb:1,
+   sub:v=>[v.oscars?cmpPlural(v.oscars,'Oscar'):'',cmpOk(v.noms)?cmpPlural(v.noms,'nomination'):''].filter(Boolean).join(' · ')}
+];
+const CMP_LEAD_ICON='<svg viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M6 1.5l1.2 2.9 3.1.3-2.4 2 .8 3.1L6 8.2 3.3 9.8l.8-3.1-2.4-2 3.1-.3z"/></svg>';
+function cmpBarRow(vs,r){
+  const vals=vs.map(v=>v[r.k]);
+  const have=vals.filter(cmpOk);
+  if(!have.length&&!(r.omdb&&vs.some(v=>v.ms==='loading')))return null;
+  const mx=r.max||Math.max(...have,1);
+  const top=have.length>=2?Math.max(...have):null;
+  const allEq=have.length>=2&&have.every(x=>x===have[0]);
+  const leaders=top===null||allEq?[]:vals.map((x,i)=>x===top?i:-1).filter(i=>i>=0);
+  const win=leaders.length===1?vs[leaders[0]].it.id:null;                  // a tie never counts as a win
+  const lines=vs.map((v,i)=>{
+    const x=vals[i],has=cmpOk(x),isLead=leaders.includes(i),sub=has&&r.sub?r.sub(v):'';
+    const val=has?`<span class="cmp-v">${r.fmt(x,v)}${sub?`<small>${escapeHtml(sub)}</small>`:''}</span>`
+      :`<span class="cmp-v none">${r.omdb&&v.ms==='loading'?'<i class="cmp-sk"></i>':'—'}</span>`;
+    return `<div class="cmp-line${isLead?' lead':''}" style="--c:${CMP_COLORS[i]}"><i class="cmp-badge">${i+1}</i><span class="cmp-ln">${escapeHtml(v.it.title)}</span><div class="cmp-bar">${has?`<b style="width:${Math.max(3,x/mx*100).toFixed(1)}%"></b>`:''}</div>${val}<em class="cmp-lead">${isLead?CMP_LEAD_ICON+'<span>'+r.lead+'</span>':''}</em></div>`;
+  }).join('');
+  return {win,html:`<section class="cmp-row${leaders.length?' hasl':''}" data-win="${win===null?'':win}"><header><h4>${r.lab}</h4><span class="cmp-src ${r.src}">${r.src==='orach'?'Orach':'External'}</span></header>${lines}</section>`};
+}
+function cmpCell(vs,i,inner){return `<div class="cmp-cell" style="--c:${CMP_COLORS[i]}"><i class="cmp-badge">${i+1}</i><div class="cmp-cv">${inner}</div></div>`;}
+function cmpFactRow(vs,lab,cells,extra){
+  return `<section class="cmp-row cmp-fact"><header><h4>${lab}</h4>${extra||''}</header><div class="cmp-cells" style="--n:${vs.length}">${vs.map((v,i)=>cmpCell(vs,i,cells[i])).join('')}</div></section>`;
+}
+const cmpNone='<span class="none">—</span>',cmpSk='<i class="cmp-sk"></i>';
+function cmpChipRow(vs,lab,key,opt){
+  opt=opt||{};
+  const lists=vs.map(v=>opt.get?opt.get(v):v[key]);
+  const loading=opt.omdb&&vs.some(v=>v.ms==='loading');
+  if(!lists.some(l=>l&&l.length)&&!loading)return {html:'',shared:[]};
+  const cnt=new Map(),disp=new Map();
+  lists.forEach(l=>(l||[]).forEach(x=>{const k=x.toLowerCase();cnt.set(k,(cnt.get(k)||0)+1);if(!disp.has(k))disp.set(k,x);}));
+  const shared=[...cnt].filter(([,c])=>c>=2).map(([k])=>disp.get(k));
+  const cells=vs.map((v,i)=>{
+    const l=lists[i];
+    if(!l||!l.length)return opt.omdb&&v.ms==='loading'?cmpSk:cmpNone;
+    return '<div class="cmp-chips">'+l.map(x=>`<span class="cmp-chip${cnt.get(x.toLowerCase())>=2?' sh':''}">${escapeHtml(x)}</span>`).join('')+'</div>';
+  });
+  return {shared,html:cmpFactRow(vs,lab,cells,shared.length?`<span class="cmp-shared">${shared.length} in common</span>`:'')};
+}
+function cmpTimeline(vs){
+  const ys=vs.map(v=>v.it.year).filter(Boolean);if(ys.length<2)return '';
+  const lo=Math.min(...ys),hi=Math.max(...ys),span=Math.max(hi-lo,1),used=[];
+  const dots=vs.map((v,i)=>{
+    const p=hi===lo?50:(v.it.year-lo)/span*100;
+    const k=used.filter(u=>Math.abs(u-p)<4).length;used.push(p);
+    return `<div class="cmp-dot" style="left:calc(${p.toFixed(1)}% + ${k*26}px);--c:${CMP_COLORS[i]}"><i class="cmp-badge">${i+1}</i><span>${v.it.year}</span></div>`;
+  }).join('');
+  const gap=hi-lo;
+  return `<section class="cmp-row cmp-fact"><header><h4>Released</h4><span class="cmp-shared neutral">${gap?gap+' year'+(gap===1?'':'s')+' apart':'same year'}</span></header><div class="cmp-tl">${dots}</div></section>`;
+}
+function cmpShared(vs,parts){
+  const out=[];
+  parts.forEach(([lab,r])=>{if(r&&r.shared.length)out.push([lab,r.shared]);});
+  return out;
+}
+function cmpSummary(vs,rowsInfo){
+  const L=[];
+  const nm=v=>`<b class="cmp-nm" style="--c:${CMP_COLORS[vs.indexOf(v)]}">${escapeHtml(v.it.title)}</b>`;
+  const lead=key=>{const h=vs.filter(v=>cmpOk(v[key]));if(h.length<2)return null;const mx=Math.max(...h.map(v=>v[key])),w=h.filter(v=>v[key]===mx);return {h,w,mx,tie:w.length===h.length};};
+  const im=lead('imdb'),fr=lead('avg'),me=lead('me');
+  if(im){
+    if(im.tie)L.push(`The IMDb scores are level at ${im.h[0].imdb.toFixed(1)}.`);
+    else if(im.w.length>1)L.push(`${im.w.map(nm).join(' and ')} share the top IMDb score (${im.mx.toFixed(1)}).`);
+    else{const w=im.w[0],nx=Math.max(...im.h.filter(v=>v!==w).map(v=>v.imdb));
+      L.push(im.h.length===2?`${nm(w)} scores higher on IMDb, ${w.imdb.toFixed(1)} against ${nx.toFixed(1)}.`:`${nm(w)} has the highest IMDb score (${w.imdb.toFixed(1)}), ${(w.imdb-nx).toFixed(1)} above the next one.`);}
+  }
+  const rated=vs.filter(v=>v.avg!==null);
+  if(fr){
+    if(fr.tie)L.push(`Friends rate them equally (${fr.h[0].avg.toFixed(1)}).`);
+    else if(fr.w.length===1)L.push(`Among your friends, ${nm(fr.w[0])} comes out ahead (${fr.w[0].avg.toFixed(1)} from ${cmpPlural(fr.w[0].n,'rating')}).`);
+  }else if(rated.length===1&&ratingsLoaded)L.push(`Only ${nm(rated[0])} has been rated by friends so far.`);
+  if(im&&fr&&!im.tie&&!fr.tie&&im.w.length===1&&fr.w.length===1&&im.h.length===vs.length&&fr.h.length===vs.length){
+    L.push(im.w[0]===fr.w[0]?`IMDb and your friends agree on the front-runner.`:`IMDb and your friends disagree: IMDb favours ${nm(im.w[0])}, friends favour ${nm(fr.w[0])}.`);
+  }
+  if(me&&!me.tie&&me.w.length===1)L.push(`You rated ${nm(me.w[0])} highest (${me.w[0].me}).`);
+  const common=cmpShared(vs,rowsInfo.common);
+  if(common.length)L.push('In common: '+common.map(([l,a])=>`${l} ${escapeHtml(a.slice(0,4).join(', '))}`).join(' · ')+'.');
+  else if(vs.every(v=>v.ms==='ok'))L.push('They share no director, genre or cast member.');
+  const ys=vs.map(v=>v.it.year).filter(Boolean);
+  if(vs.length===2&&ys.length===2){
+    const [a,b]=vs;
+    if(a.it.year===b.it.year)L.push(`Both came out in ${a.it.year}.`);
+    else{const o=a.it.year<b.it.year?a:b,nw=o===a?b:a;L.push(`${nm(o)} is ${cmpPlural(nw.it.year-o.it.year,'year')} older than ${nm(nw)}.`);}
+  }else if(ys.length>2)L.push(`They span ${Math.min(...ys)}–${Math.max(...ys)}.`);
+  const mv=vs.filter(v=>v.it.type==='movie'&&cmpOk(v.runtime));
+  if(vs.length===2&&mv.length===2&&mv[0].runtime!==mv[1].runtime){const [lg,sh]=mv[0].runtime>mv[1].runtime?mv:[mv[1],mv[0]];L.push(`${nm(lg)} runs ${lg.runtime-sh.runtime} minutes longer than ${nm(sh)}.`);}
+  const wwv=vs.filter(v=>cmpOk(v.ww));
+  if(wwv.length>=2){const mx=Math.max(...wwv.map(v=>v.ww)),w=wwv.filter(v=>v.ww===mx);if(w.length===1)L.push(wwv.length===2?`${nm(w[0])} grossed ${w[0].wwS} worldwide against ${wwv.find(v=>v!==w[0]).wwS}.`:`${nm(w[0])} has the biggest worldwide gross (${w[0].wwS}).`);}
+  return L.slice(0,6);
+}
+
+// ── paint
+function cmpPaint(){
+  cmpEnsureMeta();cmpPaintSlots();cmpPaintBody();cmpPaintPick();
+  const n=CMP.ids.length;
+  document.getElementById('cmpActs').hidden=n<1;
+  document.getElementById('cmpSub').textContent=n<2?'Put titles side by side, up to four.':'Comparing '+n+' titles side by side.';
+}
+function cmpPaintSlots(){
+  const n=CMP.ids.length,el=document.getElementById('cmpSlots');
+  const empties=n===0?2:(n<CMP_MAX?1:0),cells=n+empties;
+  let h=CMP.ids.map((id,i)=>{
+    const it=DV.byId.get(id);
+    return `<div class="cmp-slot" style="--c:${CMP_COLORS[i]}">
+      <div class="cmp-slot-poster">${cmpPosterBox(it,'cmp-sp')}<i class="cmp-badge">${i+1}</i>
+        <button type="button" class="cmp-x" aria-label="Remove ${escapeHtml(it.title)}" onclick="cmpRemove(${id})"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 2l6 6M8 2L2 8"/></svg></button></div>
+      <button type="button" class="cmp-slot-title" onclick="openDetail(${id},'compare')">${escapeHtml(it.title)}</button>
+      <div class="cmp-slot-meta"><i class="dv-dot" style="background:${RK_DOT[it.universe]||'var(--text3)'}"></i>${it.year} · ${it.type==='series'?'Series':'Movie'}</div>
+      ${n>1?`<button type="button" class="cmp-slot-act" onclick="cmpStartReplace(${i})">Replace</button>`:''}
+    </div>`;}).join('');
+  for(let k=0;k<empties;k++)h+=`<button type="button" class="cmp-add-slot" onclick="cmpFocusSearch()"><span class="cmp-plus">+</span><span>${n===0?'Pick a title':n===1?'Add a second title':'Add another'}</span></button>`;
+  el.className='cmp-slots c'+Math.max(cells,2)+(n===0?' empty':'');
+  el.innerHTML=h;cmpFillPosters(el,true);
+  // sticky legend: shown only once the posters have scrolled out of view
+  const lg=document.getElementById('cmpLegend');
+  if(CMP.obs){CMP.obs.disconnect();CMP.obs=null;}
+  if(n<2){lg.innerHTML='';return;}
+  lg.innerHTML='<div class="cmp-legend-in">'+CMP.ids.map((id,i)=>`<span style="--c:${CMP_COLORS[i]}"><i class="cmp-badge">${i+1}</i>${escapeHtml(DV.byId.get(id).title)}</span>`).join('')+'</div>';
+  if('IntersectionObserver' in window){
+    CMP.obs=new IntersectionObserver(es=>{lg.classList.toggle('show',!es[0].isIntersecting&&es[0].boundingClientRect.top<0);});
+    CMP.obs.observe(el);
+  }else lg.classList.add('show');
+}
+function cmpMatchups(){
+  const its=DV.items,out=[];
+  const best=g=>its.filter(i=>i.universe===g&&i.type==='movie'&&i.imdb!==null).sort(cmpByImdb)[0];   // films only: a series and a film are a poor first matchup
+  const tops=['Marvel','DC','Star Wars'].map(best).filter(Boolean);
+  if(tops.length>=2)out.push({lab:'Best of each universe',sub:'Highest-scoring film in '+tops.map(t=>cmpUniLabel(t.universe)).join(', '),ids:tops.map(t=>t.id)});
+  const byD=new Map();
+  its.forEach(i=>{if(i.type==='movie'&&i.director&&i.imdb!==null){if(!byD.has(i.director))byD.set(i.director,[]);byD.get(i.director).push(i);}});
+  let bd=null;byD.forEach((l,d)=>{if(l.length>=2&&(!bd||l.length>bd[1].length))bd=[d,l];});
+  if(bd){const two=bd[1].slice().sort(cmpByImdb).slice(0,2);out.push({lab:'Same director',sub:bd[0]+': two of '+bd[1].length+' films in the catalog',ids:two.map(t=>t.id)});}
+  const mv=its.filter(i=>i.type==='movie'&&i.imdb!==null);
+  if(mv.length>=2){
+    const old=mv.slice().sort((a,b)=>a.year-b.year||a.order-b.order)[0],nw=mv.slice().sort((a,b)=>b.year-a.year||b.order-a.order)[0];
+    if(old.id!==nw.id)out.push({lab:'Then and now',sub:'The oldest and the newest film in the catalog',ids:[old.id,nw.id]});
+  }
+  dvStatsBuild();
+  const fav=its.filter(i=>{const s=DV.stats.get(i.id);return s&&s.n>=2;}).sort((a,b)=>DV.stats.get(b.id).avg-DV.stats.get(a.id).avg).slice(0,2);
+  if(fav.length===2)out.push({lab:'Friends’ favourites',sub:'The two highest friends’ averages (2+ ratings each)',ids:fav.map(t=>t.id)});
+  return out;
+}
+function cmpEmptyHtml(){
+  const mu=cmpMatchups();
+  const intro=CMP.ids.length?'':'<p class="cmp-lede">Pick any two to four titles from the catalog to see how their scores, people and details line up. Everything comes from the catalog, ratings saved on Orach and OMDb; nothing is estimated.</p>';
+  return `<div class="cmp-empty">${intro}${mu.length?`<h3 class="cmp-eh">Not sure where to start?</h3><div class="cmp-mu">${mu.map((m,k)=>`<button type="button" class="cmp-mc" onclick="cmpSet([${m.ids.join(',')}])"><span class="cmp-mc-p">${m.ids.map(id=>cmpPosterBox(DV.byId.get(id),'cmp-mc-i')).join('')}</span><b>${m.lab}</b><small>${escapeHtml(m.sub)}</small><em>${m.ids.map(id=>escapeHtml(DV.byId.get(id).title)).join(' · ')}</em></button>`).join('')}</div>`:''}</div>`;
+}
+function cmpPaintBody(){
+  const el=document.getElementById('cmpBody');
+  if(CMP.ids.length<2){el.innerHTML=cmpEmptyHtml();cmpFillPosters(el,false);return;}
+  const vs=CMP.ids.map(id=>cmpVals(DV.byId.get(id)));
+  const key=CMP.ids.join(',');const anim=CMP.animKey!==key;CMP.animKey=key;
+  const bar=rows=>rows.map(r=>cmpBarRow(vs,r)).filter(Boolean);
+  const scores=bar(CMP_SCORES.filter(r=>r.k!=='me'||state.currentUser)),reach=bar(CMP_REACH);
+  const chips={dir:cmpChipRow(vs,'Director','dir',{get:v=>v.it.director?[v.it.director]:null}),
+    cast:cmpChipRow(vs,'Cast','cast',{omdb:1}),genres:cmpChipRow(vs,'Genres','genres',{omdb:1}),
+    langs:cmpChipRow(vs,'Language','langs',{omdb:1}),countries:cmpChipRow(vs,'Country','countries',{omdb:1}),
+    uni:cmpChipRow(vs,'Universe','uni',{get:v=>[cmpUniLabel(v.it.universe)]})};
+  // tally of categories led (equal weight, ties not counted)
+  const tally=new Map(CMP.ids.map(id=>[id,0]));let cats=0;
+  scores.concat(reach).forEach(r=>{if(r.win!==null){tally.set(r.win,tally.get(r.win)+1);cats++;}});
+  const common=[['director',chips.dir],['cast',chips.cast],['genres',chips.genres],['language',chips.langs],['country',chips.countries]];
+  const lines=cmpSummary(vs,{common:common.concat([['universe',chips.uni]])});
+  // banner for details that could not be loaded
+  const bad=vs.filter(v=>v.ms==='err'||v.ms==='limit'),nf=vs.filter(v=>v.ms==='nf'),names=l=>l.map(v=>'“'+escapeHtml(v.it.title)+'”').join(', ');
+  let banner='';
+  if(bad.length)banner+=`<div class="cmp-banner"><span>Extra details (runtime, cast, genres, awards, Metascore, Rotten Tomatoes) could not be loaded for ${names(bad)}. ${bad.some(v=>v.ms==='limit')?'The OMDb daily request limit may have been reached, so try again later.':'Check your connection and try again.'}</span><button type="button" onclick="cmpRetry()">Retry</button></div>`;
+  if(nf.length)banner+=`<div class="cmp-banner soft"><span>OMDb has no match for ${names(nf)}, so only catalog and Orach data is shown for ${nf.length>1?'them':'it'}.</span></div>`;
+  // basics
+  const tl=cmpTimeline(vs);
+  const types=new Set(vs.map(v=>v.it.type));
+  const typeRow=types.size>1?cmpFactRow(vs,'Type',vs.map(v=>v.it.type==='series'?'Series':'Movie')):'';
+  const rtv=vs.map(v=>v.runtime),sameType=types.size===1;
+  const runRow=rtv.some(cmpOk)||vs.some(v=>v.ms==='loading')?(()=>{
+    const mx=Math.max(...rtv.filter(cmpOk),1);
+    return cmpFactRow(vs,'Runtime',vs.map((v,i)=>cmpOk(rtv[i])?`<div class="cmp-rt"><b>${cmpRuntime(rtv[i])}${v.it.type==='series'?'<small> per episode</small>':''}</b>${sameType?`<div class="cmp-bar"><b style="width:${(rtv[i]/mx*100).toFixed(1)}%;background:var(--c)"></b></div>`:''}</div>`:(v.ms==='loading'?cmpSk:cmpNone)));
+  })():'';
+  const ratedRow=vs.some(v=>v.rated)?cmpFactRow(vs,'Age rating',vs.map(v=>v.rated?escapeHtml(v.rated):cmpNone)):'';
+  const basics=tl+typeRow+runRow+ratedRow+chips.uni.html+chips.langs.html+chips.countries.html;
+  const people=chips.dir.html+chips.cast.html+chips.genres.html;
+  const card=(t,sub,inner)=>inner?`<section class="cmp-card"><h3>${t}</h3>${sub?`<p class="cmp-csub">${sub}</p>`:''}${inner}</section>`:'';
+  let scHint='';
+  if(!state.currentUser)scHint='<p class="cmp-hint"><a href="#auth" onclick="event.preventDefault();showPage(\'auth\')">Sign in</a> to see your own ratings in this comparison.</p>';
+  else if(!vs.some(v=>v.me!==null))scHint='<p class="cmp-hint">You have not rated any of these yet.</p>';
+  if(!ratingsLoaded)scHint+='<p class="cmp-hint">Orach ratings could not be loaded right now, so friends’ ratings are missing.</p>';
+  const tallyHtml=cats>=2?`<div class="cmp-tally" role="group" aria-label="Categories led" style="--n:${vs.length}">${vs.map((v,i)=>`<button type="button" class="cmp-tl-b${CMP.hi===v.it.id?' on':''}" style="--c:${CMP_COLORS[i]}" aria-pressed="${CMP.hi===v.it.id}" onclick="cmpHi(${v.it.id})" ${tally.get(v.it.id)?'':'disabled'}><b>${tally.get(v.it.id)}</b><span><i class="cmp-badge">${i+1}</i>${escapeHtml(v.it.title)}</span><small>of ${cats} categories led</small></button>`).join('')}</div><p class="cmp-csub">A quick count of the categories below where a title has the single highest value. Categories carry equal weight and ties do not count, so it says nothing about which one is the better watch. Tap a title to highlight its categories.</p>`:'';
+  const glance=lines.length||tallyHtml?`<section class="cmp-card cmp-glance"><h3>At a glance</h3>${lines.length?`<ul>${lines.map(l=>`<li>${l}</li>`).join('')}</ul>`:''}${tallyHtml}</section>`:'';
+  el.className='cmp-body'+(anim?' anim':'')+(CMP.hi!==null?' has-hi':'');
+  el.innerHTML=`${banner}${glance}<div class="cmp-cols"><div>${card('Scores','External scores come from IMDb, Metacritic and Rotten Tomatoes. Orach scores are ratings saved on this site by you and your friends.',scores.map(r=>r.html).join('')+scHint)}${card('Reach and awards','',reach.map(r=>r.html).join(''))}</div><div>${card('The basics','',basics)}${card('People and genres','Gold marks anything two or more of them share.',people)}</div></div>
+    <p class="cmp-foot">Sources: Orach catalog (year, director, IMDb score, box office for Marvel films), ratings saved on Orach, and OMDb for runtime, cast, genres, language, country, age rating, Metascore, Rotten Tomatoes, IMDb votes and awards. A missing value is shown as “—”; nothing is estimated. Runtime and box office show no winner on purpose.</p>`;
+  cmpApplyHi();
+}
+function cmpHi(id){CMP.hi=CMP.hi===id?null:id;document.querySelectorAll('.cmp-tl-b').forEach(b=>{const on=CMP.hi!==null&&b.getAttribute('onclick')==='cmpHi('+CMP.hi+')';b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});cmpApplyHi();}
+function cmpApplyHi(){
+  const el=document.getElementById('cmpBody');el.classList.toggle('has-hi',CMP.hi!==null);
+  el.querySelectorAll('.cmp-row[data-win]').forEach(r=>{const on=CMP.hi!==null&&r.dataset.win===String(CMP.hi);r.classList.toggle('hl',on);});
+}
+async function renderCompare(){
+  dvData();cmpInit();cmpWire();
+  cmpPaint();cmpSyncUrl();
+  if(!ratingsLoaded&&!CMP.ratingsTried){
+    CMP.ratingsTried=true;await loadAllRatings();                          // one request, only if nobody loaded them yet
+    if(state.currentPage==='compare')cmpPaintBody();
+  }
+}
+
 // ── WHAT'S NEW ────────────────────────────────────────────────────────────
 // To announce a release, add ONE object at the TOP of RELEASES (newest first):
 //   v      version, same as the app-version meta tag (the console warns if they differ)
@@ -2702,6 +3414,14 @@ async function renderDiscover(){
 // Write for visitors, not developers (technical detail lives in CHANGELOG.md).
 // Only list releases that really shipped; patch/beta noise can be skipped.
 const RELEASES=[
+  {v:'7.4.0',date:'2026-12-06',title:'Compare: put titles side by side',
+   blurb:'Pick two to four titles and see how they line up, without leaving the page.',
+   items:[
+     ['new','A Compare page (sidebar and tab bar): search for titles, add or replace them, and see scores, people and details next to each other.'],
+     ['new','A short written summary, score bars with the leader of each category marked, shared directors, cast and genres highlighted, and a release timeline. IMDb, Metacritic and Rotten Tomatoes are labelled External; friends’ and your own ratings are labelled Orach.'],
+     ['new','Add titles from anywhere: the small + on poster cards, the Compare button on a title page, or a ready-made matchup. A tray shows what you have picked.'],
+     ['new','Copy a link to share a comparison. Missing details stay blank instead of being guessed.']
+   ]},
   {v:'7.3.0',date:'2026-12-06',title:'My Stats: your taste, measured',
    blurb:'Your profile page is now a personal dashboard built only from the titles you have rated.',
    items:[
