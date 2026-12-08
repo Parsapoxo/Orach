@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<!-- Orach — v7.4.0 -->
+<!-- Orach — v7.5.0 -->
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="app-version" content="7.4.0" />
+<meta name="app-version" content="7.5.0" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Orach</title>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -424,9 +424,8 @@ body.on-home .home-bg{opacity:1}
 .auth-toggle{text-align:center;margin-top:1.25rem;font-size:13px;color:var(--text2)}
 .auth-toggle span{color:var(--accent);cursor:pointer;font-weight:600}
 
-/* rankings: podium + numbered poster grid · profile: list rows (.rank-*) */
+/* profile: list rows (.rank-*) · the Rankings page has its own block further down (ORACH 7.5) */
 .rankings-wrap{max-width:1500px;margin:0 auto}
-#page-rankings .rankings-wrap{max-width:960px}
 /* Profile / admin pages share the catalog page's left edge (same 1500px centred wrap); their content keeps its old 960px width */
 #profileList,#adminList,.admin-toolbar{max-width:960px}
 .rank-row{display:flex;align-items:center;gap:1.25rem;padding:.85rem 1.25rem .85rem 1rem;margin-bottom:10px;background:var(--surface);border:1px solid var(--border);border-radius:18px;cursor:pointer;transition:border-color .2s,transform .2s;animation:staggerIn .4s ease backwards}
@@ -437,34 +436,6 @@ body.on-home .home-bg{opacity:1}
 .rank-title{font-weight:600;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rank-meta{font-size:13px;color:var(--text3);margin-top:4px}
 .rank-score{color:var(--accent);flex-shrink:0;font-family:'DM Mono',monospace;font-size:15px;font-weight:500;padding:6px 14px;border-radius:99px;background:var(--bg3);border:1px solid var(--border)}
-.rk-podium{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;margin:1.8rem 0 2.2rem}
-.rk-top{cursor:pointer;animation:gridIn .4s ease backwards}
-.rk-pimg{position:relative;aspect-ratio:2/3;border-radius:16px;border:1px solid rgba(255,255,255,.09);overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:72px;box-shadow:0 6px 18px rgba(0,0,0,.4);transition:transform .25s ease,box-shadow .25s ease}
-.rk-pimg img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
-.rk-pimg::after{content:"";position:absolute;inset:auto 0 0 0;height:55%;background:linear-gradient(transparent,rgba(10,10,15,.92));z-index:1}
-.rk-top:hover .rk-pimg{transform:translateY(-5px);box-shadow:0 14px 30px rgba(0,0,0,.55)}
-.rk-top.first .rk-pimg{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 12px 40px rgba(242,184,75,.18)}
-.rk-big{position:absolute;left:16px;bottom:6px;z-index:2;font-family:'Bebas Neue',sans-serif;font-size:96px;line-height:1}
-.rk-top.first .rk-big{color:var(--accent)}
-.rk-chip{position:absolute;top:10px;right:10px;z-index:2;font:600 12px 'DM Mono',monospace;color:var(--accent);background:rgba(10,10,15,.72);padding:4px 10px;border-radius:99px}
-.rk-ttl{font-size:15px;font-weight:600;margin-top:10px}
-.rk-meta{font-size:13px;color:var(--text3);margin-top:3px}
-.rk-sc{display:none;font-family:'DM Mono',monospace;font-size:12px;font-weight:600;color:var(--accent);margin-top:6px}
-.rk-grid{counter-reset:ord 3;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:1.4rem 1.1rem}
-.rk-grid .poster-card{flex:none}
-.rk-grid .poster-card-title{font-weight:600}
-.rk-views{margin:0 0 1.2rem}
-.rk-num{min-width:48px;text-align:center;font-family:'Bebas Neue',sans-serif;font-size:36px;line-height:1;color:var(--text3);flex:none}
-.rk-bar{height:3px;border-radius:2px;background:rgba(255,255,255,.1);margin-top:9px;overflow:hidden}
-.rk-bar i{display:block;height:100%;background:var(--accent);border-radius:2px}
-.rk-table{border:1px solid var(--border);border-radius:18px;background:var(--surface);overflow:hidden}
-.rk-tr{display:grid;grid-template-columns:48px 10px minmax(0,1fr) 56px 140px 80px;gap:14px;align-items:center;padding:14px 20px;border-bottom:1px solid var(--border);cursor:pointer;transition:background .2s}
-.rk-tr:last-child{border:0}.rk-tr:hover{background:var(--surface2)}
-.rk-tr .rk-num{font-size:26px;min-width:0}.rk-tr .rk-bar{margin:0}
-.rk-dot{width:8px;height:8px;border-radius:50%}
-.rk-tt{font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.rk-yr{font-size:12px;color:var(--text3)}
-.rk-score{text-align:center;font:500 14px 'DM Mono',monospace;color:var(--accent);padding:6px 12px;border-radius:99px;background:var(--bg3);border:1px solid var(--border)}
 
 /* toast */
 .toast{position:fixed;bottom:24px;right:24px;z-index:999;max-width:300px;padding:12px 18px;background:var(--surface2);border:1px solid var(--border);border-radius:14px;font-size:13px;font-weight:500;transform:translateY(100px);opacity:0;transition:transform .3s,opacity .3s;pointer-events:none}
@@ -501,18 +472,6 @@ body.on-home .home-bg{opacity:1}
   .auth-title{font-size:44px}
   .rank-row{padding:.7rem .8rem;gap:.7rem}
   .rank-poster{width:52px;height:78px}
-  .rk-podium{grid-template-columns:1fr;gap:10px;margin:1.4rem 0 1.8rem}
-  .rk-top{display:flex;align-items:center;gap:14px;padding:10px;background:var(--surface);border:1px solid var(--border);border-radius:18px}
-  .rk-top.first{border-color:var(--accent)}
-  .rk-pimg{width:84px;flex:none;font-size:34px;border-radius:12px}
-  .rk-top.first .rk-pimg{box-shadow:none}
-  .rk-big{left:8px;bottom:2px;font-size:40px}
-  .rk-chip{display:none}
-  .rk-tx{flex:1;min-width:0}.rk-ttl{margin-top:0}.rk-sc{display:block}
-  .rk-grid{grid-template-columns:repeat(2,1fr)}
-  .rk-num{min-width:34px;font-size:28px}
-  .rk-tr{grid-template-columns:36px minmax(0,1fr) 76px;padding:12px 14px}
-  .rk-tr .rk-num{font-size:22px;min-width:0}.rk-dot,.rk-yr,.rk-tr .rk-bar{display:none}
   .admin-toolbar{flex-direction:column;align-items:flex-start}
   .admin-wipe-btn{width:100%}
 }
@@ -989,6 +948,215 @@ html.wn-lock{overflow:hidden}
   .cmp-add{width:34px;height:34px}
 }
 @media (prefers-reduced-motion:reduce){.cmp-body.anim .cmp-bar b,.cmp-tray,.cmp-sk{animation:none}.cmp-mc,.cmp-row{transition:none}}
+
+/* ===== ORACH 7.5 — Rankings ===== */
+#page-rankings{overflow:clip;--src:var(--accent)}
+#page-rankings[data-src="ext"]{--src:#7fb0ff}
+#page-rankings[data-src="both"]{--src:#d9d4ff}
+.rk-boards{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:1.4rem 0 1rem}
+.rk-board{text-align:left;display:flex;flex-direction:column;gap:5px;min-height:92px;padding:12px 16px;border-radius:16px;border:1px solid var(--border);background:var(--surface);color:var(--text);transition:border-color .2s,background .2s}
+.rk-board:hover{border-color:var(--text3)}
+.rk-board[aria-selected="true"]{border-color:var(--accent);background:var(--surface2);box-shadow:0 0 0 1px var(--accent) inset}
+.rk-board:focus-visible,.rk-pill:focus-visible,.rk-moreb:focus-visible,.rk-name:focus-visible,.rk-thb:focus-visible,.rk-hero-art:focus-visible,.rk-mini:focus-visible,.rk-pcard:focus-visible,.rk-trow:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.rk-bsrc,.rk-src{display:inline-flex;align-items:center;gap:6px;font:600 10px 'DM Mono',monospace;letter-spacing:.1em;text-transform:uppercase}
+.rk-src{padding:4px 10px;border-radius:99px;border:1px solid currentColor}
+.rk-bsrc i,.rk-src i{width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+.src-orach{color:var(--accent)}
+.src-ext{color:#7fb0ff}
+.src-ext i{background:none;border:1.5px solid currentColor}
+.src-both{color:var(--text2)}
+.src-both i:first-child{background:var(--accent)}
+.src-both i.h{background:none;border:1.5px solid #7fb0ff}
+.rk-bname{font-family:'Bebas Neue',sans-serif;font-size:27px;line-height:1;letter-spacing:.04em}
+.rk-bdesc{font-size:12px;line-height:1.35;color:var(--text3)}
+
+.rk-metric{border:1px solid var(--border);border-radius:18px;background:var(--surface);padding:18px 22px;display:grid;gap:10px}
+.rk-m-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.rk-m-name{font-size:30px;letter-spacing:.04em}
+.rk-m-name em{font-style:normal;color:var(--text2)}
+.rk-m-line{font-size:14.5px;color:var(--text);max-width:880px}
+.rk-m-stats{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:13px;color:var(--text2)}
+.rk-m-stats b{font:500 13px 'DM Mono',monospace;color:var(--text)}
+.rk-m-stats em{font-style:normal;color:var(--text3)}
+.rk-how summary{cursor:pointer;color:var(--text2);font-size:13px;width:max-content;max-width:100%}
+.rk-how summary:hover{color:var(--text)}
+.rk-how ul{margin:10px 0 0 18px;color:var(--text2);font-size:13px;line-height:1.7;max-width:880px}
+
+.rk-tools{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:flex-end;margin:1.2rem 0 .4rem}
+.rk-tg{display:flex;flex-direction:column;gap:7px;min-width:0}
+.rk-tg[hidden],.rk-tools .dv-act[hidden]{display:none}
+.rk-tl{font:600 10px 'DM Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--text3)}
+.rk-seg{display:inline-flex;flex-wrap:wrap;gap:6px}
+.rk-pill{padding:6px 12px;border-radius:99px;border:1px solid var(--border);background:none;color:var(--text2);font-size:13px;font-weight:500;transition:color .15s,border-color .15s,background .15s}
+.rk-pill:hover:not(:disabled){color:var(--text);border-color:var(--text3)}
+.rk-pill[aria-pressed="true"]{background:var(--text);border-color:var(--text);color:#0a0a0f}
+.rk-pill:disabled{opacity:.38;cursor:default}
+.rk-pill small{font:500 10px 'DM Mono',monospace;margin-left:7px;opacity:.65}
+.rk-right{margin-left:auto}
+.rk-acts{align-self:flex-end}
+.rk-acts{flex-direction:row;gap:8px;align-items:center}
+
+#rkBody{margin-top:1.4rem}
+#rkBody.rk-swap{animation:rkSwap .3s ease}
+@keyframes rkSwap{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.rk-skel{height:92px;border-radius:18px;background:var(--surface);margin-bottom:8px;animation:dvPulse 1.3s ease-in-out infinite}
+
+/* spotlight: the top three */
+.rk-spot{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);grid-template-rows:1fr 1fr;gap:14px;margin-bottom:2rem}
+.rk-spot.n1{grid-template-columns:minmax(0,1fr);grid-template-rows:auto}
+.rk-spot.n2{grid-template-rows:auto}
+.rk-bignum{position:absolute;font-family:'Bebas Neue',sans-serif;line-height:.8;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.09);pointer-events:none;user-select:none}
+.rk-hero{grid-row:1/-1;position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(150px,230px) minmax(0,1fr);gap:28px;padding:24px;border-radius:24px;border:1px solid var(--accent);background:var(--surface)}
+.rk-hero .rk-bignum{right:20px;bottom:8px;font-size:230px;-webkit-text-stroke-color:rgba(242,184,75,.28)}
+.rk-hero-art{position:relative;z-index:1;display:block;width:100%;background:none;padding:0;border-radius:16px}
+.rk-th{position:relative;overflow:hidden;aspect-ratio:2/3;border-radius:14px;border:1px solid rgba(255,255,255,.09);display:flex;align-items:center;justify-content:center;font-size:44px;box-shadow:0 8px 26px rgba(0,0,0,.45)}
+.rk-th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rk-hero-tx{position:relative;z-index:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.rk-kick{font:600 11px 'DM Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--src)}
+.rk-hero-t{font-size:clamp(34px,4vw,54px);line-height:1}
+.rk-name{background:none;color:inherit;text-align:left;font:inherit;padding:0;min-width:0}
+.rk-hero-t .rk-name{font-family:'Bebas Neue',sans-serif;letter-spacing:.04em;line-height:1}
+.rk-name:hover{color:var(--accent)}
+.rk-meta{font-size:12.5px;color:var(--text3)}
+.rk-meta .dv-dot{display:inline-block;margin-right:6px;vertical-align:middle}
+.rk-hero-v{display:flex;align-items:baseline;gap:10px;margin-top:4px}
+.rk-hero-v b{font:400 clamp(60px,6vw,88px)/.9 'Bebas Neue',sans-serif;letter-spacing:.03em;color:var(--src)}
+.rk-hero-v span,.rk-mini-v span{font:500 11px 'DM Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--text3)}
+.rk-hero-why{font-size:13.5px;line-height:1.6;color:var(--text2);max-width:560px}
+.rk-hero-why b,.rk-wt b{color:var(--text);font-weight:600}
+.rk-wa{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.rk-wa .btn-submit{width:auto;margin:0;padding:9px 20px;font-size:13px}
+.rk-mini{position:relative;overflow:hidden;display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;align-items:center;padding:14px;border-radius:20px;border:1px solid var(--border);background:var(--surface);cursor:pointer;transition:border-color .2s,transform .2s}
+.rk-mini:hover{border-color:var(--text3);transform:translateY(-2px)}
+.rk-mini .rk-bignum{right:12px;bottom:2px;font-size:120px}
+.rk-mini .rk-th{font-size:30px;border-radius:12px;position:relative;z-index:1}
+.rk-mini-tx{position:relative;z-index:1;min-width:0;display:flex;flex-direction:column;gap:5px}
+.rk-mini-t{font-size:16px;font-weight:600;line-height:1.3}
+.rk-mini-v{display:flex;align-items:baseline;gap:8px}
+.rk-mini-v b{font:400 36px/1 'Bebas Neue',sans-serif;letter-spacing:.04em;color:var(--src)}
+.rk-mini.m1 .rk-kick{color:#c9cbd6}
+.rk-mini.m2 .rk-kick{color:#d19a66}
+
+/* chips: Orach values are gold, external values are blue, never mixed */
+.rk-chips{display:flex;flex-wrap:wrap;gap:6px}
+.rk-chips:empty{display:none}
+.rk-c{font:500 11px 'DM Mono',monospace;padding:2px 9px;border-radius:99px;border:1px solid;white-space:nowrap}
+.c-orach{color:var(--accent);border-color:rgba(242,184,75,.4)}
+.c-ext{color:#7fb0ff;border-color:rgba(127,176,255,.4)}
+.c-orach.thin{border-style:dashed}
+
+.rk-listhead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px;font:600 11px 'DM Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--text3)}
+.rk-note{font:400 12px 'DM Sans',sans-serif;letter-spacing:0;text-transform:none}
+.rk-in{animation:gridIn .35s ease backwards;animation-delay:calc(var(--i,0)*28ms)}
+
+/* list view */
+.rk-list{display:flex;flex-direction:column;gap:8px}
+.rk-row{display:grid;grid-template-columns:64px 52px minmax(0,1fr) 250px 40px;align-items:center;gap:16px;padding:10px 14px 10px 6px;background:var(--surface);border:1px solid var(--border);border-radius:18px;cursor:pointer;transition:border-color .2s,background .2s}
+.rk-row:hover{background:var(--surface2);border-color:var(--border2)}
+.rk-row.open{border-color:var(--accent)}
+.rk-pos{text-align:center;font:400 38px/1 'Bebas Neue',sans-serif;letter-spacing:.02em;color:var(--text3)}
+.rk-row.t10 .rk-pos{color:var(--text)}
+.rk-pos i,.rk-tpos i,.rk-pbadge i{font:500 .42em 'DM Mono',monospace;font-style:normal;margin-left:2px;color:var(--text3)}
+.rk-thb{display:block;background:none;padding:0;width:52px;border-radius:9px}
+.rk-thb .rk-th{border-radius:9px;font-size:20px;box-shadow:none}
+.rk-info{min-width:0;display:flex;flex-direction:column;gap:3px}
+.rk-info .rk-name{font-size:16px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;max-width:100%}
+.rk-info .rk-chips{margin-top:3px}
+.rk-val{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 14px}
+.rk-v{grid-column:2;grid-row:1;text-align:right;font:400 30px/1 'Bebas Neue',sans-serif;letter-spacing:.04em;color:var(--src);white-space:nowrap}
+.rk-vl{grid-column:2;grid-row:2;text-align:right;font:500 10px 'DM Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--text3)}
+.rk-meter{grid-column:1;grid-row:1/3;height:5px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden}
+.rk-meter i{display:block;height:100%;width:var(--w);background:var(--src);border-radius:3px;transition:width .5s ease}
+.rk-moreb{width:36px;height:36px;border-radius:50%;background:none;border:1px solid var(--border);color:var(--text2);display:flex;align-items:center;justify-content:center;transition:transform .2s,border-color .2s,color .2s}
+.rk-moreb svg{width:12px;height:12px}
+.rk-moreb:hover{border-color:var(--text3);color:var(--text)}
+.rk-row.open .rk-moreb{transform:rotate(180deg);border-color:var(--accent);color:var(--accent)}
+.rk-div{display:flex;align-items:center;gap:14px;margin:10px 0 4px;font:600 10px 'DM Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--text3)}
+.rk-div::before,.rk-div::after{content:"";flex:1;height:1px;background:var(--border)}
+.rk-whywrap{grid-column:1/-1;display:grid;grid-template-rows:0fr;transition:grid-template-rows .28s ease;cursor:default}
+.rk-row.open .rk-whywrap{grid-template-rows:1fr}
+.rk-why{overflow:hidden;visibility:hidden;padding:0 8px 0 76px}
+.rk-row.open .rk-why{visibility:visible;padding-top:6px;padding-bottom:10px}
+.rk-wt{font-size:13.5px;line-height:1.65;color:var(--text2);max-width:760px}
+.rk-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px 22px;margin:14px 0 4px;padding-top:14px;border-top:1px solid var(--border)}
+.rk-facts dt{font:600 10px 'DM Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin-bottom:3px}
+.rk-facts dd{font:400 26px/1.1 'Bebas Neue',sans-serif;letter-spacing:.04em;color:var(--text)}
+.rk-facts small{font:400 12px 'DM Sans',sans-serif;letter-spacing:0;color:var(--text3)}
+
+/* posters view */
+.rk-pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:1.6rem 1.1rem}
+.rk-pgrid .poster-card{flex:none;counter-increment:none;animation:gridIn .35s ease backwards;animation-delay:calc(var(--i,0)*28ms)}
+.rk-pgrid .poster-card-img::after{display:none}
+.rk-pbadge{position:absolute;left:10px;top:6px;z-index:2;font:400 46px/1 'Bebas Neue',sans-serif;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.85)}
+.rk-pval{position:absolute;left:10px;bottom:10px;z-index:2;max-width:calc(100% - 20px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:600 12px 'DM Mono',monospace;color:var(--src);background:rgba(10,10,15,.78);padding:4px 10px;border-radius:99px}
+
+/* table view */
+.rk-table{border:1px solid var(--border);border-radius:18px;background:var(--surface);overflow:hidden}
+.rk-trow{display:grid;grid-template-columns:56px minmax(0,1fr) 96px 80px 150px;align-items:center;gap:14px;padding:12px 20px;border-bottom:1px solid var(--border);cursor:pointer;transition:background .15s}
+.rk-trow:last-child{border-bottom:0}
+.rk-trow:hover{background:var(--surface2)}
+.rk-trh{cursor:default;font:600 10px 'DM Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);padding-top:10px;padding-bottom:10px}
+.rk-trh:hover{background:none}
+.rk-trh span:nth-child(n+3){text-align:right}
+.rk-tpos{font:400 28px/1 'Bebas Neue',sans-serif;color:var(--text2)}
+.rk-tname{min-width:0;display:flex;flex-direction:column}
+.rk-tname b{font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rk-tname small{font-size:12px;color:var(--text3);display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden}
+.rk-tcol{text-align:right;font:500 14px 'DM Mono',monospace;color:var(--text2)}
+.rk-tcol small{font-size:11px;color:var(--text3)}
+.rk-tcol.na{color:var(--text3)}
+.rk-tmain{color:var(--src);font-weight:600}
+.rk-foot{display:flex;justify-content:center;margin-top:2rem}
+.rk-foot:empty{display:none}
+
+@media (max-width:1380px){
+  .rk-boards{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:1100px){
+  .rk-spot{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto}
+  .rk-hero{grid-row:auto;grid-column:1/-1}
+  .rk-spot.n2 .rk-mini{grid-column:1/-1}
+  .rk-row{grid-template-columns:52px 48px minmax(0,1fr) 170px 36px}
+  .rk-why{padding-left:20px}
+  .rk-right{margin-left:0}
+}
+@media (max-width:680px){
+  .rk-boards{display:flex;overflow-x:auto;scroll-snap-type:x proximity;margin-right:-1.1rem;padding-right:1.1rem;scrollbar-width:none}
+  .rk-boards::-webkit-scrollbar{display:none}
+  .rk-board{flex:0 0 200px;scroll-snap-align:start;min-height:96px}
+  .rk-metric{padding:16px}
+  .rk-m-name{font-size:26px}
+  .rk-tools{gap:14px 18px}
+  .rk-seg{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;max-width:100%}
+  .rk-seg::-webkit-scrollbar{display:none}
+  .rk-pill{flex:none}
+  .rk-spot{grid-template-columns:minmax(0,1fr);gap:10px}
+  .rk-hero{grid-template-columns:104px minmax(0,1fr);gap:6px 14px;padding:16px;border-radius:20px}
+  .rk-hero .rk-bignum,.rk-mini .rk-bignum{display:none}
+  .rk-hero-t{font-size:30px}
+  .rk-hero-v b{font-size:52px}
+  .rk-hero-tx{display:contents}
+  .rk-hero-art{grid-row:1/6;align-self:start}
+  .rk-hero-tx>*{grid-column:2}
+  .rk-hero-tx>.rk-hero-why,.rk-hero-tx>.rk-wa{grid-column:1/-1}
+  .rk-mini{grid-template-columns:72px minmax(0,1fr);gap:12px;padding:10px}
+  .rk-mini-v b{font-size:30px}
+  .rk-row{grid-template-columns:40px 44px minmax(0,1fr) auto 34px;gap:10px;padding:10px 10px 10px 4px}
+  .rk-pos{font-size:28px}
+  .rk-thb{width:44px}
+  .rk-meter,.rk-info .rk-chips{display:none}
+  .rk-v{font-size:26px}
+  .rk-why{padding-left:6px}
+  .rk-pgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem .9rem}
+  .rk-trow{grid-template-columns:38px minmax(0,1fr) auto;gap:10px;padding:12px 14px}
+  .rk-trow>.rk-tcol:not(.rk-tmain){display:none}
+  .rk-trh span:nth-child(3),.rk-trh span:nth-child(4){display:none}
+  .rk-listhead{flex-direction:column;gap:4px}
+}
+@media (prefers-reduced-motion:reduce){
+  #rkBody.rk-swap,.rk-in,.rk-pgrid .poster-card,.rk-skel{animation:none!important}
+  .rk-whywrap,.rk-meter i,.rk-moreb,.rk-mini{transition:none!important}
+}
 </style>
 </head>
 <body>
@@ -1037,7 +1205,7 @@ html.wn-lock{overflow:hidden}
 </div>
 <div class="cmp-tray" id="cmpTray" hidden role="region" aria-label="Titles selected for comparison"></div>
 <div class="toast" id="toast"></div>
-<div class="version-badge">v7.4.0</div>
+<div class="version-badge">v7.5.0</div>
 
 <!-- WHAT'S NEW (drawer on desktop, bottom sheet on phones) -->
 <div class="wn" id="wn" aria-hidden="true">
@@ -1165,14 +1333,17 @@ html.wn-lock{overflow:hidden}
 </div>
 
 <!-- RANKINGS -->
-<div class="page" id="page-rankings">
+<div class="page" id="page-rankings" data-src="orach">
   <div class="page-glow glow-gold"></div>
-  <div class="rankings-wrap">
-    <div style="margin-bottom:1.5rem">
+  <div class="catalog-wrap">
+    <div class="dv-head">
       <h2 class="hero-title hero-gold">RANKINGS</h2>
-      <p style="color:var(--text2);font-size:14px">The best — ranked by your community</p>
+      <p id="rkSub" style="color:var(--text2);font-size:14px">Six ways to see what stands out. Every list says exactly what it measures and where the numbers come from.</p>
     </div>
-    <div id="rankingsList"></div>
+    <div class="rk-boards" id="rkBoards" role="tablist" aria-label="Ranking boards"></div>
+    <section class="rk-metric" id="rkMetric" aria-label="What this ranking measures"></section>
+    <div class="rk-tools" id="rkTools"></div>
+    <div id="rkBody" aria-live="polite"></div>
   </div>
 </div>
 
@@ -1668,7 +1839,7 @@ function showPage(name,push,restoreScroll){
   } else {
     window.scrollTo(0,0);
   }
-  if(push)history.pushState({page:name},'','#'+name+(name==='discover'?dvQuery():'')+(name==='compare'?cmpQuery():''));
+  if(push)history.pushState({page:name},'','#'+name+(name==='discover'?dvQuery():'')+(name==='compare'?cmpQuery():'')+(name==='rankings'?rkQuery():''));
 }
 function goHome(){showPage('home');}
 
@@ -1961,47 +2132,429 @@ function rankPosterHtml(s){
   </div>`;
 }
 
-let rkView='grid';try{const v=localStorage.getItem('orach_rk_view');if(v==='grid'||v==='wide'||v==='table')rkView=v;}catch(e){}
 const RK_DOT={Marvel:'#e23b3b',DC:'#5b7cfa',DCAMU:'#5b7cfa','Star Wars':'#e8c468'};
-function setRkView(v){rkView=v;try{localStorage.setItem('orach_rk_view',v);}catch(e){}document.querySelectorAll('.rk-views .cat-chip').forEach(b=>b.classList.toggle('active',b.dataset.v===v));renderRkRest();if(rkCtx)preloadPosters(rkCtx.top.slice(3));}
-let rkCtx=null;
-function renderRankings(){
-  const list=document.getElementById('rankingsList');
-  const top=MOVIES.map(s=>({...s,avg:getSiteAvg(s.id)})).filter(s=>s.avg!==null).sort((a,b)=>b.avg-a.avg).slice(0,50);
-  if(!top.length){list.innerHTML='<div class="empty-state"><div class="big">🎬</div><p>No ratings yet. Be the first to rate a movie!</p></div>';return;}
-  const art=s=>{const c=posterCache[s.id],ok=c&&c!=='N/A';return `<span class="poster-emoji" style="${ok?'display:none':''}">${s.emoji}</span>${ok?`<img src="${c}" alt="${s.title}" onerror="this.remove()"/>`:''}`;};
-  const meta=s=>{const n=getAllRatings(s.id).length;return `${s.year} · ${n} rating${n!==1?'s':''}`;};
-  const podium=top.slice(0,3).map((s,i)=>`<div class="rk-top${i===0?' first':''}" style="animation-delay:${i*60}ms" onclick="openDetail(${s.id},'rankings')">
-      <div class="rk-pimg" data-poster="${s.id}" style="background:${posterBg(s.id)}">${art(s)}<span class="rk-big">${i+1}</span><span class="rk-chip">★ ${s.avg}</span></div>
-      <div class="rk-tx"><div class="rk-ttl">${s.title}</div><div class="rk-meta">${meta(s)}</div><div class="rk-sc">★ ${s.avg}</div></div>
-    </div>`).join('');
-  rkCtx={top,art,meta};
-  const views=[['grid','Grid'],['wide','Wide'],['table','Table']].map(([v,l])=>`<button class="cat-chip${rkView===v?' active':''}" data-v="${v}" onclick="setRkView('${v}')">${l}</button>`).join('');
-  list.innerHTML=`<div class="rk-podium">${podium}</div>`+(top.length>3?`<div class="cat-chips rk-views">${views}</div><div id="rkRest"></div>`:'');
-  renderRkRest();
-  preloadPosters(top);
+// Rankings are built from six "boards". Each board ranks by ONE real metric and says so on the page:
+//   Friends' picks  · average of the Orach ratings (ratings table)          [Orach]
+//   IMDb            · `imdb` score stored in the catalog (MOVIES)            [External]
+//   Box office      · `worldwideGross` / `openingWeekend` text in MOVIES     [External, Marvel films only]
+//   Most rated      · number of Orach ratings                                [Orach activity]
+//   Friends vs IMDb · Orach average minus IMDb score                         [Orach vs External]
+//   Most divided    · highest minus lowest Orach rating (needs 2+ ratings)   [Orach]
+// Nothing is estimated and no metric is shown under another one's name. Orach has no external popularity data
+// (views, votes, trends), so there is no "trending" board. Titles come from dvData() (seasons that share a title page
+// count once, coming-soon titles are left out). Filtering happens in the browser; the only network calls are one
+// ratings request (if nobody loaded them yet) and OMDb posters for the rows that are actually on screen.
+const RK_PAGE=25;
+const RK_SRC={orach:'Orach ratings',ext:'External',both:'Orach vs external'};
+const rkS=v=>Math.round(v*100)/100;
+const rkN=v=>{const s=(Math.round(v*100)/100).toFixed(2);return s.replace(/0$/,'');};     // 9 -> "9.0", 8.5 -> "8.5", 8.33 -> "8.33"
+const rkPlural=(n,w)=>n+' '+w+(n===1?'':'s');
+const rkMoneyText=s=>String(s||'').replace(/\s*\(.*?\)\s*/g,'').trim();
+const rkStill=s=>/still/i.test(String(s||''));
+const rkDec=it=>Math.floor((it.year||0)/10)*10;
+const rkBox=(it,sub)=>(it.universe==='Marvel'&&it.rep)?(sub==='ow'?it.rep.openingWeekend:it.rep.worldwideGross):null;
+const RK_BOARDS=[
+  {id:'friends',src:'orach',name:'Friends’ picks',blurb:'Best average rating on Orach',usesMin:true,scale:'range',
+   val:(it,st)=>st&&st.n>=rk.m?rkS(st.avg):null,
+   fmt:v=>rkN(v),lab:()=>'average',
+   why:r=>`Orach members rated it ${rkN(r.st.avg)} on average (${rkPlural(r.st.n,'rating')}).`,
+   line:()=>`Ranked by the average of everyone’s Orach ratings (1–10), highest first. ${rk.m>1?`Only titles with at least ${rk.m} ratings are included.`:'Titles with a single rating are included, so check the rating count on each row.'}`,
+   how:()=>['Each score is the plain average of every rating the title has on Orach. Seasons that share a title page count as one title.','Equal averages share a position; the title with more ratings is listed first, then the higher IMDb score, then A–Z.','No external score is mixed in. Titles nobody has rated are not ranked.'],
+   missing:'not rated yet'},
+  {id:'imdb',src:'ext',name:'IMDb',blurb:'Highest IMDb score',scale:'range',
+   val:it=>it.imdb!==null?rkS(it.imdb):null,
+   fmt:v=>v.toFixed(1),lab:()=>'IMDb',
+   why:r=>`Its IMDb score is ${r.it.imdb.toFixed(1)} (external, from the catalog).`,
+   line:()=>'Ranked by the IMDb score stored in Orach’s catalog. This is an external score, not an Orach rating.',
+   how:()=>['Scores have one decimal, so ties are common. Tied titles share a position and are listed by Orach rating count, then A–Z.','Values come from Orach’s own catalog and are not refreshed live, so they can differ slightly from IMDb today.','Titles without an IMDb score in the catalog are not ranked.'],
+   missing:'without an IMDb score'},
+  {id:'box',src:'ext',name:'Box office',blurb:'Marvel films by gross',scale:'zero',subs:[['ww','Worldwide gross'],['ow','Opening weekend']],
+   val:(it,st,sub)=>{const t=rkBox(it,sub);const m=t?cmpMoney(t):null;return m&&m>0?m:null;},
+   fmt:(v,it)=>rkMoneyText(rkBox(it,rk.s)),lab:()=>rk.s==='ow'?'opening':'worldwide',
+   why:r=>`${rk.s==='ow'?'Opening weekend':'Worldwide gross'}: ${rkMoneyText(rkBox(r.it,rk.s))}${rkStill(rkBox(r.it,rk.s))?', a running total when it was recorded':''}.`,
+   line:()=>`Ranked by ${rk.s==='ow'?'opening weekend':'worldwide gross'} of Marvel films, as stored in Orach’s catalog. Not adjusted for inflation.`,
+   how:()=>['Only Marvel movies have box-office figures in the catalog, so series and other universes cannot appear here.','Figures are catalog values and are not refreshed live. “Still in theaters” means the total was still growing when it was recorded.','Equal amounts share a position.'],
+   missing:null},
+  {id:'popular',src:'orach',name:'Most rated',blurb:'Most ratings on Orach',scale:'zero',
+   val:(it,st)=>st?st.n:null,
+   fmt:v=>String(v),lab:()=>'ratings',
+   why:r=>`It has ${rkPlural(r.st.n,'rating')} on Orach (average ${rkN(r.st.avg)}).`,
+   line:()=>'Ranked by how many Orach ratings a title has. This measures activity on Orach, not popularity anywhere else.',
+   how:()=>['Orach has no external popularity data (views, votes or trends), so none is used here.','Equal counts share a position; tied titles are listed by IMDb score, then A–Z.'],
+   missing:'not rated yet'},
+  {id:'gap',src:'both',name:'Friends vs IMDb',blurb:'Where Orach disagrees with IMDb',usesMin:true,scale:'zero',subs:[['up','Friends rate higher'],['down','Friends rate lower']],
+   val:(it,st,sub)=>{if(!st||st.n<rk.m||it.imdb===null)return null;const d=rkS(st.avg-it.imdb);return sub==='up'?(d>0?d:null):(d<0?-d:null);},
+   fmt:v=>(rk.s==='down'?'−':'+')+rkN(v),lab:()=>'vs IMDb',
+   why:r=>`Orach average ${rkN(r.st.avg)} (${rkPlural(r.st.n,'rating')}) against IMDb ${r.it.imdb.toFixed(1)}: ${rkN(r.v)} ${rk.s==='down'?'below':'above'} IMDb.`,
+   line:()=>`Ranked by how far the Orach average is ${rk.s==='down'?'below':'above'} the IMDb score (Orach minus IMDb).${rk.m>1?` Only titles with at least ${rk.m} ratings are included.`:''}`,
+   how:()=>['Needs both an Orach rating and an IMDb score. Both numbers are shown on every row, so you can see where the gap comes from.','Small samples swing a lot: a single rating can create a big gap, so the rating count is always shown.','Equal gaps share a position; titles with exactly equal averages are not listed in either direction.'],
+   missing:'missing a rating or an IMDb score'},
+  {id:'split',src:'orach',name:'Most divided',blurb:'Widest spread between ratings',scale:'zero',
+   val:(it,st)=>{if(!st||st.n<2)return null;const d=rkS(st.max-st.min);return d>0?d:null;},
+   fmt:v=>rkN(v),lab:()=>'points apart',
+   why:r=>`Its lowest Orach rating is ${rkN(r.st.min)} and its highest is ${rkN(r.st.max)}, ${rkN(r.v)} points apart.`,
+   line:()=>'Ranked by the distance between the lowest and the highest Orach rating a title received.',
+   how:()=>['Needs at least 2 ratings. Titles where everyone gave exactly the same score are left out.','The rating count is shown on every row; with only two raters this simply shows how far apart they were.','Equal spreads share a position.'],
+   missing:null}
+];
+let rk={b:'friends',s:null,u:[],t:'all',d:null,m:1,v:'list',shown:RK_PAGE};
+try{const o=localStorage.getItem('orach_rk_layout')||{grid:'posters',wide:'list',table:'table'}[localStorage.getItem('orach_rk_view')];if(o==='list'||o==='posters'||o==='table')rk.v=o;}catch(e){}
+const RK={inited:false,items:null,stats:new Map(),hasFr:false,nRatings:0,ratingsTried:false,urlBoard:false,picked:false,base:[],view:[],vIdx:new Map(),overall:new Map(),open:new Set(),rendered:0,wired:false};
+const rkBoard=()=>RK_BOARDS.find(b=>b.id===rk.b)||RK_BOARDS[0];
+const rkDefaults=()=>({b:'friends',s:null,u:[],t:'all',d:null,m:1,v:'list',shown:RK_PAGE});
+
+// ── URL <-> state (#rankings?b=imdb&u=marvel,dc&t=movie&d=2010)
+function rkQuery(){
+  const b=rkBoard(),p=[];
+  if(rk.b!=='friends')p.push('b='+rk.b);
+  if(b.subs&&rk.s&&rk.s!==b.subs[0][0])p.push('s='+rk.s);
+  if(rk.u.length)p.push('u='+DV_UNIS.filter(x=>rk.u.includes(x[0])).map(x=>x[2]).join(','));
+  if(rk.t!=='all')p.push('t='+rk.t);
+  if(rk.d)p.push('d='+rk.d);
+  if(b.usesMin&&rk.m>1)p.push('m='+rk.m);
+  if(rk.v!=='list')p.push('v='+rk.v);
+  return p.length?'?'+p.join('&'):'';
 }
-function renderRkRest(){
-  const el=document.getElementById('rkRest');if(!el||!rkCtx)return;
-  const {top,art,meta}=rkCtx;
-  const open=s=>`onclick="openDetail(${s.id},'rankings')"`;
-  const row={
-    grid:(s,i)=>`<div class="poster-card" style="animation-delay:${(i%12)*30}ms" ${open(s)}>
-      <div class="poster-card-img" data-poster="${s.id}" style="background:${posterBg(s.id)}">${art(s)}<span class="poster-score">★ ${s.avg}</span></div>
-      <div class="poster-card-title">${s.title}</div><div class="rk-meta">${meta(s)}</div>
-    </div>`,
-    wide:(s,i)=>`<div class="rank-row" style="animation-delay:${(i%10)*30}ms" ${open(s)}>
-      <span class="rk-num">${i+4}</span>${rankPosterHtml(s)}
-      <div class="rank-info"><div class="rank-title">${s.title}</div><div class="rank-meta">${meta(s)}</div><div class="rk-bar"><i style="width:${s.avg*10}%"></i></div></div>
-      <span class="rank-score">★ ${s.avg}</span>
-    </div>`,
-    table:(s,i)=>`<div class="rk-tr" ${open(s)}>
-      <span class="rk-num">${i+4}</span><i class="rk-dot" style="background:${RK_DOT[s.genre]||'var(--text3)'}"></i><span class="rk-tt">${s.title}</span><span class="rk-yr">${s.year}</span>
-      <div class="rk-bar"><i style="width:${s.avg*10}%"></i></div><span class="rk-score">★ ${s.avg}</span>
-    </div>`
-  };
-  el.className={grid:'rk-grid',wide:'rk-wide',table:'rk-table'}[rkView];
-  el.innerHTML=top.slice(3).map(row[rkView]).join('');
+function rkParse(qs){
+  let p;try{p=new URLSearchParams(qs);}catch(e){return;}
+  const bd=RK_BOARDS.find(x=>x.id===p.get('b'));if(bd){rk.b=bd.id;RK.urlBoard=true;}
+  const b=rkBoard();rk.s=b.subs?(b.subs.some(x=>x[0]===p.get('s'))?p.get('s'):b.subs[0][0]):null;
+  const u=(p.get('u')||'').split(',');rk.u=DV_UNIS.filter(x=>u.includes(x[2])).map(x=>x[0]);
+  if(p.get('t')==='movie'||p.get('t')==='series')rk.t=p.get('t');
+  const d=parseInt(p.get('d'),10);if(!isNaN(d)&&d>=1900&&d<=2090&&d%10===0)rk.d=d;
+  const m=parseInt(p.get('m'),10);if(m===2||m===3)rk.m=m;
+  if(['list','posters','table'].includes(p.get('v')))rk.v=p.get('v');
+}
+function rkSyncUrl(){
+  if(state.currentPage!=='rankings')return;
+  const h='#rankings'+rkQuery();
+  if(location.hash!==h)history.replaceState({page:'rankings'},'',h);
+}
+function rkShare(){
+  const url=location.origin+location.pathname+'#rankings'+rkQuery();
+  const done=()=>showToast('Link to this ranking copied');
+  const fallback=()=>{const t=document.createElement('textarea');t.value=url;t.style.cssText='position:fixed;opacity:0';document.body.appendChild(t);t.select();try{document.execCommand('copy');done();}catch(e){showToast('Could not copy the link');}t.remove();};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(done,fallback);else fallback();
+}
+
+// ── data
+function rkStatsBuild(){
+  const m=new Map();
+  Object.values(allRatingsCache).forEach(r=>{
+    if(!DV.byId.has(r.seriesId))return;                                      // ratings of titles that are not in the catalog list are ignored
+    const sc=+r.score;if(!isFinite(sc))return;
+    const o=m.get(r.seriesId)||{n:0,sum:0,min:Infinity,max:-Infinity};
+    o.n++;o.sum+=sc;if(sc<o.min)o.min=sc;if(sc>o.max)o.max=sc;m.set(r.seriesId,o);
+  });
+  let n=0;m.forEach(o=>{o.avg=o.sum/o.n;n+=o.n;});
+  RK.stats=m;RK.hasFr=m.size>0;RK.nRatings=n;
+}
+function rkBase(){                                                           // every title that has this board's metric, before the universe / type / decade filters
+  const b=rkBoard(),rows=[];
+  RK.items.forEach(it=>{const st=RK.stats.get(it.id)||null;const v=b.val(it,st,rk.s);if(v!==null&&v!==undefined&&isFinite(v))rows.push({it,st,v});});
+  return rows;
+}
+const rkTie=(a,b)=>(b.st?b.st.n:0)-(a.st?a.st.n:0)||(b.it.imdb||0)-(a.it.imdb||0)||a.it.title.localeCompare(b.it.title);
+function rkPos(rows){                                                        // standard competition ranking: equal values share a position (1, 2, 2, 4)
+  rows.forEach((r,i)=>{r.pos=i>0&&rows[i-1].v===r.v?rows[i-1].pos:i+1;});
+  rows.forEach((r,i)=>{r.tied=(i>0&&rows[i-1].v===r.v)||(i<rows.length-1&&rows[i+1].v===r.v);});
+}
+function rkPass(it,skip){
+  if(skip!=='u'&&rk.u.length&&!rk.u.includes(it.universe))return false;
+  if(skip!=='t'&&rk.t!=='all'&&it.type!==rk.t)return false;
+  if(skip!=='d'&&rk.d&&rkDec(it)!==rk.d)return false;
+  return true;
+}
+function rkCompute(){
+  const base=rkBase().sort((a,b)=>b.v-a.v||rkTie(a,b));rkPos(base);
+  RK.base=base;RK.overall=new Map(base.map(r=>[r.it.id,{pos:r.pos,of:base.length}]));
+  const view=base.filter(r=>rkPass(r.it)).map(r=>({...r}));rkPos(view);
+  const b=rkBoard(),vs=view.map(r=>r.v),hi=Math.max(...vs),lo=Math.min(...vs);
+  view.forEach(r=>{r.w=b.scale==='range'&&hi>lo?Math.round(24+76*(r.v-lo)/(hi-lo)):hi>0?Math.max(4,Math.round(100*r.v/hi)):0;});
+  RK.view=view;RK.vIdx=new Map(view.map((r,i)=>[r.it.id,i]));
+}
+
+// ── controls (built once, then only their state is synced, so focus is never lost)
+function rkBuild(){
+  document.getElementById('rkBoards').innerHTML=RK_BOARDS.map(b=>`<button type="button" class="rk-board" role="tab" data-b="${b.id}" aria-selected="false" tabindex="-1">
+    <span class="rk-bsrc src-${b.src}"><i></i>${b.src==='both'?'<i class="h"></i>':''}${RK_SRC[b.src]}</span><span class="rk-bname">${b.name}</span><span class="rk-bdesc">${b.blurb}</span></button>`).join('');
+  document.getElementById('rkTools').innerHTML=`
+    <div class="rk-tg"><span class="rk-tl">Universe</span><div class="rk-seg" id="rkU">${DV_UNIS.map(x=>`<button type="button" class="rk-pill" data-u="${x[0]}" aria-pressed="false">${x[1]}<small></small></button>`).join('')}</div></div>
+    <div class="rk-tg"><span class="rk-tl">Type</span><div class="rk-seg" id="rkT">${[['all','All'],['movie','Movies'],['series','Series']].map(x=>`<button type="button" class="rk-pill" data-t="${x[0]}" aria-pressed="false">${x[1]}</button>`).join('')}</div></div>
+    <div class="rk-tg"><span class="rk-tl">Decade</span><select class="dv-sort" id="rkD" aria-label="Release decade"></select></div>
+    <div class="rk-tg" id="rkMinG"><span class="rk-tl">Minimum ratings</span><div class="rk-seg" id="rkMin">${[1,2,3].map(m=>`<button type="button" class="rk-pill" data-m="${m}" aria-pressed="false">${m===1?'Any':m+'+'}</button>`).join('')}</div></div>
+    <div class="rk-tg" id="rkSubG"><span class="rk-tl" id="rkSubL">Measure</span><div class="rk-seg" id="rkSubSeg"></div></div>
+    <div class="rk-tg rk-right"><span class="rk-tl">Layout</span><div class="rk-seg" id="rkV">${[['list','List'],['posters','Posters'],['table','Table']].map(x=>`<button type="button" class="rk-pill" data-v="${x[0]}" aria-pressed="false">${x[1]}</button>`).join('')}</div></div>
+    <div class="rk-tg rk-acts"><button type="button" class="dv-act" id="rkReset" hidden>Clear filters</button><button type="button" class="dv-act" id="rkShare">Copy link</button></div>`;
+  const bt=document.getElementById('rkBoards');
+  bt.addEventListener('click',e=>{const x=e.target.closest('[data-b]');if(x)rkSetBoard(x.dataset.b);});
+  bt.addEventListener('keydown',e=>{
+    if(!['ArrowRight','ArrowLeft','Home','End'].includes(e.key))return;e.preventDefault();
+    const i=RK_BOARDS.findIndex(b=>b.id===rk.b),n=RK_BOARDS.length;
+    const j=e.key==='Home'?0:e.key==='End'?n-1:(i+(e.key==='ArrowRight'?1:-1)+n)%n;
+    rkSetBoard(RK_BOARDS[j].id);bt.querySelector(`[data-b="${RK_BOARDS[j].id}"]`).focus();
+  });
+  const tl=document.getElementById('rkTools');
+  tl.addEventListener('click',e=>{
+    const u=e.target.closest('[data-u]'),t=e.target.closest('[data-t]'),m=e.target.closest('[data-m]'),v=e.target.closest('[data-v]'),s=e.target.closest('[data-s]');
+    if(u){const k=u.dataset.u;rk.u=rk.u.includes(k)?rk.u.filter(x=>x!==k):rk.u.concat(k);rkChanged();}
+    else if(t){rk.t=t.dataset.t;rkChanged();}
+    else if(m&&!m.disabled){rk.m=+m.dataset.m;rkChanged();}
+    else if(s){rk.s=s.dataset.s;rkChanged();}
+    else if(v){rk.v=v.dataset.v;try{localStorage.setItem('orach_rk_layout',rk.v);}catch(err){}rkChanged(true);}
+    else if(e.target.closest('#rkReset'))rkReset();
+    else if(e.target.closest('#rkShare'))rkShare();
+  });
+  document.getElementById('rkD').addEventListener('change',e=>{rk.d=e.target.value?+e.target.value:null;rkChanged();});
+}
+function rkSetBoard(id){
+  if(id===rk.b)return;
+  rk.b=id;RK.picked=true;const b=rkBoard();rk.s=b.subs?b.subs[0][0]:null;rkChanged();
+}
+function rkReset(){rk.u=[];rk.t='all';rk.d=null;rk.m=1;rkChanged();}
+function rkChanged(){rk.shown=RK_PAGE;rkUpdate();}
+function rkSyncUi(){
+  const b=rkBoard();
+  document.getElementById('page-rankings').dataset.src=b.src;
+  document.querySelectorAll('#rkBoards .rk-board').forEach(x=>{const on=x.dataset.b===rk.b;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;});
+  const bp=RK.base;
+  DV_UNIS.forEach(([k])=>{
+    const el=document.querySelector(`#rkU [data-u="${k}"]`),n=bp.filter(r=>r.it.universe===k&&rkPass(r.it,'u')).length,on=rk.u.includes(k);
+    el.setAttribute('aria-pressed',on);el.querySelector('small').textContent=n;el.disabled=!n&&!on;
+  });
+  document.querySelectorAll('#rkT [data-t]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.t===rk.t));
+  const dec=new Map();bp.filter(r=>rkPass(r.it,'d')).forEach(r=>{const d=rkDec(r.it);if(d)dec.set(d,(dec.get(d)||0)+1);});
+  const ds=[...dec.keys()].sort((a,b)=>b-a);if(rk.d&&!dec.has(rk.d))ds.unshift(rk.d);
+  const sel=document.getElementById('rkD');
+  sel.innerHTML='<option value="">All decades</option>'+ds.map(d=>`<option value="${d}">${d}s${dec.has(d)?' ('+dec.get(d)+')':' (0)'}</option>`).join('');
+  sel.value=rk.d?String(rk.d):'';
+  document.getElementById('rkMinG').hidden=!b.usesMin;
+  if(b.usesMin)document.querySelectorAll('#rkMin [data-m]').forEach(x=>{const m=+x.dataset.m,n=[...RK.stats.values()].filter(o=>o.n>=m).length;x.setAttribute('aria-pressed',m===rk.m);x.disabled=!n&&m!==rk.m;});
+  document.getElementById('rkSubG').hidden=!b.subs;
+  if(b.subs){
+    const sg=document.getElementById('rkSubSeg');
+    if(sg.dataset.for!==b.id){sg.dataset.for=b.id;document.getElementById('rkSubL').textContent=b.id==='gap'?'Direction':'Measure';sg.innerHTML=b.subs.map(x=>`<button type="button" class="rk-pill" data-s="${x[0]}" aria-pressed="false">${x[1]}</button>`).join('');}
+    sg.querySelectorAll('[data-s]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.s===rk.s));
+  }
+  document.querySelectorAll('#rkV [data-v]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===rk.v));
+  document.getElementById('rkReset').hidden=!(rk.u.length||rk.t!=='all'||rk.d||(b.usesMin&&rk.m>1));
+}
+
+// ── "what is being ranked" strip
+function rkPaintMetric(){
+  const b=rkBoard(),el=document.getElementById('rkMetric');
+  const ranked=RK.view.length,all=RK.base.length;
+  let miss='';
+  if(b.missing){const has=new Set(RK.base.map(r=>r.it.id)),n=RK.items.filter(it=>rkPass(it)&&!has.has(it.id)).length;if(n)miss=`<span><b>${n}</b> ${b.missing}, not ranked</span>`;}
+  const ratingsPart=(b.src!=='ext'&&RK.hasFr)?`<span><b>${RK.nRatings}</b> Orach ratings counted</span>`:'';
+  el.innerHTML=`<div class="rk-m-head"><span class="rk-src src-${b.src}"><i></i>${b.src==='both'?'<i class="h"></i>':''}${RK_SRC[b.src]}</span><h3 class="rk-m-name">${b.name}${b.subs?` <em>· ${b.subs.find(x=>x[0]===rk.s)[1]}</em>`:''}</h3></div>
+    <p class="rk-m-line">${b.line()}</p>
+    <div class="rk-m-stats"><span role="status"><b>${ranked}</b> title${ranked===1?'':'s'} ranked${ranked!==all?` <em>of ${all} on this board</em>`:''}</span>${ratingsPart}${miss}</div>
+    <details class="rk-how"><summary>How this ranking works</summary><ul>${b.how().map(x=>`<li>${x}</li>`).join('')}<li>Equal values share a position and are marked “=”. A filtered view is ranked again from #1 (the full-board position is shown under “Why this rank”).</li></ul></details>`;
+}
+
+// ── rows
+function rkPosterUrl(it){let c=posterCache[it.id];if(c===undefined){c=getCachedPoster(it.id);if(c!==undefined)posterCache[it.id]=c;}return c&&c!=='N/A'?c:null;}
+function rkArt(it,cls){
+  const c=rkPosterUrl(it);
+  return `<div class="${cls}" data-rkposter="${it.id}" style="background:${posterBg(it.id)}"><span class="poster-emoji" style="${c?'display:none':''}">${it.emoji}</span>${c?`<img src="${escapeHtml(c)}" alt="" onerror="this.remove()"/>`:''}</div>`;
+}
+const rkMeta=it=>`<i class="dv-dot" style="background:${RK_DOT[it.universe]||'var(--text3)'}"></i>${escapeHtml(cmpUniLabel(it.universe))} · ${it.year||'TBA'} · ${it.type==='series'?'Series':'Movie'}`;
+function rkChips(r){
+  const c=[];
+  if(r.st)c.push(`<span class="rk-c c-orach${r.st.n===1?' thin':''}" title="Orach average from ${rkPlural(r.st.n,'rating')}${r.st.n===1?' (a single rating)':''}">Orach ${rkN(r.st.avg)} · ${r.st.n}</span>`);
+  if(r.it.imdb!==null)c.push(`<span class="rk-c c-ext" title="IMDb score (external)">IMDb ${r.it.imdb.toFixed(1)}</span>`);
+  return c.join('');
+}
+const rkVal=r=>rkBoard().fmt(r.v,r.it);
+const rkPosHtml=r=>`<b>${r.pos}</b>${r.tied?'<i title="Tied: equal values share a position">=</i>':''}`;
+function rkWhyText(i){
+  const b=rkBoard(),rows=RK.view,r=rows[i];
+  const up=rows.slice(0,i).reverse().find(x=>x.v!==r.v),dn=rows.slice(i+1).find(x=>x.v!==r.v);
+  const nm=x=>`<b>${escapeHtml(x.it.title)}</b> (${escapeHtml(b.fmt(x.v,x.it))})`;
+  const k=rows.filter(x=>x.v===r.v).length-1;
+  let s=b.why(r);
+  if(k>0)s+=` It shares #${r.pos} with ${k===1?'one other title':k+' other titles'} on the same value; ties are listed by rating count, then IMDb score, then A–Z.`;
+  s+=up?` Just ahead: ${nm(up)}.`:' Nothing ranks above it in this view.';
+  s+=dn?` Just behind: ${nm(dn)}.`:' Nothing ranks below it.';
+  return s;
+}
+function rkWhyHtml(id){
+  const i=RK.vIdx.get(id),r=RK.view[i],it=r.it,st=r.st,ov=RK.overall.get(id),mine=state.currentUser?getMyRating(id):null;
+  const f=[];
+  f.push(['Position',`#${r.pos}${r.tied?' (tied)':''} <small>of ${RK.view.length} in this view${ov&&RK.view.length!==ov.of?` · #${ov.pos} of ${ov.of} on the full board`:''}</small>`]);
+  f.push(['Orach average',st?`${rkN(st.avg)} <small>${rkPlural(st.n,'rating')}${st.n>1?` · lowest ${rkN(st.min)}, highest ${rkN(st.max)}`:''}</small>`:'<small>Not rated yet</small>']);
+  f.push(['IMDb · external',it.imdb!==null?it.imdb.toFixed(1):'<small>No score in the catalog</small>']);
+  if(rkBox(it,'ww'))f.push(['Box office · catalog',`${escapeHtml(rkMoneyText(rkBox(it,'ww')))} <small>worldwide${rkStill(rkBox(it,'ww'))?', still in theaters when recorded':''}${it.rep.openingWeekend?` · opening ${escapeHtml(rkMoneyText(it.rep.openingWeekend))}`:''}</small>`]);
+  if(state.currentUser)f.push(['Your rating',mine?rkN(+mine.score):'<small>You haven’t rated it</small>']);
+  return `<div class="rk-whywrap"><div class="rk-why"><p class="rk-wt">${rkWhyText(i)}</p>
+    <dl class="rk-facts">${f.map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('')}</dl>
+    <div class="rk-wa"><button type="button" class="btn-submit" data-open="${id}">Open title</button><button type="button" class="dv-act" data-cmpt="${id}">${CMP.ids.includes(id)?'Remove from compare':'Add to compare'}</button></div></div></div>`;
+}
+function rkRowList(r,i){
+  const it=r.it,t=escapeHtml(it.title),open=RK.open.has(it.id);
+  return `<article class="rk-row${open?' open':''}${r.pos<=10?' t10':''} rk-in" style="--i:${i%12};--w:${r.w}%" data-id="${it.id}">
+    <div class="rk-pos">${rkPosHtml(r)}</div>
+    <button type="button" class="rk-thb" data-open="${it.id}" aria-label="Open ${t}">${rkArt(it,'rk-th')}</button>
+    <div class="rk-info"><button type="button" class="rk-name" data-open="${it.id}">${t}</button><div class="rk-meta">${rkMeta(it)}</div><div class="rk-chips">${rkChips(r)}</div></div>
+    <div class="rk-val"><span class="rk-v">${escapeHtml(rkVal(r))}</span><span class="rk-vl">${rkBoard().lab(r)}</span><div class="rk-meter"><i></i></div></div>
+    <button type="button" class="rk-moreb" data-more="${it.id}" aria-expanded="${open}" aria-label="Why is ${t} ranked #${r.pos}?"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg></button>
+    ${open?rkWhyHtml(it.id):''}</article>`;
+}
+function rkRowPoster(r,i){
+  const it=r.it,t=escapeHtml(it.title);
+  return `<div class="poster-card rk-pcard rk-in" style="--i:${i%12}" data-go="${it.id}" tabindex="0" role="link" aria-label="${t}, number ${r.pos}">
+    <div class="poster-card-img" data-rkposter="${it.id}" style="background:${posterBg(it.id)}"><span class="poster-emoji" style="${rkPosterUrl(it)?'display:none':''}">${it.emoji}</span>${rkPosterUrl(it)?`<img src="${escapeHtml(rkPosterUrl(it))}" alt="" onerror="this.remove()"/>`:''}
+      <span class="rk-pbadge">${r.pos}${r.tied?'<i>=</i>':''}</span><span class="rk-pval">${escapeHtml(rkVal(r))}</span>${cmpBtnHtml(it.id,it.title)}</div>
+    <div class="poster-card-title">${t}</div><div class="dv-meta">${rkMeta(it)}</div></div>`;
+}
+function rkRowTable(r,i){
+  const it=r.it,t=escapeHtml(it.title);
+  return `<div class="rk-trow rk-in" style="--i:${i%12}" data-go="${it.id}" tabindex="0" role="link" aria-label="${t}, number ${r.pos}">
+    <span class="rk-tpos">${rkPosHtml(r)}</span><span class="rk-tname"><b>${t}</b><small>${rkMeta(it)}</small></span>
+    <span class="rk-tcol${r.st?'':' na'}" data-l="Orach">${r.st?`${rkN(r.st.avg)} <small>×${r.st.n}</small>`:'—'}</span>
+    <span class="rk-tcol${it.imdb!==null?'':' na'}" data-l="IMDb">${it.imdb!==null?it.imdb.toFixed(1):'—'}</span>
+    <span class="rk-tcol rk-tmain" data-l="${rkBoard().name}">${escapeHtml(rkVal(r))} <small>${rkBoard().lab(r)}</small></span></div>`;
+}
+function rkHeroHtml(r){
+  const it=r.it,t=escapeHtml(it.title),b=rkBoard();
+  return `<article class="rk-hero" data-id="${it.id}"><span class="rk-bignum" aria-hidden="true">${r.pos}</span>
+    <button type="button" class="rk-hero-art" data-open="${it.id}" aria-label="Open ${t}">${rkArt(it,'rk-th')}</button>
+    <div class="rk-hero-tx"><div class="rk-kick">${r.tied?'Tied at':'No.'} ${r.pos} · ${b.name}</div>
+      <h3 class="rk-hero-t"><button type="button" class="rk-name" data-open="${it.id}">${t}</button></h3>
+      <div class="rk-meta">${rkMeta(it)}</div>
+      <div class="rk-hero-v"><b>${escapeHtml(rkVal(r))}</b><span>${b.lab(r)}</span></div>
+      <div class="rk-chips">${rkChips(r)}</div>
+      <p class="rk-hero-why">${rkWhyText(0)}</p>
+      <div class="rk-wa"><button type="button" class="btn-submit" data-open="${it.id}">Open title</button><button type="button" class="dv-act" data-cmpt="${it.id}">${CMP.ids.includes(it.id)?'Remove from compare':'Add to compare'}</button></div></div></article>`;
+}
+function rkMiniHtml(r,i){
+  const it=r.it,t=escapeHtml(it.title),b=rkBoard();
+  return `<article class="rk-mini m${i}" data-go="${it.id}" tabindex="0" role="link" aria-label="${t}, number ${r.pos}"><span class="rk-bignum" aria-hidden="true">${r.pos}</span>
+    ${rkArt(it,'rk-th')}
+    <div class="rk-mini-tx"><div class="rk-kick">${r.tied?'Tied at':'No.'} ${r.pos}</div><div class="rk-mini-t">${t}</div><div class="rk-meta">${rkMeta(it)}</div>
+      <div class="rk-mini-v"><b>${escapeHtml(rkVal(r))}</b><span>${b.lab(r)}</span></div><div class="rk-chips">${rkChips(r)}</div></div></article>`;
+}
+
+// ── body
+function rkEmptyHtml(){
+  const b=rkBoard(),filtered=rk.u.length||rk.t!=='all'||rk.d;
+  let t,p,btn='';
+  if(!RK.base.length){
+    if(b.src!=='ext'&&!RK.hasFr){t=ratingsLoaded?'No ratings to rank yet':'Ratings could not be loaded';p=ratingsLoaded?'Rate a few titles and this board fills up.':'Orach ratings are unavailable right now. The IMDb and Box office boards still work.';btn=`<button type="button" class="dv-act" data-board="imdb">Open the IMDb board</button>`;}
+    else if(b.usesMin&&rk.m>1){t=`No title has ${rk.m} or more ratings yet`;p='Lower the minimum number of ratings to see more.';btn=`<button type="button" class="dv-act" data-reset>Show any number of ratings</button>`;}
+    else if(b.id==='split'){t='No title is divided yet';p='A title needs at least two different ratings to appear here.';}
+    else if(b.id==='gap'){t=`No title has ${rk.s==='down'?'an Orach average below':'an Orach average above'} its IMDb score yet`;p='Both an Orach rating and an IMDb score are needed.';}
+    else{t='Nothing to rank';p='There is no data for this board yet.';}
+  }else{
+    t='No titles match these filters';
+    p=b.id==='box'?'Box-office figures exist only for Marvel films, so other universes and series cannot appear on this board.':'Try a different universe, type or decade.';
+    if(filtered)btn=`<button type="button" class="dv-act" data-reset>Clear filters</button>`;
+  }
+  return `<div class="empty-state dv-empty"><div class="big">🏆</div><div class="dv-et">${t}</div><p>${p}</p><div class="dv-sugg">${btn}</div></div>`;
+}
+function rkPaintBody(){
+  const body=document.getElementById('rkBody'),rows=RK.view;
+  RK.open.clear();
+  if(!rows.length){body.innerHTML=rkEmptyHtml();RK.rendered=0;return;}
+  const top=rows.slice(0,3);
+  const spot=`<div class="rk-spot n${top.length}">${rkHeroHtml(top[0])}${top.slice(1).map((r,i)=>rkMiniHtml(r,i+1)).join('')}</div>`;
+  const cls={list:'rk-list',posters:'rk-pgrid',table:'rk-table'}[rk.v];
+  const head=rows.length>3?`<div class="rk-listhead"><span>${rows.length>4?`Ranks 4–${rows.length}`:'Rank 4'}</span>${rk.v==='list'&&rkBoard().scale==='range'?'<span class="rk-note">Bars are scaled to the range in this list, not from zero.</span>':''}</div>`:'';
+  const thead=rk.v==='table'?`<div class="rk-trow rk-trh" aria-hidden="true"><span>#</span><span>Title</span><span>Orach</span><span>IMDb</span><span>${rkBoard().name}</span></div>`:'';
+  body.innerHTML=spot+head+(rows.length>3?`<div class="${cls}" id="rkList">${thead}</div>`:'')+`<div class="rk-foot" id="rkFoot"></div>`;
+  RK.rendered=3;rkAppend();
+  body.classList.remove('rk-swap');void body.offsetWidth;body.classList.add('rk-swap');
+}
+function rkAppend(){
+  const list=document.getElementById('rkList'),rows=RK.view;if(!list)return;
+  const end=Math.min(rows.length,Math.max(rk.shown,3));
+  const fn={list:rkRowList,posters:rkRowPoster,table:rkRowTable}[rk.v];
+  let html='';
+  for(let i=RK.rendered;i<end;i++){
+    if(rk.v==='list'&&i===10&&rows[i].pos>10)html+='<div class="rk-div" role="separator"><span>Beyond the top 10</span></div>';
+    html+=fn(rows[i],i-3);
+  }
+  list.insertAdjacentHTML('beforeend',html);
+  RK.rendered=end;
+  const left=rows.length-end;
+  document.getElementById('rkFoot').innerHTML=left>0?`<button type="button" class="dv-morebtn" id="rkMoreBtn">Show more <span>${end} of ${rows.length}</span></button>`:'';
+  rkLoadPosters();
+}
+function rkMore(){rk.shown+=RK_PAGE;rkAppend();}
+function rkToggleWhy(id){
+  const row=document.querySelector(`#rkList .rk-row[data-id="${id}"]`);if(!row)return;
+  const open=!row.classList.contains('open');
+  if(open){RK.open.add(id);if(!row.querySelector('.rk-why'))row.insertAdjacentHTML('beforeend',rkWhyHtml(id));requestAnimationFrame(()=>row.classList.add('open'));}
+  else{RK.open.delete(id);row.classList.remove('open');}
+  row.querySelector('.rk-moreb').setAttribute('aria-expanded',open);
+}
+function rkCompareToggle(id,btn){
+  const on=cmpToggle(id);
+  document.querySelectorAll(`#rkBody [data-cmpt="${id}"]`).forEach(b=>{b.textContent=CMP.ids.includes(id)?'Remove from compare':'Add to compare';});
+}
+let rkPosterRun=0;
+async function rkLoadPosters(){
+  const run=++rkPosterRun,pending=[];
+  document.querySelectorAll('#rkBody [data-rkposter]').forEach(el=>{
+    const it=DV.byId.get(+el.dataset.rkposter);if(!it)return;
+    const c=rkPosterUrl(it);
+    if(c){if(!el.querySelector('img'))injectPoster(el,c,el.querySelector('.poster-emoji'));}
+    else if(posterCache[it.id]===undefined)pending.push([el,it]);
+  });
+  const get=it=>{if(!dvInflight.has(it.id))dvInflight.set(it.id,fetchPoster(it.rep).finally(()=>dvInflight.delete(it.id)));return dvInflight.get(it.id);};
+  for(let i=0;i<pending.length;i+=4){
+    if(run!==rkPosterRun)return;
+    const batch=pending.slice(i,i+4).filter(([el])=>el.isConnected);
+    const urls=await Promise.all(batch.map(([,it])=>get(it)));
+    batch.forEach(([el],k)=>{if(el.isConnected)injectPoster(el,urls[k],el.querySelector('.poster-emoji'));});
+    if(i+4<pending.length)await new Promise(r=>setTimeout(r,300));
+  }
+}
+
+// ── page
+function rkWire(){
+  if(RK.wired)return;RK.wired=true;
+  const body=document.getElementById('rkBody');
+  body.addEventListener('click',e=>{
+    const t=e.target,op=t.closest('[data-open]');
+    if(op){openDetail(+op.dataset.open,'rankings');return;}
+    const cm=t.closest('[data-cmpt]');if(cm){rkCompareToggle(+cm.dataset.cmpt,cm);return;}
+    const mb=t.closest('[data-more]');if(mb){rkToggleWhy(+mb.dataset.more);return;}
+    if(t.closest('#rkMoreBtn')){rkMore();return;}
+    if(t.closest('[data-reset]')){rkReset();return;}
+    const bd=t.closest('[data-board]');if(bd){rkSetBoard(bd.dataset.board);return;}
+    if(t.closest('.cmp-add'))return;                                         // the + on a poster is handled by the compare code
+    const go=t.closest('[data-go]');if(go){openDetail(+go.dataset.go,'rankings');return;}
+    const row=t.closest('.rk-row');if(row&&!t.closest('button,a,.rk-why'))rkToggleWhy(+row.dataset.id);
+  });
+  body.addEventListener('keydown',e=>{
+    const go=e.target.closest&&e.target.closest('[data-go]');
+    if(go&&e.target===go&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openDetail(+go.dataset.go,'rankings');}
+  });
+}
+function rkUpdate(){
+  rkStatsBuild();
+  if(!RK.hasFr&&!RK.urlBoard&&!RK.picked&&rk.b==='friends'){rk.b='imdb';}  // nothing to rank on Orach yet: start on a board that has data
+  const b=rkBoard();
+  if(b.subs){if(!b.subs.some(x=>x[0]===rk.s))rk.s=b.subs[0][0];}else rk.s=null;
+  rkCompute();rkSyncUi();rkPaintMetric();rkPaintBody();rkSyncUrl();
+}
+async function renderRankings(){
+  dvData();
+  if(!RK.inited){
+    RK.inited=true;RK.items=DV.items;
+    const h=location.hash.replace('#','');
+    if(h.startsWith('rankings?'))rkParse(h.slice(h.indexOf('?')+1));
+    rkBuild();rkWire();
+  }
+  if(!ratingsLoaded&&!RK.ratingsTried){
+    RK.ratingsTried=true;
+    document.getElementById('rkBody').innerHTML=Array.from({length:6},()=>'<div class="rk-skel"></div>').join('');
+    await loadAllRatings();                                                  // one request, only if nobody loaded them yet
+    if(state.currentPage!=='rankings')return;
+  }
+  rkUpdate();
 }
 
 // ── MY STATS ──────────────────────────────────────────────────────────────
@@ -3414,6 +3967,16 @@ async function renderCompare(){
 // Write for visitors, not developers (technical detail lives in CHANGELOG.md).
 // Only list releases that really shipped; patch/beta noise can be skipped.
 const RELEASES=[
+  {v:'7.5.0',date:'2026-12-07',title:'Rankings, rebuilt',
+   blurb:'Six rankings instead of one, each one telling you exactly what it measures.',
+   items:[
+     ['new','Boards: Friends’ picks, IMDb, Box office (Marvel films), Most rated, Friends vs IMDb and Most divided. Orach ratings are marked gold, external numbers blue, and they are never mixed up.'],
+     ['new','A spotlight for the top three, then a list where every row can open a “why this rank” panel with the real numbers behind the position.'],
+     ['new','Filter any board by universe, movie or series and decade; set a minimum number of ratings; switch between List, Posters and Table; copy a link to the exact view.'],
+     ['improved','Equal scores now share a position (marked “=”) instead of being ordered at random, rating counts are always shown, and the page works without signing in.'],
+     ['improved','Posters load only for the rows on screen instead of 50 at once.'],
+     ['removed','The old Top 50 page and its Grid / Wide / Table switch were replaced by the new layouts.']
+   ]},
   {v:'7.4.0',date:'2026-12-06',title:'Compare: put titles side by side',
    blurb:'Pick two to four titles and see how they line up, without leaving the page.',
    items:[
