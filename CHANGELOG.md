@@ -2,6 +2,9 @@
 
 Versioning: Semantic Versioning (MAJOR.MINOR.PATCH). Early versions (2.x) used a simpler scheme (+0.1 small / round up for big).
 
+## 7.9.0
+- Removed **Friends' pulse** from Home, with its CSS and JS (`hmPaintPulse`, `hmAgo`, `.hm-pl*`). Ratings and comments on title pages are unchanged.
+
 ## 7.8.0
 - Removed from Home: **Surprise me, with rules** and **Collections**, with their CSS and JS (`hmRoll*`, `hmChips`, `hmCollections`, `hmPaintCols`). Discover's own "Surprise me" button is unchanged.
 - **Friends' pulse** stays; it shared a row with the roll card and is now its own full-width section (hidden when there are no ratings).

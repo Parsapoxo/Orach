@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<!-- Orach — v7.8.0 -->
+<!-- Orach — v7.9.0 -->
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="app-version" content="7.8.0" />
+<meta name="app-version" content="7.9.0" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Orach</title>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -1335,18 +1335,10 @@ button.hm-door-next:hover{background:rgba(0,0,0,.5)!important}
 .hm-lazy:not(.built){min-height:300px;border-radius:24px;background:linear-gradient(100deg,var(--bg2) 30%,var(--bg3) 50%,var(--bg2) 70%) 0 0/200% 100%;animation:hmSk 1.6s linear infinite}
 @keyframes hmSk{to{background-position:-200% 0}}
 .hm-lazy.built{animation:hmIn .5s ease backwards}
-/* roll + pulse */
+/* cards */
 .hm-card{border:1px solid var(--border);border-radius:24px;background:var(--bg2);padding:26px}
 .hm-card h3{font:400 28px/1 'Bebas Neue',sans-serif;letter-spacing:.04em;margin-bottom:4px}
 .hm-card .hm-sub{font-size:13px;color:var(--text3);margin-bottom:16px}
-.hm-pulse-stats{font:500 12px 'DM Mono',monospace;color:var(--text3);margin-bottom:14px}
-.hm-pl{display:flex;flex-direction:column}
-.hm-pl-row{display:grid!important;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--border)!important;width:100%;align-items:center}
-.hm-pl-row:first-child{border-top:0!important}
-.hm-pl-sc{width:44px;height:44px;border-radius:12px;background:rgba(242,184,75,.12);color:var(--accent);display:flex;align-items:center;justify-content:center;font:400 22px 'Bebas Neue',sans-serif}
-.hm-pl-t{font-size:14px;line-height:1.35;color:var(--text2)}
-.hm-pl-t b{color:var(--text);font-weight:600}
-.hm-pl-t small{display:block;color:var(--text3);font-size:12px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* instruments */
 .hm-tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .hm-tool{display:flex;flex-direction:column}
@@ -1438,7 +1430,7 @@ button.hm-door-next:hover{background:rgba(0,0,0,.5)!important}
 </div>
 <div class="cmp-tray" id="cmpTray" hidden role="region" aria-label="Titles selected for comparison"></div>
 <div class="toast" id="toast"></div>
-<div class="version-badge">v7.8.0</div>
+<div class="version-badge">v7.9.0</div>
 
 <!-- WHAT'S NEW (drawer on desktop, bottom sheet on phones) -->
 <div class="wn" id="wn" aria-hidden="true">
@@ -4396,9 +4388,6 @@ const hmMine=it=>state.currentUser?getMyRating(it.id):null;
 const hmUr=it=>HM_UR[it.universe]||'242,184,75';
 const hmEsc=s=>escapeHtml(s==null?'':s);
 const hmReduce=()=>window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches;
-function hmAgo(d){const t=new Date(d).getTime();if(!isFinite(t))return '';const s=Math.max(0,(Date.now()-t)/1000);
-  if(s<3600)return Math.max(1,Math.round(s/60))+' min ago';if(s<86400)return Math.round(s/3600)+' h ago';
-  const n=Math.round(s/86400);return n<30?n+(n===1?' day ago':' days ago'):formatDate(d);}
 function hmOrdered(genres){return DV.items.filter(i=>genres.includes(i.universe)).sort((a,b)=>genres.indexOf(a.universe)-genres.indexOf(b.universe)||tpKey(a)-tpKey(b)||a.title.localeCompare(b.title));}
 
 // posters: cached ones are used at once, missing ones are fetched only when on screen (3 at a time)
@@ -4446,7 +4435,6 @@ function hmBuildShell(root){
   <section class="hm-hero" id="hmHero" aria-label="Featured title"><div class="hm-hero-bg" id="hmHeroBg" aria-hidden="true"></div><div class="hm-hero-in" id="hmHeroIn"></div></section>
   <section id="hmDoorsSec" aria-label="Universes">${hmH('Start anywhere','Three universes, one order each','Pick a universe and follow its watch order from the first title.')}<div class="hm-doors" id="hmDoors"></div></section>
   <section id="hmRecent" hidden aria-label="Recently opened"></section>
-  <section id="hmPulse" hidden aria-label="Friends’ pulse"></section>
   <section class="hm-lazy" data-lazy="tools" id="hmToolsSec" aria-label="Rankings, Compare and stats"></section>`;
   if('IntersectionObserver' in window)HM.io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;HM.io.unobserve(e.target);const it=DV.byId.get(+e.target.dataset.hmp);if(it)hmQueue(e.target,it);}),{rootMargin:'200px'});
   const secs=[...root.querySelectorAll('[data-lazy]')];
@@ -4467,7 +4455,7 @@ function hmUpdate(){
   dvStatsBuild();
   const n=Object.keys(allRatingsCache).length;
   document.getElementById('hmMastN').textContent=DV.items.length+' titles · 3 universes'+(n?' · '+n+' friend ratings':'');
-  hmPoolSync();hmPaintHero(false);hmPaintDoors();hmPaintRecent();hmPaintPulse();
+  hmPoolSync();hmPaintHero(false);hmPaintDoors();hmPaintRecent();
   if(HM.lazy.tools)hmPaintTools();
 }
 
@@ -4548,20 +4536,6 @@ function hmPaintRecent(){
   if(hmSet(sec,rh))hmWatchPosters(sec);
 }
 
-// ── friends' pulse: the latest real ratings (only when ratings exist)
-function hmPaintPulse(){
-  const box=document.getElementById('hmPulse');if(!box)return;
-  const rows=Object.values(allRatingsCache).filter(r=>DV.byId.has(r.seriesId)&&r.date&&isFinite(new Date(r.date).getTime())).sort((a,b)=>new Date(b.date)-new Date(a.date));
-  box.hidden=!rows.length;
-  if(!rows.length){hmSet(box,'');return;}
-  const users=new Set(rows.map(r=>r.username)),titles=new Set(rows.map(r=>r.seriesId));
-  hmSet(box,`<div class="hm-card"><h3>Friends’ pulse</h3><p class="hm-sub">The latest ratings on Orach</p>
-  <div class="hm-pulse-stats">${rows.length} rating${rows.length===1?'':'s'} · ${users.size} friend${users.size===1?'':'s'} · ${titles.size} title${titles.size===1?'':'s'}</div>
-  <div class="hm-pl">${rows.slice(0,5).map(r=>{const it=DV.byId.get(r.seriesId),c=r.comment?String(r.comment):'';
-    const note=c?(c.includes('||')?'Comment contains a spoiler':hmEsc(c.length>90?c.slice(0,90)+'…':c)):'';
-    return `<button type="button" class="hm-pl-row" onclick="openDetail(${it.id},'home')"><span class="hm-pl-sc">${Number(r.score).toFixed(1)}</span><span class="hm-pl-t"><b>${hmEsc(r.username)}</b> rated ${hmEsc(it.title)} · ${hmAgo(r.date)}${note?`<small>${note}</small>`:''}</span></button>`;}).join('')}</div></div>`);
-}
-
 // ── shortcuts into Discover / Rankings, already set up
 function hmGoDiscover(presetId){
   dvData();dvStatsBuild();
@@ -4601,6 +4575,11 @@ function hmPaintTools(){
 // Write for visitors, not developers (technical detail lives in CHANGELOG.md).
 // Only list releases that really shipped; patch/beta noise can be skipped.
 const RELEASES=[
+  {v:'7.9.0',date:'2026-12-14',title:'Friends’ pulse removed',
+   blurb:'One less block on Home.',
+   items:[
+    ['removed','The Friends’ pulse list of latest ratings is gone from Home.']
+   ]},
   {v:'7.8.0',date:'2026-12-14',title:'A simpler Home',
    blurb:'Home is shorter and more focused.',
    items:[
