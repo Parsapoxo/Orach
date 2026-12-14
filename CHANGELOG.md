@@ -2,6 +2,10 @@
 
 Versioning: Semantic Versioning (MAJOR.MINOR.PATCH). Early versions (2.x) used a simpler scheme (+0.1 small / round up for big).
 
+## 7.8.0
+- Removed from Home: **Surprise me, with rules** and **Collections**, with their CSS and JS (`hmRoll*`, `hmChips`, `hmCollections`, `hmPaintCols`). Discover's own "Surprise me" button is unchanged.
+- **Friends' pulse** stays; it shared a row with the roll card and is now its own full-width section (hidden when there are no ratings).
+
 ## 7.7.0
 - **Home rebuilt.** The old Home (a title and three universe tiles) is replaced by a discovery page. It is built only from data that exists: the catalog, friends' ratings, your own ratings, and titles opened on this device. It paints from the catalog before any request is made.
 - **Tonight's feature** (hero): one title with a large poster and a blurred copy of it as atmosphere (no backdrop images exist in the data sources), universe / year / format / phase, its place in the watch order, catalog description, and the IMDb score, friends' average and your own rating when they exist. The pool is the 8 highest IMDb scores; once you have rated something it becomes the highest IMDb scores you have not rated yet. The first pick changes daily; "Next pick" and the dashes step through the pool. "Add to Compare" uses the existing Compare tray.

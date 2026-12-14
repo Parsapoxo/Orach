@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<!-- Orach — v7.7.0 -->
+<!-- Orach — v7.8.0 -->
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="app-version" content="7.7.0" />
+<meta name="app-version" content="7.8.0" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Orach</title>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -1336,30 +1336,9 @@ button.hm-door-next:hover{background:rgba(0,0,0,.5)!important}
 @keyframes hmSk{to{background-position:-200% 0}}
 .hm-lazy.built{animation:hmIn .5s ease backwards}
 /* roll + pulse */
-.hm-duo{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px}
-.hm-duo.solo{grid-template-columns:1fr}
 .hm-card{border:1px solid var(--border);border-radius:24px;background:var(--bg2);padding:26px}
 .hm-card h3{font:400 28px/1 'Bebas Neue',sans-serif;letter-spacing:.04em;margin-bottom:4px}
 .hm-card .hm-sub{font-size:13px;color:var(--text3);margin-bottom:16px}
-.hm-grp{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:10px}
-.hm-grp>em{font:500 10px 'DM Mono',monospace;font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:var(--text3);width:74px}
-.hm-chip{padding:6px 14px;border-radius:999px;border:1px solid var(--border2)!important;font-size:13px;color:var(--text2);transition:all .15s}
-.hm-chip:hover{color:var(--text);border-color:var(--text3)!important}
-.hm-chip[aria-pressed=true]{background:var(--accent)!important;border-color:var(--accent)!important;color:#0a0a0f}
-.hm-rollbar{display:flex;align-items:center;gap:14px;margin:16px 0}
-.hm-rollbar span{font:500 12px 'DM Mono',monospace;color:var(--text3)}
-.hm-btn:disabled{opacity:.4;cursor:not-allowed}
-.hm-stage{min-height:230px;border-radius:18px;background:var(--bg);border:1px solid var(--border);padding:18px;display:flex;align-items:center}
-.hm-idle{display:flex;align-items:center;gap:18px;color:var(--text3);font-size:14px}
-.hm-idle b{font:400 90px/1 'Bebas Neue',sans-serif;color:var(--border2)}
-.hm-spin{width:100%;text-align:center}
-.hm-spin span{font:400 clamp(30px,4vw,48px)/1.05 'Bebas Neue',sans-serif;letter-spacing:.03em;color:var(--accent)}
-.hm-res{display:grid;grid-template-columns:130px minmax(0,1fr);gap:20px;width:100%;animation:hmIn .45s cubic-bezier(.2,.8,.2,1) backwards}
-.hm-res-poster{padding:0!important;display:block!important;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.14)!important}
-.hm-res h3{font-size:40px;margin:6px 0 6px;letter-spacing:.03em}
-.hm-res .hm-desc{margin-top:8px;font-size:14px;-webkit-line-clamp:2}
-.hm-res .hm-actions{margin-top:14px}
-.hm-res .hm-btn{padding:9px 16px;font-size:13px}
 .hm-pulse-stats{font:500 12px 'DM Mono',monospace;color:var(--text3);margin-bottom:14px}
 .hm-pl{display:flex;flex-direction:column}
 .hm-pl-row{display:grid!important;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--border)!important;width:100%;align-items:center}
@@ -1368,21 +1347,6 @@ button.hm-door-next:hover{background:rgba(0,0,0,.5)!important}
 .hm-pl-t{font-size:14px;line-height:1.35;color:var(--text2)}
 .hm-pl-t b{color:var(--text);font-weight:600}
 .hm-pl-t small{display:block;color:var(--text3);font-size:12px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-/* collections */
-.hm-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.hm-col{display:flex!important;flex-direction:column;justify-content:flex-end;min-height:360px;padding:22px;border:1px solid var(--border)!important;border-radius:24px;background:radial-gradient(100% 70% at 50% 0%,var(--bg3),var(--bg2))!important;overflow:hidden;transition:transform .25s,border-color .25s}
-.hm-col:hover{transform:translateY(-4px);border-color:var(--accent)!important}
-.hm-fan{position:relative;height:170px;margin-bottom:18px}
-.hm-fan .hm-art{position:absolute;bottom:0;width:36%;border-radius:10px;border:1px solid rgba(255,255,255,.14);box-shadow:0 12px 26px rgba(0,0,0,.5);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
-.hm-fan .hm-art:nth-child(1){left:6%;transform:rotate(-8deg) translateY(8px)}
-.hm-fan .hm-art:nth-child(2){left:32%;z-index:2;transform:translateY(-8px)}
-.hm-fan .hm-art:nth-child(3){left:58%;transform:rotate(8deg) translateY(8px)}
-.hm-col:hover .hm-art:nth-child(1){transform:rotate(-13deg) translate(-10px,4px)}
-.hm-col:hover .hm-art:nth-child(2){transform:translateY(-16px)}
-.hm-col:hover .hm-art:nth-child(3){transform:rotate(13deg) translate(10px,4px)}
-.hm-col b{font:400 54px/1 'Bebas Neue',sans-serif;color:var(--accent)}
-.hm-col strong{font:400 26px/1.05 'Bebas Neue',sans-serif;letter-spacing:.04em;margin-top:2px}
-.hm-col span{font-size:13px;color:var(--text3);margin-top:6px}
 /* instruments */
 .hm-tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .hm-tool{display:flex;flex-direction:column}
@@ -1408,8 +1372,6 @@ button.hm-door-next:hover{background:rgba(0,0,0,.5)!important}
   .hm-doors{grid-template-columns:1fr}
   .hm-door-main{min-height:150px}
   .hm-logo{top:18px;left:auto;right:18px}
-  .hm-cols{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .hm-duo{grid-template-columns:1fr}
   .hm-tools{grid-template-columns:1fr}
 }
 @media (max-width:680px){
@@ -1426,14 +1388,7 @@ button.hm-door-next:hover{background:rgba(0,0,0,.5)!important}
   .hm-pager{gap:10px}
   .hm-pager .hm-lab{flex-basis:100%;margin:0}
   .hm-logo-dc{height:56px}.hm-logo-starwars{height:48px}.hm-logo-marvel{height:26px}
-  .hm-col{min-height:300px;padding:16px}
-  .hm-col b{font-size:42px}.hm-col strong{font-size:21px}
-  .hm-fan{height:130px}
   .hm-card{padding:18px}
-  .hm-grp>em{width:100%}
-  .hm-res{grid-template-columns:92px minmax(0,1fr);gap:14px}
-  .hm-res h3{font-size:30px}
-  .hm-stage{padding:14px}
 }
 @media (prefers-reduced-motion:reduce){.hm *{animation:none!important;transition:none!important}}
 </style>
@@ -1483,7 +1438,7 @@ button.hm-door-next:hover{background:rgba(0,0,0,.5)!important}
 </div>
 <div class="cmp-tray" id="cmpTray" hidden role="region" aria-label="Titles selected for comparison"></div>
 <div class="toast" id="toast"></div>
-<div class="version-badge">v7.7.0</div>
+<div class="version-badge">v7.8.0</div>
 
 <!-- WHAT'S NEW (drawer on desktop, bottom sheet on phones) -->
 <div class="wn" id="wn" aria-hidden="true">
@@ -4436,7 +4391,7 @@ const HM_DOORS=[
   {key:'marvel',genres:['Marvel'],name:'Marvel',logo:'logos/marvel.svg',sub:'Phase 1 to Doomsday'},
   {key:'dc',genres:['DC','DCAMU'],name:'DC',logo:'logos/dc.svg',sub:'DCU and DCAMU'},
   {key:'starwars',genres:['Star Wars'],name:'Star Wars',logo:'logos/starwars.svg',sub:'The saga, in order'}];
-const HM={built:false,heroSig:'',pool:[],poolSig:'',label:'',i:0,ratingsTried:false,q:[],busy:false,io:null,lazy:{},roll:{u:'any',t:'any',r:0,me:false,busy:false,last:null}};
+const HM={built:false,heroSig:'',pool:[],poolSig:'',label:'',i:0,ratingsTried:false,q:[],busy:false,io:null,lazy:{}};
 const hmMine=it=>state.currentUser?getMyRating(it.id):null;
 const hmUr=it=>HM_UR[it.universe]||'242,184,75';
 const hmEsc=s=>escapeHtml(s==null?'':s);
@@ -4491,8 +4446,7 @@ function hmBuildShell(root){
   <section class="hm-hero" id="hmHero" aria-label="Featured title"><div class="hm-hero-bg" id="hmHeroBg" aria-hidden="true"></div><div class="hm-hero-in" id="hmHeroIn"></div></section>
   <section id="hmDoorsSec" aria-label="Universes">${hmH('Start anywhere','Three universes, one order each','Pick a universe and follow its watch order from the first title.')}<div class="hm-doors" id="hmDoors"></div></section>
   <section id="hmRecent" hidden aria-label="Recently opened"></section>
-  <section class="hm-lazy" data-lazy="roll" id="hmRollSec" aria-label="Surprise me"></section>
-  <section class="hm-lazy" data-lazy="cols" id="hmColsSec" aria-label="Collections"></section>
+  <section id="hmPulse" hidden aria-label="Friends’ pulse"></section>
   <section class="hm-lazy" data-lazy="tools" id="hmToolsSec" aria-label="Rankings, Compare and stats"></section>`;
   if('IntersectionObserver' in window)HM.io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;HM.io.unobserve(e.target);const it=DV.byId.get(+e.target.dataset.hmp);if(it)hmQueue(e.target,it);}),{rootMargin:'200px'});
   const secs=[...root.querySelectorAll('[data-lazy]')];
@@ -4500,7 +4454,7 @@ function hmBuildShell(root){
   if('IntersectionObserver' in window){const lz=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){lz.unobserve(e.target);run(e.target);}}),{rootMargin:'320px 0px'});secs.forEach(s=>lz.observe(s));}
   else secs.forEach(run);
 }
-function hmPaintLazy(k){if(k==='roll')hmPaintRoll();else if(k==='cols')hmPaintCols();else if(k==='tools')hmPaintTools();}
+function hmPaintLazy(k){if(k==='tools')hmPaintTools();}
 function hmRender(){
   const root=document.getElementById('hmRoot');if(!root)return;
   dvData();
@@ -4513,11 +4467,8 @@ function hmUpdate(){
   dvStatsBuild();
   const n=Object.keys(allRatingsCache).length;
   document.getElementById('hmMastN').textContent=DV.items.length+' titles · 3 universes'+(n?' · '+n+' friend ratings':'');
-  hmPoolSync();hmPaintHero(false);hmPaintDoors();hmPaintRecent();
-  if(HM.lazy.roll)hmPaintPulse();
-  if(HM.lazy.cols)hmPaintCols();
+  hmPoolSync();hmPaintHero(false);hmPaintDoors();hmPaintRecent();hmPaintPulse();
   if(HM.lazy.tools)hmPaintTools();
-  if(HM.lazy.roll)hmRollUpdate();
 }
 
 // ── hero: one featured title, chosen from real IMDb scores (and from what you have not rated, when signed in)
@@ -4597,70 +4548,11 @@ function hmPaintRecent(){
   if(hmSet(sec,rh))hmWatchPosters(sec);
 }
 
-// ── surprise me, with rules
-const HM_ROLL_U=[['any','Any'],['marvel','Marvel'],['dc','DC'],['starwars','Star Wars']];
-const HM_ROLL_T=[['any','Any'],['movie','Movies'],['series','Series']];
-const HM_ROLL_R=[[0,'Any'],[7.5,'IMDb 7.5+'],[8,'IMDb 8+']];
-function hmRollPool(){
-  const r=HM.roll;
-  return DV.items.filter(i=>{
-    if(r.u==='marvel'&&i.universe!=='Marvel')return false;
-    if(r.u==='dc'&&i.universe!=='DC'&&i.universe!=='DCAMU')return false;
-    if(r.u==='starwars'&&i.universe!=='Star Wars')return false;
-    if(r.t!=='any'&&i.type!==r.t)return false;
-    if(r.r&&!(i.imdb!==null&&i.imdb>=r.r))return false;
-    if(r.me&&state.currentUser&&hmMine(i))return false;
-    return true;});
-}
-function hmChips(key,opts){return opts.map(o=>`<button type="button" class="hm-chip" aria-pressed="${HM.roll[key]===o[0]}" onclick="hmRollSet('${key}',${typeof o[0]==='number'?o[0]:`'${o[0]}'`})">${o[1]}</button>`).join('');}
-function hmPaintRoll(){
-  const sec=document.getElementById('hmRollSec');
-  sec.innerHTML=`${hmH('Decide for me','Surprise me, with rules','Set the filters, roll once. Every title that matches has the same chance.')}
-  <div class="hm-duo" id="hmDuo"><div class="hm-card" id="hmRollCard">
-    <div class="hm-grp"><em>Universe</em><span id="hmRu"></span></div>
-    <div class="hm-grp"><em>Format</em><span id="hmRt"></span></div>
-    <div class="hm-grp"><em>Score</em><span id="hmRr"></span></div>
-    <div class="hm-grp" id="hmRme"></div>
-    <div class="hm-rollbar"><button type="button" class="hm-btn primary" id="hmRollBtn" onclick="hmRoll()">Roll</button><span id="hmRollN"></span></div>
-    <div class="hm-stage" id="hmStage" aria-live="polite"><div class="hm-idle"><b>?</b><p>Nothing rolled yet.</p></div></div>
-  </div><div id="hmPulse"></div></div>`;
-  hmRollUpdate();hmPaintPulse();
-}
-function hmRollUpdate(){
-  if(!document.getElementById('hmRu'))return;
-  document.getElementById('hmRu').innerHTML=hmChips('u',HM_ROLL_U);
-  document.getElementById('hmRt').innerHTML=hmChips('t',HM_ROLL_T);
-  document.getElementById('hmRr').innerHTML=hmChips('r',HM_ROLL_R);
-  document.getElementById('hmRme').innerHTML=state.currentUser?`<em>Mine</em><button type="button" class="hm-chip" aria-pressed="${HM.roll.me}" onclick="hmRollSet('me',${!HM.roll.me})">Skip titles I’ve rated</button>`:'';
-  const n=hmRollPool().length;
-  document.getElementById('hmRollN').textContent=n?n+' title'+(n===1?'':'s')+' match':'No title matches these filters';
-  document.getElementById('hmRollBtn').disabled=!n||HM.roll.busy;
-}
-function hmRollSet(k,v){if(HM.roll.busy)return;HM.roll[k]=v;hmRollUpdate();}
-function hmRoll(){
-  const pool=hmRollPool();if(!pool.length||HM.roll.busy)return;
-  let pick;do{pick=pool[Math.floor(Math.random()*pool.length)];}while(pool.length>1&&pick.id===HM.roll.last);
-  const stage=document.getElementById('hmStage');
-  const land=()=>{HM.roll.busy=false;HM.roll.last=pick.id;stage.innerHTML=hmResultHtml(pick,pool.length);hmWatchPosters(stage);hmRollUpdate();};
-  if(hmReduce()||pool.length<3){land();return;}
-  HM.roll.busy=true;hmRollUpdate();
-  stage.innerHTML='<div class="hm-spin"><span id="hmReel">…</span></div>';
-  let k=0;const tick=()=>{const r=document.getElementById('hmReel');if(!r||k>=12){land();return;}r.textContent=pool[Math.floor(Math.random()*pool.length)].title;k++;setTimeout(tick,35+k*k*.8);};tick();
-}
-function hmResultHtml(it,n){
-  const avg=dvAvg(it);
-  return `<div class="hm-res" style="--ur:${hmUr(it)}"><button type="button" class="hm-res-poster" onclick="openDetail(${it.id},'home')" aria-label="Open ${hmEsc(it.title)}">${hmArt(it)}</button>
-  <div><span class="hm-eyebrow">Rolled from ${n} title${n===1?'':'s'}</span><h3>${hmEsc(it.title)}</h3>
-  <div class="hm-meta"><i class="hm-dot-u"></i><b>${hmEsc(it.universe)}</b><span>·</span><span>${it.year||''}</span><span>·</span><span>${it.type==='series'?'Series':'Movie'}</span>${it.imdb!==null?`<span>·</span><span>IMDb ${it.imdb.toFixed(1)}</span>`:''}${avg!==null?`<span>·</span><span>Friends ★ ${avg.toFixed(1)}</span>`:''}</div>
-  ${it.rep.desc?`<p class="hm-desc">${hmEsc(it.rep.desc)}</p>`:''}
-  <div class="hm-actions"><button type="button" class="hm-btn primary" onclick="openDetail(${it.id},'home')">Open title</button><button type="button" class="hm-btn" onclick="hmRoll()">Roll again</button></div></div></div>`;
-}
-
 // ── friends' pulse: the latest real ratings (only when ratings exist)
 function hmPaintPulse(){
-  const box=document.getElementById('hmPulse'),duo=document.getElementById('hmDuo');if(!box)return;
+  const box=document.getElementById('hmPulse');if(!box)return;
   const rows=Object.values(allRatingsCache).filter(r=>DV.byId.has(r.seriesId)&&r.date&&isFinite(new Date(r.date).getTime())).sort((a,b)=>new Date(b.date)-new Date(a.date));
-  duo.classList.toggle('solo',!rows.length);
+  box.hidden=!rows.length;
   if(!rows.length){hmSet(box,'');return;}
   const users=new Set(rows.map(r=>r.username)),titles=new Set(rows.map(r=>r.seriesId));
   hmSet(box,`<div class="hm-card"><h3>Friends’ pulse</h3><p class="hm-sub">The latest ratings on Orach</p>
@@ -4670,42 +4562,15 @@ function hmPaintPulse(){
     return `<button type="button" class="hm-pl-row" onclick="openDetail(${it.id},'home')"><span class="hm-pl-sc">${Number(r.score).toFixed(1)}</span><span class="hm-pl-t"><b>${hmEsc(r.username)}</b> rated ${hmEsc(it.title)} · ${hmAgo(r.date)}${note?`<small>${note}</small>`:''}</span></button>`;}).join('')}</div></div>`);
 }
 
-// ── collections: shelves defined by real rules; each one opens Discover / Rankings already set up
-function hmGoDiscover(presetId,q){
+// ── shortcuts into Discover / Rankings, already set up
+function hmGoDiscover(presetId){
   dvData();dvStatsBuild();
   const p=presetId?dvPresets().find(x=>x.id===presetId):null;
   dv=p?dvPresetState(p):Object.assign(dvDefault(),{y:DV.b.y.slice(),r:DV.b.r.slice()});
-  if(q){dv.q=q;dv.o='imdb';}
   DV.inited=true;showPage('discover');
   const qi=document.getElementById('dvQ');if(qi)qi.value=dv.q;
 }
 function hmGoRankings(id){showPage('rankings');if(RK_BOARDS.some(b=>b.id===id))rkSetBoard(id);}
-function hmCollections(){
-  const now=new Date().getFullYear(),out=[];
-  const byI=l=>l.slice().sort((a,b)=>b.imdb-a.imdb||a.order-b.order);
-  const top=DV.items.filter(i=>i.imdb!==null&&i.imdb>=8);
-  if(top.length>=3)out.push({name:'The top shelf',sub:'IMDb 8.0 and above',items:byI(top),go:"hmGoDiscover('top')"});
-  const fresh=DV.items.filter(i=>i.year&&i.year>=now-2);
-  if(fresh.length>=3)out.push({name:'Fresh off the screen',sub:'Released in the last three years',items:fresh.slice().sort((a,b)=>b.year-a.year||(b.imdb||0)-(a.imdb||0)),go:"hmGoDiscover('new')"});
-  if(DV.hasFr){
-    const gems=DV.items.filter(i=>i.imdb!==null&&i.imdb>=7.5&&dvCnt(i)<=1);
-    if(gems.length>=3)out.push({name:'Hidden gems',sub:'IMDb 7.5+, barely rated on Orach',items:byI(gems),go:"hmGoDiscover('gems')"});
-    const fav=DV.items.filter(i=>dvCnt(i)>=1&&dvAvg(i)>=7);
-    if(fav.length>=3)out.push({name:'Friends’ favorites',sub:'Friends’ average of 7 or more',items:fav.slice().sort((a,b)=>dvAvg(b)-dvAvg(a)||dvCnt(b)-dvCnt(a)),go:"hmGoDiscover('fav')"});
-  }
-  const box=DV.items.filter(i=>i.rep.worldwideGross);
-  if(box.length>=3)out.push({name:'Box-office giants',sub:'Marvel films by worldwide gross',items:box.slice().sort((a,b)=>cmpMoney(b.rep.worldwideGross)-cmpMoney(a.rep.worldwideGross)),go:"hmGoRankings('box')"});
-  const byD=new Map();DV.items.forEach(i=>{if(i.type==='movie'&&i.director){if(!byD.has(i.director))byD.set(i.director,[]);byD.get(i.director).push(i);}});
-  let bd=null;byD.forEach((l,d)=>{if(l.length>=3&&(!bd||l.length>bd[1].length))bd=[d,l];});
-  if(bd)out.push({name:bd[0],sub:'The director with the most films in the catalog',items:byI(bd[1].filter(i=>i.imdb!==null)).concat(bd[1].filter(i=>i.imdb===null)),go:'hmGoDiscover(null,'+JSON.stringify(bd[0]).replace(/"/g,'&quot;')+')'});
-  return out.slice(0,4).map(c=>Object.assign(c,{count:c.items.length}));
-}
-function hmPaintCols(){
-  const sec=document.getElementById('hmColsSec');
-  const cols=hmCollections();
-  if(hmSet(sec,`${hmH('Shelves','Collections','Every shelf follows a rule you can check. Open one to filter it further.')}<div class="hm-cols">${cols.map(c=>`<button type="button" class="hm-col" onclick="${c.go}"><div class="hm-fan">${c.items.slice(0,3).map(i=>hmArt(i)).join('')}</div><b>${c.count}</b><strong>${hmEsc(c.name)}</strong><span>${hmEsc(c.sub)}</span></button>`).join('')}</div>`))hmWatchPosters(sec);
-}
-
 // ── instruments: Rankings, Compare and My stats shown with live content
 function hmPaintTools(){
   const sec=document.getElementById('hmToolsSec');
@@ -4736,6 +4601,11 @@ function hmPaintTools(){
 // Write for visitors, not developers (technical detail lives in CHANGELOG.md).
 // Only list releases that really shipped; patch/beta noise can be skipped.
 const RELEASES=[
+  {v:'7.8.0',date:'2026-12-14',title:'A simpler Home',
+   blurb:'Home is shorter and more focused.',
+   items:[
+    ['removed','“Surprise me, with rules” and the Collections shelves are gone from Home.']
+   ]},
   {v:'7.7.0',date:'2026-12-09',title:'A new Home',
    blurb:'Home is now a place to find something to watch, not just a menu of three universes.',
    items:[
