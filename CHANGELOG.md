@@ -2,6 +2,9 @@
 
 Versioning: Semantic Versioning (MAJOR.MINOR.PATCH). Early versions (2.x) used a simpler scheme (+0.1 small / round up for big).
 
+## 7.9.1
+- Fixed **Before / Next in watch order** on title pages. A title that also has a card in The Defenders Saga took the Saga card's `order` (`dvData` used the lowest `order` of every card in the group), so Spider-Man: No Way Home (27 → 14), She-Hulk, Echo, Agatha All Along and Spider-Man: Brand New Day were placed among Phase 1–3 titles. `dvData` now only counts cards from the title's own section. Season-parent shows (Daredevil, Jessica Jones, Luke Cage, Iron Fist, The Punisher) keep their position. The same fix corrects these titles' position anywhere else the shared watch order is used (Home "start" picks, Discover).
+
 ## 7.9.0
 - Removed **Friends' pulse** from Home, with its CSS and JS (`hmPaintPulse`, `hmAgo`, `.hm-pl*`). Ratings and comments on title pages are unchanged.
 

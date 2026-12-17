@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<!-- Orach — v7.9.0 -->
+<!-- Orach — v7.9.1 -->
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="app-version" content="7.9.0" />
+<meta name="app-version" content="7.9.1" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Orach</title>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -1430,7 +1430,7 @@ button.hm-door-next:hover{background:rgba(0,0,0,.5)!important}
 </div>
 <div class="cmp-tray" id="cmpTray" hidden role="region" aria-label="Titles selected for comparison"></div>
 <div class="toast" id="toast"></div>
-<div class="version-badge">v7.9.0</div>
+<div class="version-badge">v7.9.1</div>
 
 <!-- WHAT'S NEW (drawer on desktop, bottom sheet on phones) -->
 <div class="wn" id="wn" aria-hidden="true">
@@ -3510,7 +3510,7 @@ function dvData(){
     if(rep.comingSoon)return;
     items.push({id:key,rep,title:rep.title,year:rep.year,type:rep.type==='series'?'series':'movie',universe:rep.genre,
       imdb:typeof rep.imdb==='number'?rep.imdb:null,director:rep.director||'',phase:rep.phase||'',emoji:rep.emoji||'🎬',
-      order:Math.min(...list.map(x=>x.order||9999)),
+      order:Math.min(...(list.some(x=>x.phase===rep.phase)?list.filter(x=>x.phase===rep.phase):list).map(x=>x.order||9999)),   // only cards in the title's own section count; a Saga copy must not move it
       hay:[rep.title,rep.director||'',rep.phase||'',rep.genre,rep.year,rep.type==='series'?'series':'movie'].join(' ').toLowerCase()});
   });
   DV.items=items;items.forEach(it=>DV.byId.set(it.id,it));
@@ -4575,6 +4575,11 @@ function hmPaintTools(){
 // Write for visitors, not developers (technical detail lives in CHANGELOG.md).
 // Only list releases that really shipped; patch/beta noise can be skipped.
 const RELEASES=[
+  {v:'7.9.1',date:'2026-12-17',title:'Watch order fix',
+   blurb:'Some titles showed the wrong neighbours on their page.',
+   items:[
+    ['fixed','Spider-Man: No Way Home, She-Hulk, Echo, Agatha All Along and Spider-Man: Brand New Day now show the right “Before” and “Next” titles in the watch order.']
+   ]},
   {v:'7.9.0',date:'2026-12-14',title:'Friends’ pulse removed',
    blurb:'One less block on Home.',
    items:[
